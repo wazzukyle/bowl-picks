@@ -87,6 +87,21 @@
         font-weight: 650;
       }
 
+      .topbar-actions {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+      }
+
+      .section-link {
+        color: #c4cede;
+        font-size: 12px;
+        font-weight: 700;
+        text-decoration: none;
+      }
+
+      .section-link:hover { color: #fff; }
+
       .season-select {
         min-height: 36px;
         padding: 6px 30px 6px 10px;
@@ -510,8 +525,10 @@
       @media (max-width: 600px) {
         .topbar-inner, main, footer { width: min(100% - 24px, 1160px); }
         .topbar-inner { min-height: 60px; }
+        .topbar-actions { gap: 10px; }
         .season-control label { display: none; }
-        .season-select { max-width: 148px; padding-right: 22px; font-size: 11px; }
+        .season-select { max-width: 135px; padding-right: 22px; font-size: 11px; }
+        .section-link { font-size: 11px; }
         main { padding: 26px 0 35px; }
         .intro { align-items: flex-start; flex-direction: column; }
         .snapshot { align-self: flex-start; }
@@ -543,12 +560,14 @@
           <span class="brand-mark" aria-hidden="true">B</span>
           <span>BOWL PICKS</span>
         </a>
-        <div class="season-control">
-          <label for="season-select">Season</label>
-          <select class="season-select" id="season-select" aria-label="Select season">
-            <option value="2025-26">2025–26 Results</option>
-            <option value="2026-27">2026–27 Pre-season</option>
-          </select>
+        <div class="topbar-actions">
+          <a class="section-link" href="./win-chances.html">Win chances</a>
+          <div class="season-control">
+            <label for="season-select">Season</label>
+            <select class="season-select" id="season-select" aria-label="Select season">
+              <option value="">Loading…</option>
+            </select>
+          </div>
         </div>
       </div>
     </header>
@@ -576,7 +595,7 @@
     </main>
 
     <footer>
-      <span>Static workbook snapshots · 2025–26 results and 2026–27 pre-season</span>
+      <span>Historical workbook snapshots · 2016–17 to 2026–27</span>
       <span>Browse-only dashboard — no picks or results are submitted or changed.</span>
     </footer>
 
@@ -633,20 +652,24 @@
           <article class="stat"><span class="stat-label">Pool entries</span><strong class="stat-value">${formatNumber(season.participants.length)}</strong></article>
           <article class="stat"><span class="stat-label">Bowl matchups</span><strong class="stat-value">${formatNumber(season.games.length)}</strong></article>
           <article class="stat"><span class="stat-label">Points leader</span><strong class="stat-value">${leader ? `${escapeHtml(leader.name)} <small>· ${formatNumber(leader.pointsWon)} pts</small>` : "No results yet"}</strong></article>
-          <article class="stat"><span class="stat-label">Correct picks · leader</span><strong class="stat-value">${leader ? `${formatNumber(leader.correctPicks)} <small>of ${formatNumber(season.games.length)}</small>` : "Awaiting games"}</strong></article>
+          <article class="stat"><span class="stat-label">Correct picks · leader</span><strong class="stat-value">${leader ? `${formatOptionalNumber(leader.correctPicks)} <small>of ${formatNumber(season.games.length)}</small>` : "Awaiting games"}</strong></article>
         `;
         snapshot.textContent = season.statusText;
         document.title = `Bowl Picks | ${season.label}`;
       }
 
       function standingsView() {
+        const hasWinChance = season.participants.some((participant) => participant.winChanceWithOneGameLeft != null);
+        const description = !season.hasResults
+          ? "No games have been played. Pick sheets are blank and scores are not available yet."
+          : season.hasPickSheets
+            ? "Points, correct picks, and any win chance recorded in the workbook."
+            : "Archived standings and matchups are available; this workbook does not include entry-level picks.";
         return `
           <div class="section-heading">
             <div>
               <h2>Pool standings</h2>
-              <p>${!season.hasResults
-                ? "No games have been played. Pick sheets are blank and scores are not available yet."
-                : "Points, correct picks, and the spreadsheet’s one-game-left win chance."}</p>
+              <p>${description}</p>
             </div>
             <div class="controls">
               <input class="search" id="standings-search" type="search" placeholder="Find an entry…" aria-label="Search standings">
@@ -657,7 +680,8 @@
               <thead><tr>
                 <th scope="col">Rank</th><th scope="col">Entry</th><th scope="col">Points won</th>
                 <th scope="col">Points possible</th><th scope="col">Correct picks</th>
-                <th scope="col">${season.hasResults ? "Win chance · 1 game left" : "Win chance"}</th><th scope="col"><span class="visually-hidden">Pick sheet</span></th>
+                <th scope="col">${hasWinChance ? "Win chance · 1 game left" : "Win chance"}</th>
+                ${season.hasPickSheets ? '<th scope="col"><span class="visually-hidden">Pick sheet</span></th>' : ""}
               </tr></thead>
               <tbody>
                 ${season.participants.map((participant) => `
@@ -668,7 +692,7 @@
                     <td class="number">${formatOptionalNumber(participant.pointsPossible)}</td>
                     <td class="number">${formatOptionalNumber(participant.correctPicks)} / ${formatNumber(season.games.length)}</td>
                     <td class="number chance">${formatChance(participant.winChanceWithOneGameLeft)}</td>
-                    <td><button class="action-link" type="button" data-open-picks="${escapeHtml(participant.name)}">View picks →</button></td>
+                    ${season.hasPickSheets ? `<td><button class="action-link" type="button" data-open-picks="${escapeHtml(participant.name)}">View picks →</button></td>` : ""}
                   </tr>
                 `).join("")}
               </tbody>
@@ -678,14 +702,17 @@
       }
 
       function gameStatus(game, pick) {
-        if (!game.winner) return `<span class="status-pill pending">Upcoming</span>`;
-        if (!pick || !pick.team) return `<span class="status-pill pending">No pick</span>`;
+        if (!season.hasGameWinners) {
+          return `<span class="status-pill pending">${season.hasResults ? "Not recorded" : "Upcoming"}</span>`;
+        }
+        if (!game.winner) return `<span class="status-pill pending">${season.hasResults ? "Not recorded" : "Upcoming"}</span>`;
+        if (!season.hasPickSheets || !pick || !pick.team) return `<span class="status-pill">Result recorded</span>`;
         return `<span class="status-pill ${pick.correct ? "" : "miss"}">${pick.correct ? "Correct" : "Missed"}</span>`;
       }
 
       function gamesView() {
         const selectedGame = season.games[state.gameIndex];
-        const entries = season.participants.map((participant) => {
+        const entries = season.hasPickSheets ? season.participants.map((participant) => {
           const pick = selectedGame.picks[participant.name];
           return `
             <div class="pick-row">
@@ -693,18 +720,20 @@
               <span class="pick-meta">${formatOptionalNumber(pick.points)} pts ${gameStatus(selectedGame, pick)}</span>
             </div>
           `;
-        }).join("");
+        }).join("") : `<div class="empty-state">Entry-level picks are not included in this season’s workbook.</div>`;
 
         return `
           <div class="section-heading">
             <div>
               <h2>Games &amp; results</h2>
-              <p>Choose an entry to compare its pick and wager across every matchup.</p>
+              <p>${season.hasPickSheets
+                ? "Choose an entry to compare its pick and wager across every matchup."
+                : "Matchups are shown from the archive; entry picks and game winners were not recorded in this workbook."}</p>
             </div>
             <div class="controls">
               <input class="search" id="games-search" type="search" placeholder="Search bowl or team…" aria-label="Search bowl games">
-              <label class="visually-hidden" for="game-person">Show picks for</label>
-              <select class="control" id="game-person" aria-label="Show picks for">${participantOptions(state.person)}</select>
+              ${season.hasPickSheets ? `<label class="visually-hidden" for="game-person">Show picks for</label>
+              <select class="control" id="game-person" aria-label="Show picks for">${participantOptions(state.person)}</select>` : ""}
             </div>
           </div>
           <div class="game-layout">
@@ -720,7 +749,7 @@
                         <td class="number">${game.number}</td>
                         <td><button class="game-select" type="button" data-game="${index}">${escapeHtml(game.bowl)}</button><span class="pick-team">${escapeHtml(game.location)}</span></td>
                         <td class="matchup">${escapeHtml(game.teams[0])}<br>${escapeHtml(game.teams[1])}</td>
-                        <td>${escapeHtml(pick.team || "No pick")}</td>
+                        <td>${escapeHtml(pick.team || (season.hasPickSheets ? "No pick" : "—"))}</td>
                         <td class="number">${formatOptionalNumber(pick.points)}</td>
                         <td>${gameStatus(game, pick)}</td>
                       </tr>
@@ -743,6 +772,14 @@
       }
 
       function picksView() {
+        if (!season.hasPickSheets) {
+          return `
+            <div class="section-heading">
+              <div><h2>Pick sheets</h2><p>Entry-level pick details were not available in this season’s workbook.</p></div>
+            </div>
+            <div class="empty-state">The archived standings and matchups are available, but this workbook does not contain individual pick sheets.</div>
+          `;
+        }
         const participant = season.participants.find((entry) => entry.name === state.person);
         const gameRows = season.games.map((game) => {
           const pick = game.picks[participant.name];
@@ -865,6 +902,9 @@
         })
         .then((data) => {
           seasons = data.seasons;
+          seasonSelect.innerHTML = seasons.map((entry) => `
+            <option value="${escapeHtml(entry.id)}">${escapeHtml(entry.label)}</option>
+          `).join("");
           season = seasons.find((entry) => entry.id === data.defaultSeason);
           if (!season) throw new Error("The default season is missing from bowl data.");
           state.person = season.participants[0].name;

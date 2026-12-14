@@ -1,15 +1,34 @@
 # Bowl picks
 
-A static, responsive dashboard for the family bowl-picks pool, with a season selector for 2025–26 results and the 2026–27 pre-season schedule. It shows standings, game results, and each entry’s weighted picks. The page has no tracking or external dependencies; its data is loaded from `bowl-data.json`.
+A static, responsive dashboard for the family bowl-picks pool. The season selector includes available results for 2016–17, 2021–22 through 2025–26, plus the blank 2026–27 schedule, which is the default. Older workbooks without individual game picks show their available standings and matchups.
 
-The dashboard is browse-only. It does not edit picks, change results, or sync updates between visitors. `bowl-data.json` contains the 2025–26 results from `2025-26 Results.xlsx` and the blank 2026–27 schedule from `2026-27 Template.xlsx`. The 2026–27 view reuses the 17 previous-season entries with blank picks, no standings, and no results.
+The [win-chances page](./win-chances.html) shows a game-by-game rooting guide. Its color scale is based on the lowest and highest simulation percentages for the selected season. It does not calculate or invent chances; the cells remain blank until simulation data is added to `win-chances.json`.
 
-## Hosting
+The site is browse-only. It does not edit picks, change results, or sync visitor updates. It has no tracking or external dependencies.
 
-When you are ready to let friends and family view the dashboard online, configure GitHub Pages:
+## Simulation data format
 
-1. Open **Settings → Pages** in the GitHub repository.
-2. Under **Build and deployment**, choose **Deploy from a branch**, select `main` and `/ (root)`, then save.
-3. After deployment, GitHub will show the website URL in **Settings → Pages**.
+Add percentages from the separate simulation to `win-chances.json`. Values are percentages from 0 to 100. `team1` and `team2` refer to the first and second teams listed for that game in `bowl-data.json`.
 
-The page fetches `bowl-data.json`, so publish it beside `index.html`. If either workbook changes, update the JSON snapshot as well. Check your GitHub plan before enabling Pages for a private repository; the published site may be public even when its source repository is private.
+```json
+{
+  "seasons": {
+    "2026-27": {
+      "games": [
+        {
+          "number": 1,
+          "entries": {
+            "Alice": { "team1": 58.2, "team2": 14.6 }
+          }
+        }
+      ]
+    }
+  }
+}
+```
+
+Only provide values actually produced by the simulation. Missing entries or games appear as blank cells.
+
+## Publishing
+
+GitHub Pages serves the site from the root of the `main` branch at <https://wazzukyle.github.io/bowl-picks/>. To update the published site, update `bowl-data.json` or `win-chances.json`, then commit and push the changes. Keep the source workbooks out of the public repo unless you intend to publish them.
