@@ -3,9 +3,879 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="A simple family webpage.">
-    <title>Family page</title>
+    <meta name="description" content="The 2025–26 family bowl picks standings, game results, and pick sheets.">
+    <meta name="theme-color" content="#101a2d">
+    <title>Bowl Picks | 2025–26</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --ink: #17243a;
+        --muted: #6b778a;
+        --line: #e4e9f0;
+        --paper: #ffffff;
+        --canvas: #f3f6fa;
+        --navy: #101a2d;
+        --blue: #4169e1;
+        --green: #18764d;
+        --green-soft: #e6f4ec;
+        --red: #a63b44;
+        --red-soft: #fae9e9;
+        --gold: #f0c05a;
+      }
+
+      * { box-sizing: border-box; }
+
+      body {
+        margin: 0;
+        background: var(--canvas);
+        color: var(--ink);
+        font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        font-size: 15px;
+        line-height: 1.5;
+      }
+
+      button, input, select { font: inherit; }
+      button, select { cursor: pointer; }
+
+      .topbar {
+        background: var(--navy);
+        color: #fff;
+        border-bottom: 1px solid #29354a;
+      }
+
+      .topbar-inner, main, footer {
+        width: min(1160px, calc(100% - 40px));
+        margin: 0 auto;
+      }
+
+      .topbar-inner {
+        min-height: 70px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        color: #fff;
+        font-weight: 850;
+        letter-spacing: .12em;
+        text-decoration: none;
+      }
+
+      .brand-mark {
+        display: grid;
+        width: 34px;
+        height: 34px;
+        place-items: center;
+        border-radius: 10px;
+        background: var(--gold);
+        color: var(--navy);
+        font-size: 18px;
+        letter-spacing: 0;
+      }
+
+      .season-control {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        color: #c4cede;
+        font-size: 12px;
+        font-weight: 650;
+      }
+
+      .season-select {
+        min-height: 36px;
+        padding: 6px 30px 6px 10px;
+        border: 1px solid #3b4960;
+        border-radius: 8px;
+        background: #1d2a40;
+        color: #fff;
+        font-size: 12px;
+        font-weight: 700;
+      }
+
+      main { padding: 38px 0 56px; }
+
+      .intro {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 20px;
+        margin-bottom: 24px;
+      }
+
+      .eyebrow {
+        margin: 0 0 6px;
+        color: var(--blue);
+        font-size: 11px;
+        font-weight: 850;
+        letter-spacing: .14em;
+        text-transform: uppercase;
+      }
+
+      h1 {
+        margin: 0;
+        color: var(--navy);
+        font-size: clamp(30px, 5vw, 44px);
+        letter-spacing: -.045em;
+        line-height: 1.1;
+      }
+
+      .intro-copy {
+        max-width: 580px;
+        margin: 10px 0 0;
+        color: var(--muted);
+      }
+
+      .snapshot {
+        flex: 0 0 auto;
+        padding: 9px 13px;
+        border: 1px solid #d8e1ec;
+        border-radius: 999px;
+        background: #fff;
+        color: #4b5a70;
+        font-size: 12px;
+        font-weight: 700;
+      }
+
+      .stats {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 14px;
+        margin-bottom: 27px;
+      }
+
+      .stat {
+        min-height: 104px;
+        padding: 17px 19px;
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        background: var(--paper);
+        box-shadow: 0 3px 12px rgb(22 37 61 / 3%);
+      }
+
+      .stat-label {
+        display: block;
+        color: var(--muted);
+        font-size: 12px;
+        font-weight: 700;
+      }
+
+      .stat-value {
+        display: block;
+        margin-top: 5px;
+        color: var(--navy);
+        font-size: 27px;
+        font-weight: 850;
+        letter-spacing: -.04em;
+        line-height: 1.2;
+      }
+
+      .stat-value small {
+        color: var(--muted);
+        font-size: 13px;
+        font-weight: 650;
+        letter-spacing: 0;
+      }
+
+      .tabs {
+        display: flex;
+        gap: 5px;
+        overflow-x: auto;
+        padding: 5px;
+        border: 1px solid #e1e7ef;
+        border-radius: 13px 13px 0 0;
+        background: #e9eef5;
+      }
+
+      .tab {
+        flex: 0 0 auto;
+        padding: 10px 16px;
+        border: 0;
+        border-radius: 9px;
+        background: transparent;
+        color: #637086;
+        font-size: 13px;
+        font-weight: 750;
+      }
+
+      .tab[aria-selected="true"] {
+        background: #fff;
+        color: var(--navy);
+        box-shadow: 0 1px 5px rgb(16 26 45 / 9%);
+      }
+
+      #view {
+        min-height: 360px;
+        padding: 24px;
+        border: 1px solid #e1e7ef;
+        border-top: 0;
+        border-radius: 0 0 14px 14px;
+        background: var(--paper);
+        box-shadow: 0 4px 16px rgb(22 37 61 / 3%);
+      }
+
+      .section-heading {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 18px;
+        margin-bottom: 18px;
+      }
+
+      .section-heading h2 {
+        margin: 0;
+        color: var(--navy);
+        font-size: 21px;
+        letter-spacing: -.025em;
+      }
+
+      .section-heading p {
+        margin: 4px 0 0;
+        color: var(--muted);
+        font-size: 13px;
+      }
+
+      .controls {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 9px;
+      }
+
+      .control, .search {
+        min-height: 40px;
+        padding: 8px 11px;
+        border: 1px solid #d9e0e9;
+        border-radius: 9px;
+        background: #fff;
+        color: var(--ink);
+        font-size: 13px;
+      }
+
+      .search { min-width: 210px; }
+      .search::placeholder { color: #8994a4; }
+
+      .table-wrap {
+        width: 100%;
+        min-width: 0;
+        max-width: 100%;
+        overflow: auto;
+        border: 1px solid var(--line);
+        border-radius: 11px;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        text-align: left;
+      }
+
+      th {
+        padding: 11px 14px;
+        background: #f6f8fb;
+        color: #657187;
+        font-size: 10px;
+        font-weight: 850;
+        letter-spacing: .075em;
+        text-transform: uppercase;
+        white-space: nowrap;
+      }
+
+      td {
+        padding: 12px 14px;
+        border-top: 1px solid #edf0f4;
+        color: #334159;
+        font-size: 13px;
+        vertical-align: middle;
+      }
+
+      tbody tr:hover { background: #fafbfd; }
+      .number { font-variant-numeric: tabular-nums; white-space: nowrap; }
+      .rank { color: #8a95a5; font-weight: 750; }
+      .rank-one { color: #ae7a11; }
+      .strong { color: var(--navy); font-weight: 800; }
+
+      .entry-cell {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        min-width: 125px;
+      }
+
+      .avatar {
+        display: grid;
+        width: 30px;
+        height: 30px;
+        flex: 0 0 auto;
+        place-items: center;
+        border-radius: 50%;
+        background: #e9efff;
+        color: #3658bf;
+        font-size: 10px;
+        font-weight: 850;
+      }
+
+      .action-link {
+        padding: 4px 0;
+        border: 0;
+        background: transparent;
+        color: var(--blue);
+        font-size: 12px;
+        font-weight: 750;
+        white-space: nowrap;
+      }
+
+      .action-link:hover { text-decoration: underline; }
+      .chance { color: #526177; }
+
+      .game-layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1.45fr) minmax(280px, .75fr);
+        align-items: start;
+        gap: 18px;
+      }
+
+      .game-list {
+        max-height: 690px;
+      }
+
+      .game-list table { min-width: 650px; }
+      .game-select {
+        width: 100%;
+        padding: 0;
+        border: 0;
+        background: transparent;
+        color: var(--ink);
+        font-weight: 750;
+        text-align: left;
+      }
+
+      .game-select:hover { color: var(--blue); }
+      tr.is-selected { background: #f2f5ff; }
+      tr.is-selected td { border-top-color: #e1e7fb; }
+
+      .matchup {
+        min-width: 190px;
+        color: #4c5a70;
+        line-height: 1.45;
+      }
+
+      .status-pill {
+        display: inline-flex;
+        align-items: center;
+        padding: 4px 8px;
+        border-radius: 999px;
+        background: var(--green-soft);
+        color: var(--green);
+        font-size: 10px;
+        font-weight: 850;
+        white-space: nowrap;
+      }
+
+      .status-pill.miss {
+        background: var(--red-soft);
+        color: var(--red);
+      }
+
+      .status-pill.pending {
+        background: #eef1f5;
+        color: #68758a;
+      }
+
+      .detail-card {
+        overflow: hidden;
+        border: 1px solid var(--line);
+        border-radius: 11px;
+      }
+
+      .detail-head {
+        padding: 17px;
+        background: var(--navy);
+        color: white;
+      }
+
+      .detail-head .eyebrow { color: #b7c8ff; }
+      .detail-head h3 {
+        margin: 0;
+        font-size: 19px;
+        letter-spacing: -.025em;
+      }
+
+      .detail-head p {
+        margin: 4px 0 0;
+        color: #c2cad8;
+        font-size: 12px;
+      }
+
+      .detail-winner {
+        padding: 11px 15px;
+        border-bottom: 1px solid var(--line);
+        background: #f8fafc;
+        color: #46556d;
+        font-size: 12px;
+      }
+
+      .pick-list {
+        max-height: 430px;
+        overflow: auto;
+      }
+
+      .pick-row {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        align-items: center;
+        gap: 10px;
+        padding: 10px 14px;
+        border-bottom: 1px solid #edf0f4;
+        font-size: 12px;
+      }
+
+      .pick-row:last-child { border-bottom: 0; }
+      .pick-name { color: #334159; font-weight: 750; }
+      .pick-team { display: block; margin-top: 2px; color: var(--muted); font-weight: 450; }
+      .pick-meta { display: flex; align-items: center; gap: 7px; color: #6c788b; white-space: nowrap; }
+
+      .profile-summary {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 18px;
+        margin: 0 0 17px;
+        padding: 16px 18px;
+        border: 1px solid var(--line);
+        border-radius: 11px;
+        background: #f8fafc;
+      }
+
+      .profile-title {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .profile-title .avatar { width: 42px; height: 42px; font-size: 13px; }
+      .profile-title h3 { margin: 0; color: var(--navy); font-size: 18px; }
+      .profile-title p { margin: 2px 0 0; color: var(--muted); font-size: 12px; }
+
+      .profile-numbers {
+        display: flex;
+        gap: 24px;
+        text-align: right;
+      }
+
+      .profile-numbers span { display: block; color: var(--muted); font-size: 10px; font-weight: 750; text-transform: uppercase; }
+      .profile-numbers strong { display: block; color: var(--navy); font-size: 18px; }
+      .points-earned { color: var(--green); font-weight: 800; }
+      .points-missed { color: #8792a2; }
+
+      .visually-hidden {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
+      }
+
+      .empty-state, .load-state {
+        padding: 48px 20px;
+        color: var(--muted);
+        text-align: center;
+      }
+
+      .load-state strong { display: block; margin-bottom: 6px; color: var(--navy); }
+
+      footer {
+        display: flex;
+        justify-content: space-between;
+        gap: 18px;
+        padding: 20px 0 28px;
+        color: #768297;
+        font-size: 11px;
+      }
+
+      @media (max-width: 850px) {
+        .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .game-layout { grid-template-columns: 1fr; }
+        .game-list { max-height: 430px; }
+      }
+
+      @media (max-width: 600px) {
+        .topbar-inner, main, footer { width: min(100% - 24px, 1160px); }
+        .topbar-inner { min-height: 60px; }
+        .season-control label { display: none; }
+        .season-select { max-width: 148px; padding-right: 22px; font-size: 11px; }
+        main { padding: 26px 0 35px; }
+        .intro { align-items: flex-start; flex-direction: column; }
+        .snapshot { align-self: flex-start; }
+        .stats { gap: 9px; margin-bottom: 20px; }
+        .stat { min-height: 88px; padding: 13px; }
+        .stat-value { font-size: 23px; }
+        #view { padding: 16px 12px; }
+        .section-heading { flex-direction: column; }
+        .controls { width: 100%; }
+        .search { flex: 1; min-width: 0; }
+        .profile-summary { align-items: flex-start; flex-direction: column; }
+        .profile-numbers { width: 100%; justify-content: space-between; text-align: left; }
+        footer { flex-direction: column; gap: 5px; }
+      }
+
+      @media print {
+        body { background: #fff; }
+        .topbar, .tabs, .controls, footer, .action-link { display: none !important; }
+        main { width: 100%; padding: 0; }
+        #view { border: 0; box-shadow: none; }
+        .table-wrap { overflow: visible; }
+      }
+    </style>
   </head>
   <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="#" aria-label="Bowl Picks home">
+          <span class="brand-mark" aria-hidden="true">B</span>
+          <span>BOWL PICKS</span>
+        </a>
+        <div class="season-control">
+          <label for="season-select">Season</label>
+          <select class="season-select" id="season-select" aria-label="Select season">
+            <option value="2025-26">2025–26 Results</option>
+            <option value="2026-27">2026–27 Pre-season</option>
+          </select>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="intro" aria-labelledby="page-title">
+        <div>
+          <p class="eyebrow">The family bowl pool</p>
+          <h1 id="page-title">Every pick. Every point.</h1>
+          <p class="intro-copy">Follow the standings, check each bowl result, and see how the family picked every matchup.</p>
+        </div>
+        <div class="snapshot" id="snapshot">Loading season snapshot…</div>
+      </section>
+
+      <section class="stats" id="stats" aria-label="Season overview"></section>
+
+      <nav class="tabs" role="tablist" aria-label="Bowl picks sections">
+        <button class="tab" id="tab-standings" type="button" role="tab" aria-selected="true" aria-controls="view" data-tab="standings">Standings</button>
+        <button class="tab" id="tab-games" type="button" role="tab" aria-selected="false" aria-controls="view" data-tab="games">Games &amp; results</button>
+        <button class="tab" id="tab-picks" type="button" role="tab" aria-selected="false" aria-controls="view" data-tab="picks">Pick sheets</button>
+      </nav>
+      <section id="view" role="tabpanel" aria-labelledby="tab-standings" tabindex="0">
+        <div class="load-state"><strong>Loading the bowl pool…</strong>Please wait while the season data is read.</div>
+      </section>
+    </main>
+
+    <footer>
+      <span>Static workbook snapshots · 2025–26 results and 2026–27 pre-season</span>
+      <span>Browse-only dashboard — no picks or results are submitted or changed.</span>
+    </footer>
+
+    <script>
+      const view = document.querySelector("#view");
+      const stats = document.querySelector("#stats");
+      const snapshot = document.querySelector("#snapshot");
+      const tabs = document.querySelector(".tabs");
+      const seasonSelect = document.querySelector("#season-select");
+      const state = { tab: "standings", person: "", gameIndex: 0 };
+      let seasons;
+      let season;
+
+      function escapeHtml(value) {
+        return String(value ?? "").replace(/[&<>"']/g, (character) => ({
+          "&": "&amp;",
+          "<": "&lt;",
+          ">": "&gt;",
+          '"': "&quot;",
+          "'": "&#39;"
+        })[character]);
+      }
+
+      function formatNumber(value) {
+        return new Intl.NumberFormat().format(value);
+      }
+
+      function formatOptionalNumber(value) {
+        return value == null ? "—" : formatNumber(value);
+      }
+
+      function formatChance(value) {
+        if (value == null) return "—";
+        if (value === 0) return "0%";
+        if (value > 0 && value < 1) return `${value.toFixed(2)}%`;
+        return `${Number.isInteger(value) ? value : value.toFixed(1)}%`;
+      }
+
+      function initials(name) {
+        return name.slice(0, 2).toUpperCase();
+      }
+
+      function participantOptions(selectedName) {
+        return season.participants.map((participant) => `
+          <option value="${escapeHtml(participant.name)}" ${participant.name === selectedName ? "selected" : ""}>
+            ${escapeHtml(participant.name)}
+          </option>
+        `).join("");
+      }
+
+      function updateStats() {
+        const leader = season.participants.find((participant) => participant.pointsWon != null);
+        stats.innerHTML = `
+          <article class="stat"><span class="stat-label">Pool entries</span><strong class="stat-value">${formatNumber(season.participants.length)}</strong></article>
+          <article class="stat"><span class="stat-label">Bowl matchups</span><strong class="stat-value">${formatNumber(season.games.length)}</strong></article>
+          <article class="stat"><span class="stat-label">Points leader</span><strong class="stat-value">${leader ? `${escapeHtml(leader.name)} <small>· ${formatNumber(leader.pointsWon)} pts</small>` : "No results yet"}</strong></article>
+          <article class="stat"><span class="stat-label">Correct picks · leader</span><strong class="stat-value">${leader ? `${formatNumber(leader.correctPicks)} <small>of ${formatNumber(season.games.length)}</small>` : "Awaiting games"}</strong></article>
+        `;
+        snapshot.textContent = season.statusText;
+        document.title = `Bowl Picks | ${season.label}`;
+      }
+
+      function standingsView() {
+        return `
+          <div class="section-heading">
+            <div>
+              <h2>Pool standings</h2>
+              <p>${!season.hasResults
+                ? "No games have been played. Pick sheets are blank and scores are not available yet."
+                : "Points, correct picks, and the spreadsheet’s one-game-left win chance."}</p>
+            </div>
+            <div class="controls">
+              <input class="search" id="standings-search" type="search" placeholder="Find an entry…" aria-label="Search standings">
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr>
+                <th scope="col">Rank</th><th scope="col">Entry</th><th scope="col">Points won</th>
+                <th scope="col">Points possible</th><th scope="col">Correct picks</th>
+                <th scope="col">${season.hasResults ? "Win chance · 1 game left" : "Win chance"}</th><th scope="col"><span class="visually-hidden">Pick sheet</span></th>
+              </tr></thead>
+              <tbody>
+                ${season.participants.map((participant) => `
+                  <tr data-search="${escapeHtml(participant.name.toLowerCase())}">
+                    <td class="rank ${participant.rank === 1 ? "rank-one" : ""}">${participant.rank == null ? "—" : `#${participant.rank}`}</td>
+                    <td><span class="entry-cell"><span class="avatar" aria-hidden="true">${escapeHtml(initials(participant.name))}</span><span class="strong">${escapeHtml(participant.name)}</span></span></td>
+                    <td class="number strong">${formatOptionalNumber(participant.pointsWon)}</td>
+                    <td class="number">${formatOptionalNumber(participant.pointsPossible)}</td>
+                    <td class="number">${formatOptionalNumber(participant.correctPicks)} / ${formatNumber(season.games.length)}</td>
+                    <td class="number chance">${formatChance(participant.winChanceWithOneGameLeft)}</td>
+                    <td><button class="action-link" type="button" data-open-picks="${escapeHtml(participant.name)}">View picks →</button></td>
+                  </tr>
+                `).join("")}
+              </tbody>
+            </table>
+          </div>
+        `;
+      }
+
+      function gameStatus(game, pick) {
+        if (!game.winner) return `<span class="status-pill pending">Upcoming</span>`;
+        if (!pick || !pick.team) return `<span class="status-pill pending">No pick</span>`;
+        return `<span class="status-pill ${pick.correct ? "" : "miss"}">${pick.correct ? "Correct" : "Missed"}</span>`;
+      }
+
+      function gamesView() {
+        const selectedGame = season.games[state.gameIndex];
+        const entries = season.participants.map((participant) => {
+          const pick = selectedGame.picks[participant.name];
+          return `
+            <div class="pick-row">
+              <span class="pick-name">${escapeHtml(participant.name)}<span class="pick-team">${escapeHtml(pick.team || "No pick entered")}</span></span>
+              <span class="pick-meta">${formatOptionalNumber(pick.points)} pts ${gameStatus(selectedGame, pick)}</span>
+            </div>
+          `;
+        }).join("");
+
+        return `
+          <div class="section-heading">
+            <div>
+              <h2>Games &amp; results</h2>
+              <p>Choose an entry to compare its pick and wager across every matchup.</p>
+            </div>
+            <div class="controls">
+              <input class="search" id="games-search" type="search" placeholder="Search bowl or team…" aria-label="Search bowl games">
+              <label class="visually-hidden" for="game-person">Show picks for</label>
+              <select class="control" id="game-person" aria-label="Show picks for">${participantOptions(state.person)}</select>
+            </div>
+          </div>
+          <div class="game-layout">
+            <div class="table-wrap game-list">
+              <table>
+                <thead><tr><th scope="col">#</th><th scope="col">Bowl game</th><th scope="col">Matchup</th><th scope="col">Pick</th><th scope="col">Wager</th><th scope="col">Result</th></tr></thead>
+                <tbody>
+                  ${season.games.map((game, index) => {
+                    const pick = game.picks[state.person];
+                    const searchable = `${game.bowl} ${game.location} ${game.teams.join(" ")} ${game.winner ?? ""}`.toLowerCase();
+                    return `
+                      <tr class="${index === state.gameIndex ? "is-selected" : ""}" data-game-row="${index}" data-search="${escapeHtml(searchable)}">
+                        <td class="number">${game.number}</td>
+                        <td><button class="game-select" type="button" data-game="${index}">${escapeHtml(game.bowl)}</button><span class="pick-team">${escapeHtml(game.location)}</span></td>
+                        <td class="matchup">${escapeHtml(game.teams[0])}<br>${escapeHtml(game.teams[1])}</td>
+                        <td>${escapeHtml(pick.team || "No pick")}</td>
+                        <td class="number">${formatOptionalNumber(pick.points)}</td>
+                        <td>${gameStatus(game, pick)}</td>
+                      </tr>
+                    `;
+                  }).join("")}
+                </tbody>
+              </table>
+            </div>
+            <aside class="detail-card" aria-label="Selected game picks">
+              <div class="detail-head">
+                <p class="eyebrow">Game ${selectedGame.number}</p>
+                <h3>${escapeHtml(selectedGame.bowl)}</h3>
+                <p>${escapeHtml(selectedGame.location)}</p>
+              </div>
+              <div class="detail-winner"><strong>Winner:</strong> ${escapeHtml(selectedGame.winner || "Not recorded")}</div>
+              <div class="pick-list">${entries}</div>
+            </aside>
+          </div>
+        `;
+      }
+
+      function picksView() {
+        const participant = season.participants.find((entry) => entry.name === state.person);
+        const gameRows = season.games.map((game) => {
+          const pick = game.picks[participant.name];
+          const earned = !game.winner || pick.points == null ? null : pick.correct ? pick.points : 0;
+          return `
+            <tr>
+              <td class="number">${game.number}</td>
+              <td><span class="strong">${escapeHtml(game.bowl)}</span><span class="pick-team">${escapeHtml(game.location)}</span></td>
+              <td class="matchup">${escapeHtml(game.teams[0])}<br>${escapeHtml(game.teams[1])}</td>
+              <td>${escapeHtml(pick.team || "No pick")}</td>
+              <td class="number">${formatOptionalNumber(pick.points)}</td>
+              <td>${gameStatus(game, pick)}</td>
+              <td class="number ${earned ? "points-earned" : "points-missed"}">${formatOptionalNumber(earned)}</td>
+            </tr>
+          `;
+        }).join("");
+
+        return `
+          <div class="section-heading">
+            <div>
+              <h2>Pick sheets</h2>
+              <p>See each entry’s selected team, assigned points, and result.</p>
+            </div>
+            <div class="controls">
+              <label class="visually-hidden" for="pick-person">Choose an entry</label>
+              <select class="control" id="pick-person" aria-label="Choose an entry">${participantOptions(state.person)}</select>
+            </div>
+          </div>
+          <div class="profile-summary">
+            <div class="profile-title">
+              <span class="avatar" aria-hidden="true">${escapeHtml(initials(participant.name))}</span>
+              <div><h3>${escapeHtml(participant.name)}</h3><p>${participant.rank == null ? "Pre-season · no rank yet" : `Rank #${participant.rank} in the pool`}</p></div>
+            </div>
+            <div class="profile-numbers">
+              <div><span>Points won</span><strong>${formatOptionalNumber(participant.pointsWon)}</strong></div>
+              <div><span>Correct picks</span><strong>${formatOptionalNumber(participant.correctPicks)} / ${formatNumber(season.games.length)}</strong></div>
+              <div><span>${participant.rank == null ? "Win chance" : "Win chance · 1 left"}</span><strong>${formatChance(participant.winChanceWithOneGameLeft)}</strong></div>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th scope="col">#</th><th scope="col">Bowl game</th><th scope="col">Matchup</th><th scope="col">Pick</th><th scope="col">Wager</th><th scope="col">Outcome</th><th scope="col">Points earned</th></tr></thead>
+              <tbody>${gameRows}</tbody>
+            </table>
+          </div>
+        `;
+      }
+
+      function filterRows(inputId) {
+        const input = document.getElementById(inputId);
+        if (!input) return;
+        input.addEventListener("input", () => {
+          const query = input.value.trim().toLowerCase();
+          view.querySelectorAll("tbody tr[data-search]").forEach((row) => {
+            row.hidden = !row.dataset.search.includes(query);
+          });
+        });
+      }
+
+      function render() {
+        document.querySelectorAll(".tab").forEach((tab) => {
+          const selected = tab.dataset.tab === state.tab;
+          tab.setAttribute("aria-selected", String(selected));
+          tab.tabIndex = selected ? 0 : -1;
+        });
+        view.setAttribute("aria-labelledby", `tab-${state.tab}`);
+        if (state.tab === "standings") {
+          view.innerHTML = standingsView();
+          filterRows("standings-search");
+        } else if (state.tab === "games") {
+          view.innerHTML = gamesView();
+          filterRows("games-search");
+        } else {
+          view.innerHTML = picksView();
+        }
+      }
+
+      tabs.addEventListener("click", (event) => {
+        const tab = event.target.closest("[data-tab]");
+        if (!tab || !season) return;
+        state.tab = tab.dataset.tab;
+        render();
+      });
+
+      seasonSelect.addEventListener("change", () => {
+        if (!seasons) return;
+        season = seasons.find((entry) => entry.id === seasonSelect.value);
+        state.person = season.participants.some((participant) => participant.name === state.person)
+          ? state.person
+          : season.participants[0].name;
+        state.gameIndex = 0;
+        updateStats();
+        render();
+      });
+
+      view.addEventListener("click", (event) => {
+        const openPicks = event.target.closest("[data-open-picks]");
+        const gameButton = event.target.closest("[data-game]");
+        if (openPicks) {
+          state.person = openPicks.dataset.openPicks;
+          state.tab = "picks";
+          render();
+        } else if (gameButton) {
+          state.gameIndex = Number(gameButton.dataset.game);
+          render();
+        }
+      });
+
+      view.addEventListener("change", (event) => {
+        if (event.target.id === "game-person" || event.target.id === "pick-person") {
+          state.person = event.target.value;
+          render();
+        }
+      });
+
+      fetch("./bowl-data.json")
+        .then((response) => {
+          if (!response.ok) throw new Error(`Could not load bowl data (${response.status}).`);
+          return response.json();
+        })
+        .then((data) => {
+          seasons = data.seasons;
+          season = seasons.find((entry) => entry.id === data.defaultSeason);
+          if (!season) throw new Error("The default season is missing from bowl data.");
+          state.person = season.participants[0].name;
+          seasonSelect.value = season.id;
+          updateStats();
+          render();
+        })
+        .catch((error) => {
+          view.innerHTML = `<div class="load-state"><strong>Season data could not be loaded.</strong>${escapeHtml(error.message)} Make sure bowl-data.json is published beside this page and open the site through a web server.</div>`;
+          snapshot.textContent = "Season data unavailable";
+        });
+    </script>
   </body>
 </html>
