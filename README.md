@@ -32,11 +32,11 @@ Only provide values actually produced by the simulation. Missing participant val
 
 ## Creating the 2026–27 picks form
 
-The [Apps Script generator](./create-2026-27-picks-form.gs) creates a Google Form with the 2026–27 participants and matchups. To run it, create a project at <https://script.google.com/>, paste in the script, and run `create2026_27PicksForm` once; each run creates a new form. Approve its Google Forms permission. The execution log contains the respondent link and editor link. Responses stay in the form’s Responses tab; share only the respondent link. The form does not update the public site.
+The [Apps Script generator](./create-2026-27-picks-form.gs) creates a new Google Form with the 2026–27 participants and matchups; it does not edit an existing form. To run it, create a project at <https://script.google.com/>, paste in the script, and run `create2026_27PicksForm` once. Approve its Google Forms permission. The execution log contains the respondent link and editor link. The new form has a team dropdown and a wager dropdown for each game. To publish a newly generated form, replace the respondent URL in both the link and iframe on [picks-2026-27.html](./picks-2026-27.html). Share only the respondent link.
 
-The form is embedded on [picks-2026-27.html](./picks-2026-27.html), linked from the dashboard when 2026–27 is selected.
+The public page now embeds the dropdown form. The previous bubble-grid form and its responses remain separate; responses do not transfer to a newly generated form. Responses stay in the relevant form’s Responses tab; neither form updates the public site.
 
-The wager grid requires one response per row and limits each column to one response, enforcing one use of every wager from 1 to 44. The generator disables email collection and the one-response limit. Before sharing, check the form’s responder-access setting so your family can open it. Without sign-in, Google Forms cannot prevent multiple submissions or verify the selected participant. The form allows edits; ask participants to use their response edit link rather than submitting again, then review the responses before publishing picks.
+The form asks participants to use each wager from 1 to 44 exactly once, but separate dropdown questions cannot enforce that rule across games; review wager assignments before publishing picks. The generator disables email collection and the one-response limit. Before sharing, check the form’s responder-access setting so your family can open it. Without sign-in, Google Forms cannot prevent multiple submissions or verify the selected participant. The form allows edits; ask participants to use their response edit link rather than submitting again.
 
 ## Publishing
 

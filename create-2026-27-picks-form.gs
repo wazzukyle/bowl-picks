@@ -58,13 +58,14 @@ function create2026_27PicksForm() {
     if (number !== index + 1 || !firstTeam || !secondTeam) {
       throw new Error(`Game ${index + 1} is missing a sequential number or two teams.`);
     }
-    return `${number}. ${bowl}: ${firstTeam} vs ${secondTeam}`;
+    return { number, bowl, firstTeam, secondTeam };
   });
   const wagers = Array.from({ length: GAME_COUNT }, (_, index) => String(index + 1));
 
   const form = FormApp.create("Bowl Picks 2026–27", true);
   form.setDescription(
-    "Choose one team for each matchup, then assign each wager value from 1 to 44 exactly once. " +
+    "Choose one team for each matchup, then assign wager values from 1 to 44. " +
+    "Please use each wager value exactly once; the dropdowns do not check for duplicate wagers, so review your picks before submitting. " +
     "Please submit one response and use its edit link if you need to make changes."
   );
   form.setCollectEmail(false);
@@ -84,25 +85,27 @@ function create2026_27PicksForm() {
     .setChoiceValues(PARTICIPANTS)
     .setRequired(true);
 
-  form.addGridItem()
+  form.addPageBreakItem()
     .setTitle("Team picks")
-    .setHelpText("For each matchup, choose the first or second team listed.")
-    .setRows(games)
-    .setColumns(["First team", "Second team"])
-    .setRequired(true);
+    .setHelpText("Choose one team from the dropdown for each matchup.");
+  games.forEach(({ number, bowl, firstTeam, secondTeam }) => {
+    form.addListItem()
+      .setTitle(`${number}. ${bowl}`)
+      .setHelpText("Choose the team you think will win.")
+      .setChoiceValues([firstTeam, secondTeam])
+      .setRequired(true);
+  });
 
-  const wagerGrid = form.addGridItem()
+  form.addPageBreakItem()
     .setTitle("Wagers")
-    .setHelpText("Assign one different wager to each game. Every value from 1 to 44 must be used once.")
-    .setRows(games)
-    .setColumns(wagers)
-    .setRequired(true);
-  wagerGrid.setValidation(
-    FormApp.createGridValidation()
-      .setHelpText("Each wager value can be used for only one game.")
-      .requireLimitOneResponsePerColumn()
-      .build()
-  );
+    .setHelpText("Assign a value from 1 to 44 to each matchup. Use each value once; duplicates are not checked automatically.");
+  games.forEach(({ number, bowl, firstTeam, secondTeam }) => {
+    form.addListItem()
+      .setTitle(`${number}. ${bowl}`)
+      .setHelpText(`${firstTeam} vs ${secondTeam}`)
+      .setChoiceValues(wagers)
+      .setRequired(true);
+  });
 
   form.setAcceptingResponses(true);
   Logger.log(`Respondent URL: ${form.getPublishedUrl()}`);
