@@ -38,7 +38,7 @@ To set it up:
 
 1. Create a **new** project at <https://script.google.com/>.
 2. Replace `Code.gs` with the contents of `picks-2026-27-webapp.gs`. Add an HTML file named `Index` and paste in `picks-2026-27-webapp.html`.
-3. Run `setupResponseSheet_` once and approve the spreadsheet permission. The execution log gives you the private response spreadsheet URL.
+3. Run `setupResponseSheet` once and approve the spreadsheet permission. The execution log gives you the private response spreadsheet URL.
 4. Deploy as a **Web app**, choose **Execute as me**, and allow access to **Anyone** if your Google account offers that setting.
 5. After deployment, put the web app URL in both the link and iframe on [picks-2026-27.html](./picks-2026-27.html). Share the web app URL, never the response spreadsheet URL.
 

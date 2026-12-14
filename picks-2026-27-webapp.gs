@@ -62,7 +62,7 @@ function getPicksFormData() {
   return { participants: PARTICIPANTS, games: GAMES };
 }
 
-function setupResponseSheet_() {
+function setupResponseSheet() {
   const properties = PropertiesService.getScriptProperties();
   const existingId = properties.getProperty(RESPONSE_SHEET_ID_PROPERTY);
   if (existingId) {
