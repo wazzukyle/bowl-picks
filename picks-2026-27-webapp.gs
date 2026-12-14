@@ -1,5 +1,6 @@
 const GAME_COUNT = 44;
-const RESPONSE_SHEET_ID_PROPERTY = "BOWL_PICKS_2026_27_RESPONSE_SHEET_ID";
+const RESPONSE_SPREADSHEET_ID = "PASTE_RESPONSE_SPREADSHEET_ID_HERE";
+const RESPONSE_SPREADSHEET_NAME = "Bowl Picks 2026–27 Responses";
 const RESPONSE_SHEET_NAME = "Responses";
 const PARTICIPANTS = [
   "Alice", "Asher", "Caleb", "David", "Ellen", "Jacqui", "Kelly", "Kyle",
@@ -63,32 +64,29 @@ function getPicksFormData() {
 }
 
 function setupResponseSheet() {
-  const properties = PropertiesService.getScriptProperties();
-  const existingId = properties.getProperty(RESPONSE_SHEET_ID_PROPERTY);
-  if (existingId) {
-    const existingSpreadsheet = SpreadsheetApp.openById(existingId);
-    if (!existingSpreadsheet.getSheetByName(RESPONSE_SHEET_NAME)) {
-      throw new Error("The configured response spreadsheet is missing its Responses sheet.");
-    }
-    Logger.log(`Response spreadsheet: ${existingSpreadsheet.getUrl()}`);
-    return;
+  const spreadsheet = getResponseSpreadsheet_();
+  let sheet = spreadsheet.getSheetByName(RESPONSE_SHEET_NAME);
+  if (!sheet) {
+    sheet = spreadsheet.insertSheet(RESPONSE_SHEET_NAME);
   }
-
-  const spreadsheet = SpreadsheetApp.create("Bowl Picks 2026–27 Responses");
-  const sheet = spreadsheet.getSheets()[0];
-  sheet.setName(RESPONSE_SHEET_NAME);
   const headers = [
     "Submission ID", "Submitted At", "Participant", "Game", "Bowl", "Location",
     "Matchup", "Team Pick", "Points"
   ];
-  sheet.getRange(1, 1, 1, headers.length).setValues([headers]);
-  sheet.setFrozenRows(1);
-  sheet.getRange(1, 1, 1, headers.length)
-    .setFontWeight("bold")
-    .setBackground("#101a2d")
-    .setFontColor("#ffffff");
+  if (sheet.getLastRow() === 0) {
+    sheet.getRange(1, 1, 1, headers.length).setValues([headers]);
+    sheet.setFrozenRows(1);
+    sheet.getRange(1, 1, 1, headers.length)
+      .setFontWeight("bold")
+      .setBackground("#101a2d")
+      .setFontColor("#ffffff");
+  } else {
+    const existingHeaders = sheet.getRange(1, 1, 1, headers.length).getValues()[0];
+    if (headers.some((header, index) => existingHeaders[index] !== header)) {
+      throw new Error("The Responses tab contains unexpected data; it was not changed.");
+    }
+  }
   spreadsheet.setSpreadsheetTimeZone(Session.getScriptTimeZone());
-  properties.setProperty(RESPONSE_SHEET_ID_PROPERTY, spreadsheet.getId());
   Logger.log(`Response spreadsheet: ${spreadsheet.getUrl()}`);
 }
 
@@ -127,17 +125,7 @@ function submitPicks(payload) {
   }
 
   try {
-    const spreadsheetId = PropertiesService.getScriptProperties()
-      .getProperty(RESPONSE_SHEET_ID_PROPERTY);
-    if (!spreadsheetId) {
-      throw new Error("The response sheet is not set up yet. Contact the pool organizer.");
-    }
-    const spreadsheet = SpreadsheetApp.openById(spreadsheetId);
-    const sheet = spreadsheet.getSheetByName(RESPONSE_SHEET_NAME);
-    if (!sheet) {
-      throw new Error("The response sheet is unavailable. Contact the pool organizer.");
-    }
-
+    const sheet = getResponseSheet_();
     const submissionId = Utilities.getUuid();
     const submittedAt = new Date();
     const rows = picks.map((pick, index) => {
@@ -162,4 +150,25 @@ function submitPicks(payload) {
   }
 
   return { message: "Your picks have been saved. The public standings are updated separately." };
+}
+
+function getResponseSpreadsheet_() {
+  if (RESPONSE_SPREADSHEET_ID === "PASTE_RESPONSE_SPREADSHEET_ID_HERE") {
+    throw new Error("Set RESPONSE_SPREADSHEET_ID to the ID of the dedicated response spreadsheet.");
+  }
+
+  const spreadsheet = SpreadsheetApp.openById(RESPONSE_SPREADSHEET_ID);
+  if (spreadsheet.getName() !== RESPONSE_SPREADSHEET_NAME) {
+    throw new Error(`The configured spreadsheet must be named "${RESPONSE_SPREADSHEET_NAME}".`);
+  }
+
+  return spreadsheet;
+}
+
+function getResponseSheet_() {
+  const sheet = getResponseSpreadsheet_().getSheetByName(RESPONSE_SHEET_NAME);
+  if (!sheet || sheet.getLastRow() === 0) {
+    throw new Error("The response sheet is not set up yet. Contact the pool organizer.");
+  }
+  return sheet;
 }

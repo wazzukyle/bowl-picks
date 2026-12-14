@@ -36,13 +36,15 @@ The [Apps Script web app](./picks-2026-27-webapp.gs) and its [HTML page](./picks
 
 To set it up:
 
-1. Create a **new** project at <https://script.google.com/>.
-2. Replace `Code.gs` with the contents of `picks-2026-27-webapp.gs`. Add an HTML file named `Index` and paste in `picks-2026-27-webapp.html`.
-3. Run `setupResponseSheet` once and approve the spreadsheet permission. The execution log gives you the private response spreadsheet URL.
-4. Deploy as a **Web app**, choose **Execute as me**, and allow access to **Anyone** if your Google account offers that setting.
-5. After deployment, put the web app URL in both the link and iframe on [picks-2026-27.html](./picks-2026-27.html). Share the web app URL, never the response spreadsheet URL.
+1. Create a dedicated, private Google Sheet named `Bowl Picks 2026–27 Responses`.
+2. Copy the spreadsheet ID from its URL (the text between `/d/` and `/edit`).
+3. Create a project at <https://script.google.com/>. Replace `Code.gs` with `picks-2026-27-webapp.gs`, set `RESPONSE_SPREADSHEET_ID` to the ID you copied, then add an HTML file named `Index` and paste in `picks-2026-27-webapp.html`.
+4. In **Project Settings**, enable the `appsscript.json` manifest file and replace it with `picks-2026-27-webapp.appsscript.json`.
+5. Run `setupResponseSheet` once and authorize access. The execution log gives you the private spreadsheet URL.
+6. Deploy as a **Web app**, choose **Execute as me**, and allow access to **Anyone** if your Google account offers that setting.
+7. After deployment, put the web app URL in both the link and iframe on [picks-2026-27.html](./picks-2026-27.html). Share the web app URL, never the response spreadsheet URL.
 
-The response spreadsheet is created in the owner's Drive and is not shared with respondents. The public app accepts anonymous submissions, so it cannot verify a participant's identity or prevent someone from submitting more than once. Each submission is recorded separately, and the public standings are not updated automatically. Until the web app is deployed and linked, the picks page continues to use the Google Form.
+Important permission limitation: Google Apps Script requires the broad `spreadsheets` OAuth scope for a web app to write to a spreadsheet. That authorization persists until you revoke it in your Google Account, and revoking it will stop submissions. The app code uses only the configured spreadsheet ID and checks its exact name; it does not enumerate, create, or modify other spreadsheets. This limits what the current code does, but it is not a Google-enforced per-file permission boundary. The response spreadsheet itself should remain private. The public app accepts anonymous submissions, so it cannot verify a participant's identity or prevent someone from submitting more than once. Each submission is recorded separately, and the public standings are not updated automatically. Until the web app is deployed and linked, the picks page continues to use the Google Form.
 
 ## Google Forms alternative
 
