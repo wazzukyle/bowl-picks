@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Submit your picks for the 2026–27 bowl pool.">
+    <meta name="theme-color" content="#101a2d">
+    <title>Enter Picks | Bowl Picks 2026–27</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --ink: #17243a;
+        --muted: #6b778a;
+        --line: #e4e9f0;
+        --paper: #fff;
+        --canvas: #f3f6fa;
+        --navy: #101a2d;
+        --blue: #4169e1;
+      }
+
+      * { box-sizing: border-box; }
+
+      body {
+        margin: 0;
+        background: var(--canvas);
+        color: var(--ink);
+        font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        font-size: 14px;
+        line-height: 1.5;
+      }
+
+      .topbar { background: var(--navy); color: #fff; }
+      .topbar-inner, main, footer { width: min(1120px, calc(100% - 40px)); margin: 0 auto; }
+      .topbar-inner { min-height: 68px; display: flex; align-items: center; justify-content: space-between; gap: 18px; }
+      .brand { display: flex; align-items: center; gap: 11px; color: #fff; font-size: 14px; font-weight: 850; letter-spacing: .12em; text-decoration: none; }
+      .brand-mark { display: grid; width: 32px; height: 32px; place-items: center; border-radius: 9px; background: #f0c05a; color: var(--navy); font-size: 17px; letter-spacing: 0; }
+      .section-link { color: #c4cede; font-size: 12px; font-weight: 700; text-decoration: none; }
+      .section-link:hover { color: #fff; }
+
+      main { padding: 34px 0 46px; }
+      .eyebrow { margin: 0 0 6px; color: var(--blue); font-size: 11px; font-weight: 850; letter-spacing: .14em; text-transform: uppercase; }
+      h1 { margin: 0; color: var(--navy); font-size: clamp(29px, 4vw, 40px); letter-spacing: -.045em; line-height: 1.1; }
+      .intro-copy { max-width: 760px; margin: 10px 0 18px; color: var(--muted); }
+      .open-form { display: inline-flex; margin-bottom: 18px; padding: 9px 13px; border-radius: 8px; background: var(--blue); color: #fff; font-size: 12px; font-weight: 800; text-decoration: none; }
+      .open-form:hover { background: #3156c6; }
+      .notice { margin-bottom: 14px; padding: 11px 13px; border: 1px solid #dfe7f3; border-radius: 9px; background: #f6f9fd; color: #526177; font-size: 12px; }
+      .form-panel { overflow: hidden; border: 1px solid var(--line); border-radius: 13px; background: var(--paper); box-shadow: 0 4px 16px rgb(22 37 61 / 3%); }
+      iframe { display: block; width: 100%; height: 5200px; border: 0; background: #fff; }
+      footer { padding: 18px 0 25px; color: #768297; font-size: 11px; }
+
+      @media (max-width: 640px) {
+        .topbar-inner, main, footer { width: min(100% - 24px, 1120px); }
+        .topbar-inner { min-height: 60px; }
+        main { padding: 25px 0 35px; }
+        iframe { height: 5600px; }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="./index.html" aria-label="Bowl Picks dashboard">
+          <span class="brand-mark" aria-hidden="true">B</span>
+          <span>BOWL PICKS</span>
+        </a>
+        <a class="section-link" href="./index.html">Dashboard</a>
+      </div>
+    </header>
+
+    <main>
+      <p class="eyebrow">2026–27 season</p>
+      <h1>Enter your picks</h1>
+      <p class="intro-copy">Choose one team for each matchup and assign every wager from 1 to 44 exactly once. The form is managed separately from the public standings.</p>
+      <a class="open-form" href="https://docs.google.com/forms/d/e/1FAIpQLSfWfFmDsO0nxqH_bkjXBSACk-j-gJU4CYaq1NuB9g4IxnLbig/viewform" target="_blank" rel="noopener">Open the form in a new tab</a>
+      <div class="notice">Submit one response. If you need to make a correction, use the response edit link after submitting rather than submitting again.</div>
+      <section class="form-panel" aria-label="2026–27 bowl picks form">
+        <iframe
+          title="Bowl Picks 2026–27 response form"
+          src="https://docs.google.com/forms/d/e/1FAIpQLSfWfFmDsO0nxqH_bkjXBSACk-j-gJU4CYaq1NuB9g4IxnLbig/viewform?embedded=true"
+          loading="lazy"
+          allowfullscreen>
+          Loading the pick form…
+        </iframe>
+      </section>
+    </main>
+
+    <footer>Responses are stored in the form and do not update the public standings automatically.</footer>
+  </body>
+</html>
