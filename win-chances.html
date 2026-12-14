@@ -200,9 +200,8 @@
           </div>
         </div>
         <div class="notice" id="simulation-status" role="status">Loading simulation data…</div>
-        <div class="legend" id="legend" aria-label="Chance color scale">
-          <span id="legend-min">Low</span><span class="legend-gradient" aria-hidden="true"></span><span id="legend-max">High</span>
-          <span>lower chance</span><span aria-hidden="true">→</span><span>higher chance</span>
+        <div class="legend" id="legend" aria-label="Each row is scaled from its lowest to highest chance">
+          <span>Lowest in row</span><span class="legend-gradient" aria-hidden="true"></span><span>Highest in row</span>
         </div>
         <div class="table-wrap" id="table-wrap">
           <div class="load-state"><strong>Loading games…</strong></div>
@@ -210,14 +209,12 @@
       </section>
     </main>
 
-    <footer>Color scale is relative to the minimum and maximum percentages in the selected season. Blank cells mean the simulation has no value for that checkpoint.</footer>
+    <footer>Each row has its own scale: the lowest chance is red and the highest is green. Equal values share the middle color. Blank cells mean the simulation has no value for that checkpoint.</footer>
 
     <script>
       const seasonSelect = document.querySelector("#season-select");
       const tableWrap = document.querySelector("#table-wrap");
       const status = document.querySelector("#simulation-status");
-      const legendMin = document.querySelector("#legend-min");
-      const legendMax = document.querySelector("#legend-max");
       const search = document.querySelector("#game-search");
       let seasons;
       let selectedSeason;
@@ -260,6 +257,7 @@
         const rows = selectedSeason.games.map((game) => {
           const checkpoint = checkpoints.get(game.number);
           const chances = {};
+          const rowValues = [];
           for (const participant of selectedSeason.participants) {
             const chance = validateChance(
               checkpoint?.entries?.[participant.name],
@@ -268,32 +266,31 @@
               participant.name
             );
             chances[participant.name] = chance;
-            if (chance != null) values.push(chance);
+            if (chance != null) {
+              values.push(chance);
+              rowValues.push(chance);
+            }
           }
-          return { game, chances };
+          const bounds = rowValues.length
+            ? { min: Math.min(...rowValues), max: Math.max(...rowValues) }
+            : { min: 0, max: 0 };
+          return { game, chances, bounds };
         });
         return { rows, values };
       }
 
-      function chanceCell(value, participant, game) {
+      function chanceCell(value, participant, game, rowBounds) {
         if (value == null) {
           return `<td class="chance-cell" aria-label="${escapeHtml(participant.name)}: no simulation value">—</td>`;
         }
-        return `<td class="chance-cell" style="--chance-color:${chanceColor(value, bounds.min, bounds.max)}" title="${escapeHtml(participant.name)} chance to win the season before game ${game.number}">${formatChance(value)}</td>`;
+        return `<td class="chance-cell" style="--chance-color:${chanceColor(value, rowBounds.min, rowBounds.max)}" title="${escapeHtml(participant.name)} chance to win the season before game ${game.number}">${formatChance(value)}</td>`;
       }
-
-      let bounds = { min: 0, max: 0 };
 
       function render() {
         const { rows, values } = getGameChances();
-        bounds = values.length
-          ? { min: Math.min(...values), max: Math.max(...values) }
-          : { min: 0, max: 0 };
         const hasSimulation = values.length > 0;
-        legendMin.textContent = hasSimulation ? formatChance(bounds.min) : "—";
-        legendMax.textContent = hasSimulation ? formatChance(bounds.max) : "—";
         status.textContent = hasSimulation
-          ? `${new Intl.NumberFormat().format(values.length)} checkpoint chances loaded for ${selectedSeason.label}. Each value is based on results from games played earlier in the season. Green marks the highest value; red marks the lowest.`
+          ? `${new Intl.NumberFormat().format(values.length)} checkpoint chances loaded for ${selectedSeason.label}. Each row is scaled independently: red is that row’s lowest chance and green is its highest.`
           : `No simulation results for ${selectedSeason.label} yet. The checkpoint table is ready; chance cells will fill in when win-chances.json contains simulation output.`;
 
         const participantHeaders = selectedSeason.participants.map((participant) => `
@@ -311,10 +308,10 @@
               </tr>
             </thead>
             <tbody>
-              ${rows.map(({ game, chances }) => {
+              ${rows.map(({ game, chances, bounds }) => {
                 const searchable = `${game.bowl} ${game.location} ${game.teams.join(" ")}`.toLowerCase();
                 const cells = selectedSeason.participants.map((participant) => {
-                  return chanceCell(chances[participant.name], participant, game);
+                  return chanceCell(chances[participant.name], participant, game, bounds);
                 }).join("");
                 return `
                   <tr data-search="${escapeHtml(searchable)}">
