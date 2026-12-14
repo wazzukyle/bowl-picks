@@ -131,15 +131,14 @@
       table { width: 100%; min-width: 1240px; border-collapse: separate; border-spacing: 0; text-align: center; }
       th, td { padding: 9px 10px; border-right: 1px solid #edf0f4; border-bottom: 1px solid #edf0f4; }
       thead { position: sticky; top: 0; z-index: 3; }
-      thead tr:first-child th { background: #eaf0f8; color: #34445d; }
-      thead tr:nth-child(2) th { top: 37px; background: #f5f7fa; color: #69758a; }
+      thead th { background: #eaf0f8; color: #34445d; }
       th { font-size: 10px; font-weight: 850; letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; }
       tbody td { background: #fff; color: #3b4960; font-size: 12px; }
       tbody tr:hover td { filter: brightness(.98); }
       .left { text-align: left; }
       .game-col { width: 48px; }
       .bowl-col { min-width: 150px; }
-      .matchup-col { min-width: 220px; }
+      .matchup-col { min-width: 260px; }
       .game-name { color: var(--navy); font-weight: 800; }
       .location { display: block; margin-top: 2px; color: var(--muted); font-size: 10px; }
       .team-line { display: block; }
@@ -188,13 +187,13 @@
     <main>
       <p class="eyebrow">The family bowl pool</p>
       <h1>Win chance by game</h1>
-      <p class="intro-copy">See each entry’s chance of winning the pool under either outcome for every matchup. These percentages come from the separate simulation; this page does not calculate or estimate them.</p>
+      <p class="intro-copy">See each participant’s chance of winning the season at each game checkpoint. Each row is conditioned on the results of games played before the listed matchup. These percentages come from the separate simulation; this page does not calculate or estimate them.</p>
 
       <section class="panel" aria-labelledby="chance-heading">
         <div class="panel-head">
           <div>
-            <h2 id="chance-heading">Game-by-game rooting guide</h2>
-            <p>Each entry has one column per outcome: team 1 is the first team listed; team 2 is the second.</p>
+            <h2 id="chance-heading">Season win chance at each checkpoint</h2>
+            <p>Each participant has one column. The chance shown is for the moment just before the listed game begins.</p>
           </div>
           <div class="controls">
             <input class="search" id="game-search" type="search" placeholder="Search bowl or team…" aria-label="Search games">
@@ -211,7 +210,7 @@
       </section>
     </main>
 
-    <footer>Color scale is relative to the minimum and maximum percentages in the selected season. Blank cells mean the simulation has no value for that scenario.</footer>
+    <footer>Color scale is relative to the minimum and maximum percentages in the selected season. Blank cells mean the simulation has no value for that checkpoint.</footer>
 
     <script>
       const seasonSelect = document.querySelector("#season-select");
@@ -256,29 +255,31 @@
 
       function getGameChances() {
         const data = simulation.seasons?.[selectedSeason.id];
-        const simulatedGames = new Map((data?.games || []).map((game) => [Number(game.number), game]));
+        const checkpoints = new Map((data?.checkpoints || []).map((checkpoint) => [Number(checkpoint.beforeGame), checkpoint]));
         const values = [];
         const rows = selectedSeason.games.map((game) => {
-          const simulatedGame = simulatedGames.get(game.number);
-          const entries = {};
+          const checkpoint = checkpoints.get(game.number);
+          const chances = {};
           for (const participant of selectedSeason.participants) {
-            const raw = simulatedGame?.entries?.[participant.name];
-            const first = validateChance(raw?.team1, selectedSeason.id, game.number, participant.name);
-            const second = validateChance(raw?.team2, selectedSeason.id, game.number, participant.name);
-            entries[participant.name] = [first, second];
-            if (first != null) values.push(first);
-            if (second != null) values.push(second);
+            const chance = validateChance(
+              checkpoint?.entries?.[participant.name],
+              selectedSeason.id,
+              game.number,
+              participant.name
+            );
+            chances[participant.name] = chance;
+            if (chance != null) values.push(chance);
           }
-          return { game, entries };
+          return { game, chances };
         });
         return { rows, values };
       }
 
-      function chanceCell(value, participant, team) {
+      function chanceCell(value, participant, game) {
         if (value == null) {
           return `<td class="chance-cell" aria-label="${escapeHtml(participant.name)}: no simulation value">—</td>`;
         }
-        return `<td class="chance-cell" style="--chance-color:${chanceColor(value, bounds.min, bounds.max)}" title="${escapeHtml(participant.name)} chance if ${escapeHtml(team)} wins">${formatChance(value)}</td>`;
+        return `<td class="chance-cell" style="--chance-color:${chanceColor(value, bounds.min, bounds.max)}" title="${escapeHtml(participant.name)} chance to win the season before game ${game.number}">${formatChance(value)}</td>`;
       }
 
       let bounds = { min: 0, max: 0 };
@@ -292,34 +293,28 @@
         legendMin.textContent = hasSimulation ? formatChance(bounds.min) : "—";
         legendMax.textContent = hasSimulation ? formatChance(bounds.max) : "—";
         status.textContent = hasSimulation
-          ? `${new Intl.NumberFormat().format(values.length)} chance values loaded for ${selectedSeason.label}. Green marks the highest value; red marks the lowest.`
-          : `No simulation results for ${selectedSeason.label} yet. The rooting guide is ready; chance cells will fill in when win-chances.json contains simulation output.`;
+          ? `${new Intl.NumberFormat().format(values.length)} checkpoint chances loaded for ${selectedSeason.label}. Each value is based on results from games played earlier in the season. Green marks the highest value; red marks the lowest.`
+          : `No simulation results for ${selectedSeason.label} yet. The checkpoint table is ready; chance cells will fill in when win-chances.json contains simulation output.`;
 
         const participantHeaders = selectedSeason.participants.map((participant) => `
-          <th scope="colgroup" colspan="2">${escapeHtml(participant.name)}</th>
-        `).join("");
-        const outcomeHeaders = selectedSeason.participants.map(() => `
-          <th scope="col">Team 1</th><th scope="col">Team 2</th>
+          <th scope="col">${escapeHtml(participant.name)}</th>
         `).join("");
 
         tableWrap.innerHTML = `
           <table>
             <thead>
               <tr>
-                <th scope="col" rowspan="2" class="game-col">#</th>
-                <th scope="col" rowspan="2" class="bowl-col left">Bowl game</th>
-                <th scope="col" rowspan="2" class="matchup-col left">Matchup</th>
+                <th scope="col" class="game-col">#</th>
+                <th scope="col" class="bowl-col left">Bowl game</th>
+                <th scope="col" class="matchup-col left">Matchup</th>
                 ${participantHeaders}
               </tr>
-              <tr>${outcomeHeaders}</tr>
             </thead>
             <tbody>
-              ${rows.map(({ game, entries }) => {
+              ${rows.map(({ game, chances }) => {
                 const searchable = `${game.bowl} ${game.location} ${game.teams.join(" ")}`.toLowerCase();
                 const cells = selectedSeason.participants.map((participant) => {
-                  const [team1Chance, team2Chance] = entries[participant.name];
-                          return chanceCell(team1Chance, participant, game.teams[0])
-                            + chanceCell(team2Chance, participant, game.teams[1]);
+                  return chanceCell(chances[participant.name], participant, game);
                 }).join("");
                 return `
                   <tr data-search="${escapeHtml(searchable)}">
