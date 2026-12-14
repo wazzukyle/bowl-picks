@@ -67,7 +67,6 @@ function create2026_27PicksForm() {
     "Choose one team for each matchup, then assign each wager value from 1 to 44 exactly once. " +
     "Please submit one response and use its edit link if you need to make changes."
   );
-  form.setRequireLogin(false);
   form.setCollectEmail(false);
   form.setLimitOneResponsePerUser(false);
   form.setAllowResponseEdits(true);
