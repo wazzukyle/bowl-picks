@@ -1,0 +1,456 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base target="_top">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#101a2d">
+    <title>Bowl Picks 2026–27</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --ink: #17243a;
+        --muted: #6b778a;
+        --line: #e4e9f0;
+        --paper: #fff;
+        --canvas: #f3f6fa;
+        --navy: #101a2d;
+        --blue: #4169e1;
+        --gold: #f0c05a;
+        --red: #a63b44;
+        --green: #18764d;
+      }
+
+      * { box-sizing: border-box; }
+
+      body {
+        margin: 0;
+        background: var(--canvas);
+        color: var(--ink);
+        font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        font-size: 13px;
+        line-height: 1.4;
+      }
+
+      button, select { font: inherit; }
+      button, select { cursor: pointer; }
+
+      .app-shell {
+        width: min(1280px, calc(100% - 24px));
+        margin: 0 auto;
+        padding: 18px 0 24px;
+      }
+
+      .eyebrow {
+        margin: 0 0 3px;
+        color: var(--blue);
+        font-size: 10px;
+        font-weight: 850;
+        letter-spacing: .14em;
+        text-transform: uppercase;
+      }
+
+      h1 {
+        margin: 0;
+        color: var(--navy);
+        font-size: clamp(24px, 3vw, 32px);
+        letter-spacing: -.04em;
+        line-height: 1.1;
+      }
+
+      .intro {
+        margin: 7px 0 14px;
+        color: var(--muted);
+      }
+
+      .participant-bar {
+        display: flex;
+        align-items: end;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 10px;
+        padding: 10px 12px;
+        border: 1px solid var(--line);
+        border-radius: 9px;
+        background: var(--paper);
+      }
+
+      .participant-field {
+        display: grid;
+        gap: 4px;
+        width: min(260px, 100%);
+        color: var(--ink);
+        font-size: 11px;
+        font-weight: 750;
+      }
+
+      select {
+        min-width: 0;
+        min-height: 32px;
+        padding: 4px 7px;
+        border: 1px solid #cbd4e1;
+        border-radius: 6px;
+        background: #fff;
+        color: var(--ink);
+        font-size: 12px;
+      }
+
+      select:focus, button:focus-visible {
+        outline: 2px solid var(--blue);
+        outline-offset: 2px;
+      }
+
+      .points-count {
+        padding: 6px 9px;
+        border-radius: 999px;
+        background: #e9eef8;
+        color: #33486f;
+        font-size: 11px;
+        font-weight: 800;
+        white-space: nowrap;
+      }
+
+      .table-wrap {
+        overflow-x: auto;
+        border: 1px solid var(--line);
+        border-radius: 9px;
+        background: var(--paper);
+      }
+
+      table {
+        width: 100%;
+        min-width: 850px;
+        border-collapse: separate;
+        border-spacing: 0;
+        table-layout: fixed;
+      }
+
+      th {
+        position: sticky;
+        top: 0;
+        z-index: 1;
+        padding: 8px 7px;
+        background: var(--navy);
+        color: #fff;
+        font-size: 10px;
+        font-weight: 800;
+        letter-spacing: .04em;
+        text-align: left;
+        text-transform: uppercase;
+      }
+
+      td {
+        height: 42px;
+        padding: 4px 7px;
+        border-bottom: 1px solid var(--line);
+        vertical-align: middle;
+      }
+
+      tbody tr:nth-child(even) { background: #f8fafd; }
+      tbody tr:last-child td { border-bottom: 0; }
+      th:nth-child(1), td:nth-child(1) { width: 42px; text-align: center; }
+      th:nth-child(2), td:nth-child(2) { width: 190px; }
+      th:nth-child(3), td:nth-child(3) { width: 300px; }
+      th:nth-child(4), td:nth-child(4) { width: auto; }
+      th:nth-child(5), td:nth-child(5) { width: 86px; }
+
+      .game-number {
+        color: var(--muted);
+        font-size: 11px;
+        font-weight: 800;
+      }
+
+      .bowl-name {
+        display: block;
+        color: var(--ink);
+        font-size: 12px;
+        font-weight: 800;
+        line-height: 1.25;
+      }
+
+      .bowl-location {
+        display: block;
+        margin-top: 1px;
+        color: var(--muted);
+        font-size: 10px;
+      }
+
+      .matchup {
+        color: #46556c;
+        font-size: 11px;
+        line-height: 1.25;
+      }
+
+      .team-select, .points-select { width: 100%; }
+      .points-select { text-align: center; }
+
+      .submit-bar {
+        position: sticky;
+        bottom: 0;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-top: 10px;
+        padding: 9px 12px;
+        border: 1px solid var(--line);
+        border-radius: 9px;
+        background: rgb(255 255 255 / 96%);
+        box-shadow: 0 -3px 12px rgb(22 37 61 / 5%);
+      }
+
+      .note, .status {
+        margin: 0;
+        font-size: 11px;
+      }
+
+      .note { color: var(--muted); }
+      .status { font-weight: 750; }
+      .status.error { color: var(--red); }
+      .status.success { color: var(--green); }
+
+      .submit-actions {
+        display: flex;
+        align-items: center;
+        justify-content: end;
+        gap: 10px;
+      }
+
+      button {
+        min-height: 34px;
+        padding: 7px 14px;
+        border: 0;
+        border-radius: 7px;
+        background: var(--blue);
+        color: #fff;
+        font-size: 12px;
+        font-weight: 800;
+        white-space: nowrap;
+      }
+
+      button:disabled {
+        cursor: wait;
+        opacity: .58;
+      }
+
+      @media (max-width: 680px) {
+        .app-shell { width: min(100% - 16px, 1280px); padding-top: 12px; }
+        .participant-bar { align-items: start; flex-direction: column; }
+        .participant-field { width: 100%; }
+        .submit-bar { align-items: stretch; flex-direction: column; }
+        .submit-actions { justify-content: space-between; }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="app-shell">
+      <header>
+        <p class="eyebrow">2026–27 season</p>
+        <h1>Enter your bowl picks</h1>
+        <p class="intro">Choose a team and points value for every game. All 44 matchups are listed together so you can compare your picks as you assign points.</p>
+      </header>
+
+      <form id="picks-form">
+        <div class="participant-bar">
+          <label class="participant-field" for="participant">
+            Participant
+            <select id="participant" name="participant" required disabled>
+              <option value="">Loading participants…</option>
+            </select>
+          </label>
+          <div class="points-count" id="points-count" aria-live="polite">0 / 44 points assigned</div>
+        </div>
+
+        <div class="table-wrap">
+          <table aria-label="All 44 bowl games and picks">
+            <thead>
+              <tr>
+                <th scope="col">#</th>
+                <th scope="col">Bowl / location</th>
+                <th scope="col">Matchup</th>
+                <th scope="col">Team pick</th>
+                <th scope="col">Points</th>
+              </tr>
+            </thead>
+            <tbody id="game-rows">
+              <tr><td colspan="5">Loading games…</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="submit-bar">
+          <p class="note">Use every point value from 1 to 44 once. Only the organizer can view picks; corrections create another submission.</p>
+          <div class="submit-actions">
+            <p class="status" id="status" role="status" aria-live="polite"></p>
+            <button id="submit-button" type="submit" disabled>Submit picks</button>
+          </div>
+        </div>
+      </form>
+    </main>
+
+    <script>
+      const GAME_COUNT = 44;
+      const form = document.getElementById("picks-form");
+      const participantSelect = document.getElementById("participant");
+      const gameRows = document.getElementById("game-rows");
+      const pointsCount = document.getElementById("points-count");
+      const status = document.getElementById("status");
+      const submitButton = document.getElementById("submit-button");
+      let games = [];
+
+      function setStatus(message, kind) {
+        status.textContent = message;
+        status.className = kind ? `status ${kind}` : "status";
+      }
+
+      function appendOption(select, value, label) {
+        const option = document.createElement("option");
+        option.value = value;
+        option.textContent = label;
+        select.appendChild(option);
+      }
+
+      function makeSelect(className, label, options, placeholder) {
+        const select = document.createElement("select");
+        select.className = className;
+        select.setAttribute("aria-label", label);
+        select.required = true;
+        appendOption(select, "", placeholder);
+        options.forEach(option => appendOption(select, option.value, option.label));
+        return select;
+      }
+
+      function renderForm(data) {
+        if (!data || !Array.isArray(data.games) || data.games.length !== GAME_COUNT ||
+            !Array.isArray(data.participants) || data.participants.length === 0) {
+          throw new Error("The game list could not be loaded. Contact the pool organizer.");
+        }
+        games = data.games;
+
+        participantSelect.replaceChildren();
+        appendOption(participantSelect, "", "Choose your name");
+        data.participants.forEach(name => appendOption(participantSelect, name, name));
+        participantSelect.disabled = false;
+
+        gameRows.replaceChildren();
+        games.forEach(game => {
+          const row = document.createElement("tr");
+
+          const numberCell = document.createElement("td");
+          numberCell.className = "game-number";
+          numberCell.textContent = String(game.number);
+
+          const bowlCell = document.createElement("td");
+          const bowlName = document.createElement("span");
+          bowlName.className = "bowl-name";
+          bowlName.textContent = game.bowl;
+          const location = document.createElement("span");
+          location.className = "bowl-location";
+          location.textContent = game.location;
+          bowlCell.append(bowlName, location);
+
+          const matchupCell = document.createElement("td");
+          matchupCell.className = "matchup";
+          matchupCell.textContent = `${game.teams[0]} vs ${game.teams[1]}`;
+
+          const teamCell = document.createElement("td");
+          const teamSelect = makeSelect(
+            "team-select",
+            `Game ${game.number} team pick`,
+            game.teams.map(team => ({ value: team, label: team })),
+            "Choose team"
+          );
+          teamSelect.id = `team-${game.number}`;
+          teamCell.appendChild(teamSelect);
+
+          const pointsCell = document.createElement("td");
+          const pointOptions = Array.from({ length: GAME_COUNT }, (_, index) => {
+            const value = String(index + 1);
+            return { value, label: value };
+          });
+          const pointsSelect = makeSelect(
+            "points-select",
+            `Game ${game.number} points`,
+            pointOptions,
+            "Points"
+          );
+          pointsSelect.id = `points-${game.number}`;
+          pointsSelect.addEventListener("change", updatePointOptions);
+          pointsCell.appendChild(pointsSelect);
+
+          row.append(numberCell, bowlCell, matchupCell, teamCell, pointsCell);
+          gameRows.appendChild(row);
+        });
+
+        submitButton.disabled = false;
+        updatePointOptions();
+      }
+
+      function updatePointOptions() {
+        const selects = Array.from(document.querySelectorAll(".points-select"));
+        const usedValues = new Set(selects.map(select => select.value).filter(Boolean));
+        selects.forEach(select => {
+          Array.from(select.options).forEach(option => {
+            option.disabled = Boolean(option.value && option.value !== select.value && usedValues.has(option.value));
+          });
+        });
+        pointsCount.textContent = `${usedValues.size} / ${GAME_COUNT} points assigned`;
+      }
+
+      function getPicks() {
+        return games.map(game => ({
+          gameNumber: game.number,
+          team: document.getElementById(`team-${game.number}`).value,
+          points: Number(document.getElementById(`points-${game.number}`).value)
+        }));
+      }
+
+      form.addEventListener("submit", event => {
+        event.preventDefault();
+        setStatus("", "");
+
+        if (!participantSelect.value) {
+          setStatus("Choose your name before submitting.", "error");
+          participantSelect.focus();
+          return;
+        }
+
+        const picks = getPicks();
+        const missingIndex = picks.findIndex(pick => !pick.team || !pick.points);
+        if (missingIndex !== -1) {
+          const gameNumber = games[missingIndex].number;
+          setStatus(`Choose a team and points for game ${gameNumber}.`, "error");
+          document.getElementById(!picks[missingIndex].team ? `team-${gameNumber}` : `points-${gameNumber}`).focus();
+          return;
+        }
+        if (new Set(picks.map(pick => pick.points)).size !== GAME_COUNT) {
+          setStatus("Use each points value from 1 to 44 exactly once.", "error");
+          return;
+        }
+
+        submitButton.disabled = true;
+        setStatus("Saving your picks…", "");
+        google.script.run
+          .withSuccessHandler(result => {
+            setStatus(result.message, "success");
+            form.querySelectorAll("select").forEach(select => { select.disabled = true; });
+          })
+          .withFailureHandler(error => {
+            setStatus(error && error.message ? error.message : "Your picks could not be saved. Please try again.", "error");
+            submitButton.disabled = false;
+          })
+          .submitPicks({ participant: participantSelect.value, picks });
+      });
+
+      google.script.run
+        .withSuccessHandler(renderForm)
+        .withFailureHandler(error => {
+          gameRows.innerHTML = '<tr><td colspan="5">Could not load the games. Please reload or contact the pool organizer.</td></tr>';
+          setStatus(error && error.message ? error.message : "The game list could not be loaded.", "error");
+          participantSelect.disabled = true;
+          submitButton.disabled = true;
+        })
+        .getPicksFormData();
+    </script>
+  </body>
+</html>

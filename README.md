@@ -30,15 +30,23 @@ Add percentages from the separate simulation to `win-chances.json`. Each checkpo
 
 Only provide values actually produced by the simulation. Missing participant values or checkpoints appear as blank cells.
 
-## Creating the 2026–27 picks form
+## 2026–27 one-page picks table
 
-The [Apps Script](./create-2026-27-picks-form.gs) can create a new form with `create2026_27PicksForm` or update the existing form in place with `update2026_27PicksFormInPlace`. The in-place update adds bowl locations and groups each game's team and points dropdowns together, in four pages of 11 games. Google Forms cannot dynamically repeat an answer from a previous page or place two dropdown questions side by side; grouping the questions keeps each team choice directly above its points dropdown.
+The [Apps Script web app](./picks-2026-27-webapp.gs) and its [HTML page](./picks-2026-27-webapp.html) create a compact, single-page table with all 44 games. Each row shows the bowl and location, matchup, team dropdown, and points dropdown. The app checks that every team choice is valid and every points value from 1 to 44 is used exactly once.
 
-The public page embeds the latest respondent form. The earlier form and its responses remain separate and are not transferred. When creating another form, update both its respondent link and iframe source on [picks-2026-27.html](./picks-2026-27.html); never publish the editor URL.
+To set it up:
 
-To update the current form without changing its respondent URL, copy the script into its Apps Script project, set `FORM_ID_TO_UPDATE` to the ID from the private editor URL, and run `update2026_27PicksFormInPlace` once. Do not publish the editor ID. The updater verifies the existing question structure before changing titles, help text, and order; it does not delete the pick questions or create a new form. Existing responses remain in the same form. Do not run `create2026_27PicksForm` unless you intend to create a separate form with a new respondent URL.
+1. Create a **new** project at <https://script.google.com/>.
+2. Replace `Code.gs` with the contents of `picks-2026-27-webapp.gs`. Add an HTML file named `Index` and paste in `picks-2026-27-webapp.html`.
+3. Run `setupResponseSheet_` once and approve the spreadsheet permission. The execution log gives you the private response spreadsheet URL.
+4. Deploy as a **Web app**, choose **Execute as me**, and allow access to **Anyone** if your Google account offers that setting.
+5. After deployment, put the web app URL in both the link and iframe on [picks-2026-27.html](./picks-2026-27.html). Share the web app URL, never the response spreadsheet URL.
 
-Each game has a team dropdown and a points dropdown. Participants are asked to use every value from 1 to 44 exactly once, but separate dropdowns cannot enforce uniqueness across games; review wager assignments before publishing picks. The generator disables email collection and the one-response limit. Before sharing, check the form’s responder-access setting so your family can open it. Without sign-in, Google Forms cannot prevent multiple submissions or verify the selected participant. The form allows edits; ask participants to use their response edit link rather than submitting again. Responses stay in the form’s Responses tab and do not update the public site.
+The response spreadsheet is created in the owner's Drive and is not shared with respondents. The public app accepts anonymous submissions, so it cannot verify a participant's identity or prevent someone from submitting more than once. Each submission is recorded separately, and the public standings are not updated automatically. Until the web app is deployed and linked, the picks page continues to use the Google Form.
+
+## Google Forms alternative
+
+The [Google Forms generator](./create-2026-27-picks-form.gs) can create a separate form with `create2026_27PicksForm`; it does not update the one-page app. The `update2026_27PicksFormInPlace` helper applies locations and paired questions to the existing form. Google Forms cannot show two dropdowns side by side or repeat an earlier answer on a later page. Form responses remain in the form's Responses tab and do not update the public site.
 
 ## Publishing
 
