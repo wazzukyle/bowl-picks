@@ -140,78 +140,63 @@
       "picks": {
         "Ellen": {
           "team": "Jacksonville State Gamecocks",
-          "points": 1,
-          "correct": false
+          "points": 1
         },
         "Rhys": {
           "team": "Ohio Bobcats",
-          "points": 5,
-          "correct": true
+          "points": 5
         },
         "Rod": {
           "team": "Ohio Bobcats",
-          "points": 3,
-          "correct": true
+          "points": 3
         },
         "David": {
           "team": "Jacksonville State Gamecocks",
-          "points": 13,
-          "correct": false
+          "points": 13
         },
         "Rudy": {
           "team": "Ohio Bobcats",
-          "points": 28,
-          "correct": true
+          "points": 28
         },
         "Kyle": {
           "team": "Ohio Bobcats",
-          "points": 25,
-          "correct": true
+          "points": 25
         },
         "Scot": {
           "team": "Ohio Bobcats",
-          "points": 27,
-          "correct": true
+          "points": 27
         },
         "Zale": {
           "team": "Ohio Bobcats",
-          "points": 10,
-          "correct": true
+          "points": 10
         },
         "Kelly": {
           "team": "Ohio Bobcats",
-          "points": 7,
-          "correct": true
+          "points": 7
         },
         "Shaye": {
           "team": "Ohio Bobcats",
-          "points": 15,
-          "correct": true
+          "points": 15
         },
         "Caleb": {
           "team": "Ohio Bobcats",
-          "points": 13,
-          "correct": true
+          "points": 13
         },
         "Asher": {
           "team": "Ohio Bobcats",
-          "points": 20,
-          "correct": true
+          "points": 20
         },
         "Preston": {
           "team": "Ohio Bobcats",
-          "points": 5,
-          "correct": true
+          "points": 5
         },
         "Ryan": {
           "team": "Jacksonville State Gamecocks",
-          "points": 28,
-          "correct": false
+          "points": 28
         },
         "Alice": {
           "team": "Ohio Bobcats",
-          "points": 2,
-          "correct": true
+          "points": 2
         }
       }
     },
@@ -227,78 +212,63 @@
       "picks": {
         "Ellen": {
           "team": "Florida Gators",
-          "points": 34,
-          "correct": true
+          "points": 34
         },
         "Rhys": {
           "team": "Florida Gators",
-          "points": 38,
-          "correct": true
+          "points": 38
         },
         "Rod": {
           "team": "Florida Gators",
-          "points": 37,
-          "correct": true
+          "points": 37
         },
         "David": {
           "team": "Florida Gators",
-          "points": 30,
-          "correct": true
+          "points": 30
         },
         "Rudy": {
           "team": "Florida Gators",
-          "points": 31,
-          "correct": true
+          "points": 31
         },
         "Kyle": {
           "team": "Florida Gators",
-          "points": 29,
-          "correct": true
+          "points": 29
         },
         "Scot": {
           "team": "Florida Gators",
-          "points": 37,
-          "correct": true
+          "points": 37
         },
         "Zale": {
           "team": "Florida Gators",
-          "points": 15,
-          "correct": true
+          "points": 15
         },
         "Kelly": {
           "team": "Florida Gators",
-          "points": 18,
-          "correct": true
+          "points": 18
         },
         "Shaye": {
           "team": "Tulane Green Wave",
-          "points": 36,
-          "correct": false
+          "points": 36
         },
         "Caleb": {
           "team": "Tulane Green Wave",
-          "points": 10,
-          "correct": false
+          "points": 10
         },
         "Asher": {
           "team": "Florida Gators",
-          "points": 14,
-          "correct": true
+          "points": 14
         },
         "Preston": {
           "team": "Florida Gators",
-          "points": 12,
-          "correct": true
+          "points": 12
         },
         "Ryan": {
           "team": "Florida Gators",
-          "points": 38,
-          "correct": true
+          "points": 38
         },
         "Alice": {
           "team": "Tulane Green Wave",
-          "points": 25,
-          "correct": false
+          "points": 25
         }
       }
     },
@@ -314,78 +284,63 @@
       "picks": {
         "Ellen": {
           "team": "Notre Dame Fighting Irish",
-          "points": 30,
-          "correct": true
+          "points": 30
         },
         "Rhys": {
           "team": "Notre Dame Fighting Irish",
-          "points": 20,
-          "correct": true
+          "points": 20
         },
         "Rod": {
           "team": "Notre Dame Fighting Irish",
-          "points": 33,
-          "correct": true
+          "points": 33
         },
         "David": {
           "team": "Notre Dame Fighting Irish",
-          "points": 36,
-          "correct": true
+          "points": 36
         },
         "Rudy": {
           "team": "Notre Dame Fighting Irish",
-          "points": 30,
-          "correct": true
+          "points": 30
         },
         "Kyle": {
           "team": "Indiana Hoosiers",
-          "points": 1,
-          "correct": false
+          "points": 1
         },
         "Scot": {
           "team": "Notre Dame Fighting Irish",
-          "points": 28,
-          "correct": true
+          "points": 28
         },
         "Zale": {
           "team": "Notre Dame Fighting Irish",
-          "points": 25,
-          "correct": true
+          "points": 25
         },
         "Kelly": {
           "team": "Notre Dame Fighting Irish",
-          "points": 20,
-          "correct": true
+          "points": 20
         },
         "Shaye": {
           "team": "Notre Dame Fighting Irish",
-          "points": 4,
-          "correct": true
+          "points": 4
         },
         "Caleb": {
           "team": "Indiana Hoosiers",
-          "points": 25,
-          "correct": false
+          "points": 25
         },
         "Asher": {
           "team": "Notre Dame Fighting Irish",
-          "points": 36,
-          "correct": true
+          "points": 36
         },
         "Preston": {
           "team": "Notre Dame Fighting Irish",
-          "points": 25,
-          "correct": true
+          "points": 25
         },
         "Ryan": {
           "team": "Notre Dame Fighting Irish",
-          "points": 33,
-          "correct": true
+          "points": 33
         },
         "Alice": {
           "team": "Notre Dame Fighting Irish",
-          "points": 11,
-          "correct": true
+          "points": 11
         }
       }
     },
@@ -401,78 +356,63 @@
       "picks": {
         "Ellen": {
           "team": "Pennsylvania State Nittany Lions",
-          "points": 32,
-          "correct": true
+          "points": 32
         },
         "Rhys": {
           "team": "Pennsylvania State Nittany Lions",
-          "points": 15,
-          "correct": true
+          "points": 15
         },
         "Rod": {
           "team": "Pennsylvania State Nittany Lions",
-          "points": 26,
-          "correct": true
+          "points": 26
         },
         "David": {
           "team": "Pennsylvania State Nittany Lions",
-          "points": 37,
-          "correct": true
+          "points": 37
         },
         "Rudy": {
           "team": "Pennsylvania State Nittany Lions",
-          "points": 29,
-          "correct": true
+          "points": 29
         },
         "Kyle": {
           "team": "Pennsylvania State Nittany Lions",
-          "points": 23,
-          "correct": true
+          "points": 23
         },
         "Scot": {
           "team": "Pennsylvania State Nittany Lions",
-          "points": 38,
-          "correct": true
+          "points": 38
         },
         "Zale": {
           "team": "Pennsylvania State Nittany Lions",
-          "points": 2,
-          "correct": true
+          "points": 2
         },
         "Kelly": {
           "team": "Pennsylvania State Nittany Lions",
-          "points": 16,
-          "correct": true
+          "points": 16
         },
         "Shaye": {
           "team": "Southern Methodist Mustangs",
-          "points": 28,
-          "correct": false
+          "points": 28
         },
         "Caleb": {
           "team": "Pennsylvania State Nittany Lions",
-          "points": 2,
-          "correct": true
+          "points": 2
         },
         "Asher": {
           "team": "Pennsylvania State Nittany Lions",
-          "points": 15,
-          "correct": true
+          "points": 15
         },
         "Preston": {
           "team": "Southern Methodist Mustangs",
-          "points": 1,
-          "correct": false
+          "points": 1
         },
         "Ryan": {
           "team": "Pennsylvania State Nittany Lions",
-          "points": 22,
-          "correct": true
+          "points": 22
         },
         "Alice": {
           "team": "Pennsylvania State Nittany Lions",
-          "points": 10,
-          "correct": true
+          "points": 10
         }
       }
     },
@@ -488,78 +428,63 @@
       "picks": {
         "Ellen": {
           "team": "Texas Longhorns",
-          "points": 37,
-          "correct": true
+          "points": 37
         },
         "Rhys": {
           "team": "Texas Longhorns",
-          "points": 37,
-          "correct": true
+          "points": 37
         },
         "Rod": {
           "team": "Texas Longhorns",
-          "points": 25,
-          "correct": true
+          "points": 25
         },
         "David": {
           "team": "Texas Longhorns",
-          "points": 35,
-          "correct": true
+          "points": 35
         },
         "Rudy": {
           "team": "Clemson Tigers",
-          "points": 10,
-          "correct": false
+          "points": 10
         },
         "Kyle": {
           "team": "Texas Longhorns",
-          "points": 36,
-          "correct": true
+          "points": 36
         },
         "Scot": {
           "team": "Texas Longhorns",
-          "points": 29,
-          "correct": true
+          "points": 29
         },
         "Zale": {
           "team": "Texas Longhorns",
-          "points": 11,
-          "correct": true
+          "points": 11
         },
         "Kelly": {
           "team": "Texas Longhorns",
-          "points": 35,
-          "correct": true
+          "points": 35
         },
         "Shaye": {
           "team": "Texas Longhorns",
-          "points": 37,
-          "correct": true
+          "points": 37
         },
         "Caleb": {
           "team": "Texas Longhorns",
-          "points": 11,
-          "correct": true
+          "points": 11
         },
         "Asher": {
           "team": "Texas Longhorns",
-          "points": 16,
-          "correct": true
+          "points": 16
         },
         "Preston": {
           "team": "Texas Longhorns",
-          "points": 10,
-          "correct": true
+          "points": 10
         },
         "Ryan": {
           "team": "Texas Longhorns",
-          "points": 27,
-          "correct": true
+          "points": 27
         },
         "Alice": {
           "team": "Clemson Tigers",
-          "points": 12,
-          "correct": false
+          "points": 12
         }
       }
     },
@@ -575,78 +500,63 @@
       "picks": {
         "Ellen": {
           "team": "Tennessee Volunteers",
-          "points": 2,
-          "correct": false
+          "points": 2
         },
         "Rhys": {
           "team": "Ohio State Buckeyes",
-          "points": 16,
-          "correct": true
+          "points": 16
         },
         "Rod": {
           "team": "Ohio State Buckeyes",
-          "points": 10,
-          "correct": true
+          "points": 10
         },
         "David": {
           "team": "Ohio State Buckeyes",
-          "points": 34,
-          "correct": true
+          "points": 34
         },
         "Rudy": {
           "team": "Tennessee Volunteers",
-          "points": 2,
-          "correct": false
+          "points": 2
         },
         "Kyle": {
           "team": "Tennessee Volunteers",
-          "points": 3,
-          "correct": false
+          "points": 3
         },
         "Scot": {
           "team": "Tennessee Volunteers",
-          "points": 1,
-          "correct": false
+          "points": 1
         },
         "Zale": {
           "team": "Ohio State Buckeyes",
-          "points": 26,
-          "correct": true
+          "points": 26
         },
         "Kelly": {
           "team": "Tennessee Volunteers",
-          "points": 6,
-          "correct": false
+          "points": 6
         },
         "Shaye": {
           "team": "Tennessee Volunteers",
-          "points": 35,
-          "correct": false
+          "points": 35
         },
         "Caleb": {
           "team": "Ohio State Buckeyes",
-          "points": 1,
-          "correct": true
+          "points": 1
         },
         "Asher": {
           "team": "Ohio State Buckeyes",
-          "points": 35,
-          "correct": true
+          "points": 35
         },
         "Preston": {
           "team": "Ohio State Buckeyes",
-          "points": 3,
-          "correct": true
+          "points": 3
         },
         "Ryan": {
           "team": "Ohio State Buckeyes",
-          "points": 34,
-          "correct": true
+          "points": 34
         },
         "Alice": {
           "team": "Ohio State Buckeyes",
-          "points": 13,
-          "correct": true
+          "points": 13
         }
       }
     },
@@ -662,78 +572,63 @@
       "picks": {
         "Ellen": {
           "team": "Texas San Antonio Roadrunners",
-          "points": 10,
-          "correct": true
+          "points": 10
         },
         "Rhys": {
           "team": "Texas San Antonio Roadrunners",
-          "points": 29,
-          "correct": true
+          "points": 29
         },
         "Rod": {
           "team": "Texas San Antonio Roadrunners",
-          "points": 24,
-          "correct": true
+          "points": 24
         },
         "David": {
           "team": "Texas San Antonio Roadrunners",
-          "points": 12,
-          "correct": true
+          "points": 12
         },
         "Rudy": {
           "team": "Coastal Carolina Chanticleers",
-          "points": 1,
-          "correct": false
+          "points": 1
         },
         "Kyle": {
           "team": "Texas San Antonio Roadrunners",
-          "points": 28,
-          "correct": true
+          "points": 28
         },
         "Scot": {
           "team": "Texas San Antonio Roadrunners",
-          "points": 2,
-          "correct": true
+          "points": 2
         },
         "Zale": {
           "team": "Texas San Antonio Roadrunners",
-          "points": 6,
-          "correct": true
+          "points": 6
         },
         "Kelly": {
           "team": "Texas San Antonio Roadrunners",
-          "points": 9,
-          "correct": true
+          "points": 9
         },
         "Shaye": {
           "team": "Texas San Antonio Roadrunners",
-          "points": 24,
-          "correct": true
+          "points": 24
         },
         "Caleb": {
           "team": "Texas San Antonio Roadrunners",
-          "points": 19,
-          "correct": true
+          "points": 19
         },
         "Asher": {
           "team": "Texas San Antonio Roadrunners",
-          "points": 19,
-          "correct": true
+          "points": 19
         },
         "Preston": {
           "team": "Texas San Antonio Roadrunners",
-          "points": 2,
-          "correct": true
+          "points": 2
         },
         "Ryan": {
           "team": "Coastal Carolina Chanticleers",
-          "points": 17,
-          "correct": false
+          "points": 17
         },
         "Alice": {
           "team": "Coastal Carolina Chanticleers",
-          "points": 14,
-          "correct": false
+          "points": 14
         }
       }
     },
@@ -749,78 +644,63 @@
       "picks": {
         "Ellen": {
           "team": "Northern Illinois Huskies",
-          "points": 3,
-          "correct": true
+          "points": 3
         },
         "Rhys": {
           "team": "Northern Illinois Huskies",
-          "points": 1,
-          "correct": true
+          "points": 1
         },
         "Rod": {
           "team": "Northern Illinois Huskies",
-          "points": 11,
-          "correct": true
+          "points": 11
         },
         "David": {
           "team": "Northern Illinois Huskies",
-          "points": 11,
-          "correct": true
+          "points": 11
         },
         "Rudy": {
           "team": "Northern Illinois Huskies",
-          "points": 16,
-          "correct": true
+          "points": 16
         },
         "Kyle": {
           "team": "Northern Illinois Huskies",
-          "points": 12,
-          "correct": true
+          "points": 12
         },
         "Scot": {
           "team": "Fresno St. Bulldogs",
-          "points": 3,
-          "correct": false
+          "points": 3
         },
         "Zale": {
           "team": "Northern Illinois Huskies",
-          "points": 3,
-          "correct": true
+          "points": 3
         },
         "Kelly": {
           "team": "Fresno St. Bulldogs",
-          "points": 10,
-          "correct": false
+          "points": 10
         },
         "Shaye": {
           "team": "Northern Illinois Huskies",
-          "points": 27,
-          "correct": true
+          "points": 27
         },
         "Caleb": {
           "team": "Fresno St. Bulldogs",
-          "points": 3,
-          "correct": false
+          "points": 3
         },
         "Asher": {
           "team": "Northern Illinois Huskies",
-          "points": 18,
-          "correct": true
+          "points": 18
         },
         "Preston": {
           "team": "Fresno St. Bulldogs",
-          "points": 7,
-          "correct": false
+          "points": 7
         },
         "Ryan": {
           "team": "Fresno St. Bulldogs",
-          "points": 36,
-          "correct": false
+          "points": 36
         },
         "Alice": {
           "team": "Fresno St. Bulldogs",
-          "points": 15,
-          "correct": false
+          "points": 15
         }
       }
     },
@@ -836,78 +716,63 @@
       "picks": {
         "Ellen": {
           "team": "San Jose State Spartans",
-          "points": 4,
-          "correct": false
+          "points": 4
         },
         "Rhys": {
           "team": "San Jose State Spartans",
-          "points": 2,
-          "correct": false
+          "points": 2
         },
         "Rod": {
           "team": "San Jose State Spartans",
-          "points": 12,
-          "correct": false
+          "points": 12
         },
         "David": {
           "team": "San Jose State Spartans",
-          "points": 24,
-          "correct": false
+          "points": 24
         },
         "Rudy": {
           "team": "South Florida Bulls",
-          "points": 15,
-          "correct": true
+          "points": 15
         },
         "Kyle": {
           "team": "San Jose State Spartans",
-          "points": 19,
-          "correct": false
+          "points": 19
         },
         "Scot": {
           "team": "San Jose State Spartans",
-          "points": 21,
-          "correct": false
+          "points": 21
         },
         "Zale": {
           "team": "South Florida Bulls",
-          "points": 23,
-          "correct": true
+          "points": 23
         },
         "Kelly": {
           "team": "South Florida Bulls",
-          "points": 12,
-          "correct": true
+          "points": 12
         },
         "Shaye": {
           "team": "South Florida Bulls",
-          "points": 9,
-          "correct": true
+          "points": 9
         },
         "Caleb": {
           "team": "South Florida Bulls",
-          "points": 4,
-          "correct": true
+          "points": 4
         },
         "Asher": {
           "team": "San Jose State Spartans",
-          "points": 17,
-          "correct": false
+          "points": 17
         },
         "Preston": {
           "team": "San Jose State Spartans",
-          "points": 11,
-          "correct": false
+          "points": 11
         },
         "Ryan": {
           "team": "South Florida Bulls",
-          "points": 16,
-          "correct": true
+          "points": 16
         },
         "Alice": {
           "team": "San Jose State Spartans",
-          "points": 16,
-          "correct": false
+          "points": 16
         }
       }
     },
@@ -923,78 +788,63 @@
       "picks": {
         "Ellen": {
           "team": "Pittsburgh Panthers",
-          "points": 36,
-          "correct": false
+          "points": 36
         },
         "Rhys": {
           "team": "Pittsburgh Panthers",
-          "points": 6,
-          "correct": false
+          "points": 6
         },
         "Rod": {
           "team": "Pittsburgh Panthers",
-          "points": 35,
-          "correct": false
+          "points": 35
         },
         "David": {
           "team": "Toledo Rockets",
-          "points": 23,
-          "correct": true
+          "points": 23
         },
         "Rudy": {
           "team": "Pittsburgh Panthers",
-          "points": 27,
-          "correct": false
+          "points": 27
         },
         "Kyle": {
           "team": "Pittsburgh Panthers",
-          "points": 27,
-          "correct": false
+          "points": 27
         },
         "Scot": {
           "team": "Pittsburgh Panthers",
-          "points": 4,
-          "correct": false
+          "points": 4
         },
         "Zale": {
           "team": "Pittsburgh Panthers",
-          "points": 4,
-          "correct": false
+          "points": 4
         },
         "Kelly": {
           "team": "Pittsburgh Panthers",
-          "points": 4,
-          "correct": false
+          "points": 4
         },
         "Shaye": {
           "team": "Toledo Rockets",
-          "points": 29,
-          "correct": true
+          "points": 29
         },
         "Caleb": {
           "team": "Pittsburgh Panthers",
-          "points": 36,
-          "correct": false
+          "points": 36
         },
         "Asher": {
           "team": "Pittsburgh Panthers",
-          "points": 31,
-          "correct": false
+          "points": 31
         },
         "Preston": {
           "team": "Pittsburgh Panthers",
-          "points": 4,
-          "correct": false
+          "points": 4
         },
         "Ryan": {
           "team": "Pittsburgh Panthers",
-          "points": 26,
-          "correct": false
+          "points": 26
         },
         "Alice": {
           "team": "Pittsburgh Panthers",
-          "points": 26,
-          "correct": false
+          "points": 26
         }
       }
     },
@@ -1010,78 +860,63 @@
       "picks": {
         "Ellen": {
           "team": "Kansas State Wildcats",
-          "points": 33,
-          "correct": true
+          "points": 33
         },
         "Rhys": {
           "team": "Kansas State Wildcats",
-          "points": 31,
-          "correct": true
+          "points": 31
         },
         "Rod": {
           "team": "Kansas State Wildcats",
-          "points": 23,
-          "correct": true
+          "points": 23
         },
         "David": {
           "team": "Kansas State Wildcats",
-          "points": 22,
-          "correct": true
+          "points": 22
         },
         "Rudy": {
           "team": "Kansas State Wildcats",
-          "points": 32,
-          "correct": true
+          "points": 32
         },
         "Kyle": {
           "team": "Rutgers Scarlet Knights",
-          "points": 17,
-          "correct": false
+          "points": 17
         },
         "Scot": {
           "team": "Kansas State Wildcats",
-          "points": 30,
-          "correct": true
+          "points": 30
         },
         "Zale": {
           "team": "Rutgers Scarlet Knights",
-          "points": 36,
-          "correct": false
+          "points": 36
         },
         "Kelly": {
           "team": "Kansas State Wildcats",
-          "points": 22,
-          "correct": true
+          "points": 22
         },
         "Shaye": {
           "team": "Rutgers Scarlet Knights",
-          "points": 23,
-          "correct": false
+          "points": 23
         },
         "Caleb": {
           "team": "Rutgers Scarlet Knights",
-          "points": 34,
-          "correct": false
+          "points": 34
         },
         "Asher": {
           "team": "Kansas State Wildcats",
-          "points": 30,
-          "correct": true
+          "points": 30
         },
         "Preston": {
           "team": "Kansas State Wildcats",
-          "points": 8,
-          "correct": true
+          "points": 8
         },
         "Ryan": {
           "team": "Rutgers Scarlet Knights",
-          "points": 15,
-          "correct": false
+          "points": 15
         },
         "Alice": {
           "team": "Rutgers Scarlet Knights",
-          "points": 30,
-          "correct": false
+          "points": 30
         }
       }
     },
@@ -1097,78 +932,63 @@
       "picks": {
         "Ellen": {
           "team": "Bowling Green Falcons",
-          "points": 5,
-          "correct": false
+          "points": 5
         },
         "Rhys": {
           "team": "Bowling Green Falcons",
-          "points": 25,
-          "correct": false
+          "points": 25
         },
         "Rod": {
           "team": "Bowling Green Falcons",
-          "points": 32,
-          "correct": false
+          "points": 32
         },
         "David": {
           "team": "Bowling Green Falcons",
-          "points": 21,
-          "correct": false
+          "points": 21
         },
         "Rudy": {
           "team": "Arkansas State Red Wolves",
-          "points": 26,
-          "correct": true
+          "points": 26
         },
         "Kyle": {
           "team": "Bowling Green Falcons",
-          "points": 22,
-          "correct": false
+          "points": 22
         },
         "Scot": {
           "team": "Arkansas State Red Wolves",
-          "points": 5,
-          "correct": true
+          "points": 5
         },
         "Zale": {
           "team": "Arkansas State Red Wolves",
-          "points": 9,
-          "correct": true
+          "points": 9
         },
         "Kelly": {
           "team": "Bowling Green Falcons",
-          "points": 25,
-          "correct": false
+          "points": 25
         },
         "Shaye": {
           "team": "Bowling Green Falcons",
-          "points": 18,
-          "correct": false
+          "points": 18
         },
         "Caleb": {
           "team": "Bowling Green Falcons",
-          "points": 35,
-          "correct": false
+          "points": 35
         },
         "Asher": {
           "team": "Arkansas State Red Wolves",
-          "points": 13,
-          "correct": true
+          "points": 13
         },
         "Preston": {
           "team": "Arkansas State Red Wolves",
-          "points": 14,
-          "correct": true
+          "points": 14
         },
         "Ryan": {
           "team": "Arkansas State Red Wolves",
-          "points": 14,
-          "correct": true
+          "points": 14
         },
         "Alice": {
           "team": "Arkansas State Red Wolves",
-          "points": 31,
-          "correct": true
+          "points": 31
         }
       }
     },
@@ -1184,78 +1004,63 @@
       "picks": {
         "Ellen": {
           "team": "Oklahoma Sooners",
-          "points": 25,
-          "correct": false
+          "points": 25
         },
         "Rhys": {
           "team": "Navy Midshipmen",
-          "points": 3,
-          "correct": true
+          "points": 3
         },
         "Rod": {
           "team": "Oklahoma Sooners",
-          "points": 9,
-          "correct": false
+          "points": 9
         },
         "David": {
           "team": "Navy Midshipmen",
-          "points": 10,
-          "correct": true
+          "points": 10
         },
         "Rudy": {
           "team": "Navy Midshipmen",
-          "points": 3,
-          "correct": true
+          "points": 3
         },
         "Kyle": {
           "team": "Navy Midshipmen",
-          "points": 10,
-          "correct": true
+          "points": 10
         },
         "Scot": {
           "team": "Oklahoma Sooners",
-          "points": 6,
-          "correct": false
+          "points": 6
         },
         "Zale": {
           "team": "Oklahoma Sooners",
-          "points": 14,
-          "correct": false
+          "points": 14
         },
         "Kelly": {
           "team": "Oklahoma Sooners",
-          "points": 32,
-          "correct": false
+          "points": 32
         },
         "Shaye": {
           "team": "Oklahoma Sooners",
-          "points": 31,
-          "correct": false
+          "points": 31
         },
         "Caleb": {
           "team": "Navy Midshipmen",
-          "points": 5,
-          "correct": true
+          "points": 5
         },
         "Asher": {
           "team": "Oklahoma Sooners",
-          "points": 32,
-          "correct": false
+          "points": 32
         },
         "Preston": {
           "team": "Oklahoma Sooners",
-          "points": 9,
-          "correct": false
+          "points": 9
         },
         "Ryan": {
           "team": "Oklahoma Sooners",
-          "points": 32,
-          "correct": false
+          "points": 32
         },
         "Alice": {
           "team": "Navy Midshipmen",
-          "points": 3,
-          "correct": true
+          "points": 3
         }
       }
     },
@@ -1271,78 +1076,63 @@
       "picks": {
         "Ellen": {
           "team": "Vanderbilt Commodores",
-          "points": 26,
-          "correct": true
+          "points": 26
         },
         "Rhys": {
           "team": "Georgia Tech Yellow Jackets",
-          "points": 4,
-          "correct": false
+          "points": 4
         },
         "Rod": {
           "team": "Georgia Tech Yellow Jackets",
-          "points": 18,
-          "correct": false
+          "points": 18
         },
         "David": {
           "team": "Georgia Tech Yellow Jackets",
-          "points": 20,
-          "correct": false
+          "points": 20
         },
         "Rudy": {
           "team": "Vanderbilt Commodores",
-          "points": 17,
-          "correct": true
+          "points": 17
         },
         "Kyle": {
           "team": "Georgia Tech Yellow Jackets",
-          "points": 8,
-          "correct": false
+          "points": 8
         },
         "Scot": {
           "team": "Georgia Tech Yellow Jackets",
-          "points": 24,
-          "correct": false
+          "points": 24
         },
         "Zale": {
           "team": "Georgia Tech Yellow Jackets",
-          "points": 5,
-          "correct": false
+          "points": 5
         },
         "Kelly": {
           "team": "Georgia Tech Yellow Jackets",
-          "points": 3,
-          "correct": false
+          "points": 3
         },
         "Shaye": {
           "team": "Vanderbilt Commodores",
-          "points": 14,
-          "correct": true
+          "points": 14
         },
         "Caleb": {
           "team": "Georgia Tech Yellow Jackets",
-          "points": 29,
-          "correct": false
+          "points": 29
         },
         "Asher": {
           "team": "Georgia Tech Yellow Jackets",
-          "points": 25,
-          "correct": false
+          "points": 25
         },
         "Preston": {
           "team": "Georgia Tech Yellow Jackets",
-          "points": 13,
-          "correct": false
+          "points": 13
         },
         "Ryan": {
           "team": "Georgia Tech Yellow Jackets",
-          "points": 13,
-          "correct": false
+          "points": 13
         },
         "Alice": {
           "team": "Vanderbilt Commodores",
-          "points": 36,
-          "correct": true
+          "points": 36
         }
       }
     },
@@ -1358,78 +1148,63 @@
       "picks": {
         "Ellen": {
           "team": "Arkansas Razorbacks",
-          "points": 6,
-          "correct": true
+          "points": 6
         },
         "Rhys": {
           "team": "Arkansas Razorbacks",
-          "points": 7,
-          "correct": true
+          "points": 7
         },
         "Rod": {
           "team": "Texas Tech Red Raiders",
-          "points": 16,
-          "correct": false
+          "points": 16
         },
         "David": {
           "team": "Texas Tech Red Raiders",
-          "points": 19,
-          "correct": false
+          "points": 19
         },
         "Rudy": {
           "team": "Arkansas Razorbacks",
-          "points": 18,
-          "correct": true
+          "points": 18
         },
         "Kyle": {
           "team": "Arkansas Razorbacks",
-          "points": 11,
-          "correct": true
+          "points": 11
         },
         "Scot": {
           "team": "Arkansas Razorbacks",
-          "points": 7,
-          "correct": true
+          "points": 7
         },
         "Zale": {
           "team": "Arkansas Razorbacks",
-          "points": 21,
-          "correct": true
+          "points": 21
         },
         "Kelly": {
           "team": "Arkansas Razorbacks",
-          "points": 2,
-          "correct": true
+          "points": 2
         },
         "Shaye": {
           "team": "Texas Tech Red Raiders",
-          "points": 20,
-          "correct": false
+          "points": 20
         },
         "Caleb": {
           "team": "Texas Tech Red Raiders",
-          "points": 31,
-          "correct": false
+          "points": 31
         },
         "Asher": {
           "team": "Texas Tech Red Raiders",
-          "points": 1,
-          "correct": false
+          "points": 1
         },
         "Preston": {
           "team": "Arkansas Razorbacks",
-          "points": 21,
-          "correct": true
+          "points": 21
         },
         "Ryan": {
           "team": "Arkansas Razorbacks",
-          "points": 21,
-          "correct": true
+          "points": 21
         },
         "Alice": {
           "team": "Texas Tech Red Raiders",
-          "points": 32,
-          "correct": false
+          "points": 32
         }
       }
     },
@@ -1445,78 +1220,63 @@
       "picks": {
         "Ellen": {
           "team": "Syracuse Orange",
-          "points": 38,
-          "correct": true
+          "points": 38
         },
         "Rhys": {
           "team": "Syracuse Orange",
-          "points": 36,
-          "correct": true
+          "points": 36
         },
         "Rod": {
           "team": "Syracuse Orange",
-          "points": 27,
-          "correct": true
+          "points": 27
         },
         "David": {
           "team": "Syracuse Orange",
-          "points": 5,
-          "correct": true
+          "points": 5
         },
         "Rudy": {
           "team": "Syracuse Orange",
-          "points": 35,
-          "correct": true
+          "points": 35
         },
         "Kyle": {
           "team": "Syracuse Orange",
-          "points": 38,
-          "correct": true
+          "points": 38
         },
         "Scot": {
           "team": "Syracuse Orange",
-          "points": 23,
-          "correct": true
+          "points": 23
         },
         "Zale": {
           "team": "Washington State Cougars",
-          "points": 1,
-          "correct": false
+          "points": 1
         },
         "Kelly": {
           "team": "Syracuse Orange",
-          "points": 11,
-          "correct": true
+          "points": 11
         },
         "Shaye": {
           "team": "Washington State Cougars",
-          "points": 8,
-          "correct": false
+          "points": 8
         },
         "Caleb": {
           "team": "Washington State Cougars",
-          "points": 9,
-          "correct": false
+          "points": 9
         },
         "Asher": {
           "team": "Syracuse Orange",
-          "points": 21,
-          "correct": true
+          "points": 21
         },
         "Preston": {
           "team": "Washington State Cougars",
-          "points": 15,
-          "correct": false
+          "points": 15
         },
         "Ryan": {
           "team": "Washington State Cougars",
-          "points": 12,
-          "correct": false
+          "points": 12
         },
         "Alice": {
           "team": "Washington State Cougars",
-          "points": 1,
-          "correct": false
+          "points": 1
         }
       }
     },
@@ -1532,78 +1292,63 @@
       "picks": {
         "Ellen": {
           "team": "Texas A&M Aggies",
-          "points": 27,
-          "correct": false
+          "points": 27
         },
         "Rhys": {
           "team": "Texas A&M Aggies",
-          "points": 10,
-          "correct": false
+          "points": 10
         },
         "Rod": {
           "team": "Texas A&M Aggies",
-          "points": 13,
-          "correct": false
+          "points": 13
         },
         "David": {
           "team": "Texas A&M Aggies",
-          "points": 25,
-          "correct": false
+          "points": 25
         },
         "Rudy": {
           "team": "Southern California Trojans",
-          "points": 4,
-          "correct": true
+          "points": 4
         },
         "Kyle": {
           "team": "Texas A&M Aggies",
-          "points": 21,
-          "correct": false
+          "points": 21
         },
         "Scot": {
           "team": "Texas A&M Aggies",
-          "points": 31,
-          "correct": false
+          "points": 31
         },
         "Zale": {
           "team": "Texas A&M Aggies",
-          "points": 7,
-          "correct": false
+          "points": 7
         },
         "Kelly": {
           "team": "Texas A&M Aggies",
-          "points": 8,
-          "correct": false
+          "points": 8
         },
         "Shaye": {
           "team": "Texas A&M Aggies",
-          "points": 16,
-          "correct": false
+          "points": 16
         },
         "Caleb": {
           "team": "Southern California Trojans",
-          "points": 15,
-          "correct": true
+          "points": 15
         },
         "Asher": {
           "team": "Southern California Trojans",
-          "points": 2,
-          "correct": true
+          "points": 2
         },
         "Preston": {
           "team": "Texas A&M Aggies",
-          "points": 19,
-          "correct": false
+          "points": 19
         },
         "Ryan": {
           "team": "Texas A&M Aggies",
-          "points": 11,
-          "correct": false
+          "points": 11
         },
         "Alice": {
           "team": "Texas A&M Aggies",
-          "points": 35,
-          "correct": false
+          "points": 35
         }
       }
     },
@@ -1619,78 +1364,63 @@
       "picks": {
         "Ellen": {
           "team": "Connecticut Huskies",
-          "points": 24,
-          "correct": true
+          "points": 24
         },
         "Rhys": {
           "team": "North Carolina Tar Heels",
-          "points": 28,
-          "correct": false
+          "points": 28
         },
         "Rod": {
           "team": "North Carolina Tar Heels",
-          "points": 2,
-          "correct": false
+          "points": 2
         },
         "David": {
           "team": "North Carolina Tar Heels",
-          "points": 9,
-          "correct": false
+          "points": 9
         },
         "Rudy": {
           "team": "North Carolina Tar Heels",
-          "points": 22,
-          "correct": false
+          "points": 22
         },
         "Kyle": {
           "team": "North Carolina Tar Heels",
-          "points": 14,
-          "correct": false
+          "points": 14
         },
         "Scot": {
           "team": "North Carolina Tar Heels",
-          "points": 8,
-          "correct": false
+          "points": 8
         },
         "Zale": {
           "team": "North Carolina Tar Heels",
-          "points": 22,
-          "correct": false
+          "points": 22
         },
         "Kelly": {
           "team": "North Carolina Tar Heels",
-          "points": 27,
-          "correct": false
+          "points": 27
         },
         "Shaye": {
           "team": "North Carolina Tar Heels",
-          "points": 25,
-          "correct": false
+          "points": 25
         },
         "Caleb": {
           "team": "Connecticut Huskies",
-          "points": 32,
-          "correct": true
+          "points": 32
         },
         "Asher": {
           "team": "North Carolina Tar Heels",
-          "points": 22,
-          "correct": false
+          "points": 22
         },
         "Preston": {
           "team": "North Carolina Tar Heels",
-          "points": 16,
-          "correct": false
+          "points": 16
         },
         "Ryan": {
           "team": "North Carolina Tar Heels",
-          "points": 10,
-          "correct": false
+          "points": 10
         },
         "Alice": {
           "team": "North Carolina Tar Heels",
-          "points": 5,
-          "correct": false
+          "points": 5
         }
       }
     },
@@ -1706,78 +1436,63 @@
       "picks": {
         "Ellen": {
           "team": "Nebraska Cornhuskers",
-          "points": 28,
-          "correct": true
+          "points": 28
         },
         "Rhys": {
           "team": "Nebraska Cornhuskers",
-          "points": 9,
-          "correct": true
+          "points": 9
         },
         "Rod": {
           "team": "Nebraska Cornhuskers",
-          "points": 1,
-          "correct": true
+          "points": 1
         },
         "David": {
           "team": "Nebraska Cornhuskers",
-          "points": 18,
-          "correct": true
+          "points": 18
         },
         "Rudy": {
           "team": "Nebraska Cornhuskers",
-          "points": 5,
-          "correct": true
+          "points": 5
         },
         "Kyle": {
           "team": "Nebraska Cornhuskers",
-          "points": 16,
-          "correct": true
+          "points": 16
         },
         "Scot": {
           "team": "Nebraska Cornhuskers",
-          "points": 9,
-          "correct": true
+          "points": 9
         },
         "Zale": {
           "team": "Boston College Eagles",
-          "points": 13,
-          "correct": false
+          "points": 13
         },
         "Kelly": {
           "team": "Nebraska Cornhuskers",
-          "points": 1,
-          "correct": true
+          "points": 1
         },
         "Shaye": {
           "team": "Nebraska Cornhuskers",
-          "points": 6,
-          "correct": true
+          "points": 6
         },
         "Caleb": {
           "team": "Boston College Eagles",
-          "points": 38,
-          "correct": false
+          "points": 38
         },
         "Asher": {
           "team": "Nebraska Cornhuskers",
-          "points": 26,
-          "correct": true
+          "points": 26
         },
         "Preston": {
           "team": "Nebraska Cornhuskers",
-          "points": 17,
-          "correct": true
+          "points": 17
         },
         "Ryan": {
           "team": "Boston College Eagles",
-          "points": 20,
-          "correct": false
+          "points": 20
         },
         "Alice": {
           "team": "Nebraska Cornhuskers",
-          "points": 6,
-          "correct": true
+          "points": 6
         }
       }
     },
@@ -1793,78 +1508,63 @@
       "picks": {
         "Ellen": {
           "team": "Texas Christian Horned Frogs",
-          "points": 23,
-          "correct": true
+          "points": 23
         },
         "Rhys": {
           "team": "Texas Christian Horned Frogs",
-          "points": 35,
-          "correct": true
+          "points": 35
         },
         "Rod": {
           "team": "Texas Christian Horned Frogs",
-          "points": 34,
-          "correct": true
+          "points": 34
         },
         "David": {
           "team": "Texas Christian Horned Frogs",
-          "points": 17,
-          "correct": true
+          "points": 17
         },
         "Rudy": {
           "team": "Texas Christian Horned Frogs",
-          "points": 14,
-          "correct": true
+          "points": 14
         },
         "Kyle": {
           "team": "Texas Christian Horned Frogs",
-          "points": 24,
-          "correct": true
+          "points": 24
         },
         "Scot": {
           "team": "Louisiana Rajin' Cajuns",
-          "points": 10,
-          "correct": false
+          "points": 10
         },
         "Zale": {
           "team": "Louisiana Rajin' Cajuns",
-          "points": 16,
-          "correct": false
+          "points": 16
         },
         "Kelly": {
           "team": "Texas Christian Horned Frogs",
-          "points": 36,
-          "correct": true
+          "points": 36
         },
         "Shaye": {
           "team": "Texas Christian Horned Frogs",
-          "points": 22,
-          "correct": true
+          "points": 22
         },
         "Caleb": {
           "team": "Louisiana Rajin' Cajuns",
-          "points": 6,
-          "correct": false
+          "points": 6
         },
         "Asher": {
           "team": "Louisiana Rajin' Cajuns",
-          "points": 3,
-          "correct": false
+          "points": 3
         },
         "Preston": {
           "team": "Louisiana Rajin' Cajuns",
-          "points": 30,
-          "correct": false
+          "points": 30
         },
         "Ryan": {
           "team": "Texas Christian Horned Frogs",
-          "points": 9,
-          "correct": true
+          "points": 9
         },
         "Alice": {
           "team": "Texas Christian Horned Frogs",
-          "points": 19,
-          "correct": true
+          "points": 19
         }
       }
     },
@@ -1880,78 +1580,63 @@
       "picks": {
         "Ellen": {
           "team": "Iowa State Cyclones",
-          "points": 7,
-          "correct": true
+          "points": 7
         },
         "Rhys": {
           "team": "Miami (FL) Hurricanes",
-          "points": 34,
-          "correct": false
+          "points": 34
         },
         "Rod": {
           "team": "Miami (FL) Hurricanes",
-          "points": 17,
-          "correct": false
+          "points": 17
         },
         "David": {
           "team": "Miami (FL) Hurricanes",
-          "points": 33,
-          "correct": false
+          "points": 33
         },
         "Rudy": {
           "team": "Miami (FL) Hurricanes",
-          "points": 23,
-          "correct": false
+          "points": 23
         },
         "Kyle": {
           "team": "Iowa State Cyclones",
-          "points": 13,
-          "correct": true
+          "points": 13
         },
         "Scot": {
           "team": "Miami (FL) Hurricanes",
-          "points": 22,
-          "correct": false
+          "points": 22
         },
         "Zale": {
           "team": "Miami (FL) Hurricanes",
-          "points": 32,
-          "correct": false
+          "points": 32
         },
         "Kelly": {
           "team": "Miami (FL) Hurricanes",
-          "points": 29,
-          "correct": false
+          "points": 29
         },
         "Shaye": {
           "team": "Miami (FL) Hurricanes",
-          "points": 26,
-          "correct": false
+          "points": 26
         },
         "Caleb": {
           "team": "Iowa State Cyclones",
-          "points": 24,
-          "correct": true
+          "points": 24
         },
         "Asher": {
           "team": "Miami (FL) Hurricanes",
-          "points": 34,
-          "correct": false
+          "points": 34
         },
         "Preston": {
           "team": "Miami (FL) Hurricanes",
-          "points": 18,
-          "correct": false
+          "points": 18
         },
         "Ryan": {
           "team": "Miami (FL) Hurricanes",
-          "points": 19,
-          "correct": false
+          "points": 19
         },
         "Alice": {
           "team": "Iowa State Cyclones",
-          "points": 18,
-          "correct": true
+          "points": 18
         }
       }
     },
@@ -1967,78 +1652,63 @@
       "picks": {
         "Ellen": {
           "team": "Miami (OH) Redhawks",
-          "points": 22,
-          "correct": true
+          "points": 22
         },
         "Rhys": {
           "team": "Colorado State Rams",
-          "points": 21,
-          "correct": false
+          "points": 21
         },
         "Rod": {
           "team": "Colorado State Rams",
-          "points": 8,
-          "correct": false
+          "points": 8
         },
         "David": {
           "team": "Miami (OH) Redhawks",
-          "points": 6,
-          "correct": true
+          "points": 6
         },
         "Rudy": {
           "team": "Miami (OH) Redhawks",
-          "points": 11,
-          "correct": true
+          "points": 11
         },
         "Kyle": {
           "team": "Colorado State Rams",
-          "points": 9,
-          "correct": false
+          "points": 9
         },
         "Scot": {
           "team": "Colorado State Rams",
-          "points": 11,
-          "correct": false
+          "points": 11
         },
         "Zale": {
           "team": "Miami (OH) Redhawks",
-          "points": 17,
-          "correct": true
+          "points": 17
         },
         "Kelly": {
           "team": "Miami (OH) Redhawks",
-          "points": 19,
-          "correct": true
+          "points": 19
         },
         "Shaye": {
           "team": "Miami (OH) Redhawks",
-          "points": 38,
-          "correct": true
+          "points": 38
         },
         "Caleb": {
           "team": "Miami (OH) Redhawks",
-          "points": 37,
-          "correct": true
+          "points": 37
         },
         "Asher": {
           "team": "Colorado State Rams",
-          "points": 23,
-          "correct": false
+          "points": 23
         },
         "Preston": {
           "team": "Colorado State Rams",
-          "points": 29,
-          "correct": false
+          "points": 29
         },
         "Ryan": {
           "team": "Colorado State Rams",
-          "points": 29,
-          "correct": false
+          "points": 29
         },
         "Alice": {
           "team": "Colorado State Rams",
-          "points": 24,
-          "correct": false
+          "points": 24
         }
       }
     },
@@ -2054,78 +1724,63 @@
       "picks": {
         "Ellen": {
           "team": "North Carolina State Wolfpack",
-          "points": 17,
-          "correct": false
+          "points": 17
         },
         "Rhys": {
           "team": "North Carolina State Wolfpack",
-          "points": 22,
-          "correct": false
+          "points": 22
         },
         "Rod": {
           "team": "East Carolina Pirates",
-          "points": 15,
-          "correct": true
+          "points": 15
         },
         "David": {
           "team": "North Carolina State Wolfpack",
-          "points": 31,
-          "correct": false
+          "points": 31
         },
         "Rudy": {
           "team": "North Carolina State Wolfpack",
-          "points": 24,
-          "correct": false
+          "points": 24
         },
         "Kyle": {
           "team": "East Carolina Pirates",
-          "points": 7,
-          "correct": true
+          "points": 7
         },
         "Scot": {
           "team": "North Carolina State Wolfpack",
-          "points": 32,
-          "correct": false
+          "points": 32
         },
         "Zale": {
           "team": "North Carolina State Wolfpack",
-          "points": 12,
-          "correct": false
+          "points": 12
         },
         "Kelly": {
           "team": "North Carolina State Wolfpack",
-          "points": 33,
-          "correct": false
+          "points": 33
         },
         "Shaye": {
           "team": "North Carolina State Wolfpack",
-          "points": 12,
-          "correct": false
+          "points": 12
         },
         "Caleb": {
           "team": "North Carolina State Wolfpack",
-          "points": 7,
-          "correct": false
+          "points": 7
         },
         "Asher": {
           "team": "North Carolina State Wolfpack",
-          "points": 24,
-          "correct": false
+          "points": 24
         },
         "Preston": {
           "team": "East Carolina Pirates",
-          "points": 22,
-          "correct": true
+          "points": 22
         },
         "Ryan": {
           "team": "East Carolina Pirates",
-          "points": 8,
-          "correct": true
+          "points": 8
         },
         "Alice": {
           "team": "East Carolina Pirates",
-          "points": 37,
-          "correct": true
+          "points": 37
         }
       }
     },
@@ -2141,78 +1796,63 @@
       "picks": {
         "Ellen": {
           "team": "Colorado Buffaloes",
-          "points": 21,
-          "correct": false
+          "points": 21
         },
         "Rhys": {
           "team": "Colorado Buffaloes",
-          "points": 8,
-          "correct": false
+          "points": 8
         },
         "Rod": {
           "team": "Colorado Buffaloes",
-          "points": 22,
-          "correct": false
+          "points": 22
         },
         "David": {
           "team": "Colorado Buffaloes",
-          "points": 32,
-          "correct": false
+          "points": 32
         },
         "Rudy": {
           "team": "Brigham Young Cougars",
-          "points": 12,
-          "correct": true
+          "points": 12
         },
         "Kyle": {
           "team": "Brigham Young Cougars",
-          "points": 6,
-          "correct": true
+          "points": 6
         },
         "Scot": {
           "team": "Colorado Buffaloes",
-          "points": 12,
-          "correct": false
+          "points": 12
         },
         "Zale": {
           "team": "Brigham Young Cougars",
-          "points": 18,
-          "correct": true
+          "points": 18
         },
         "Kelly": {
           "team": "Colorado Buffaloes",
-          "points": 14,
-          "correct": false
+          "points": 14
         },
         "Shaye": {
           "team": "Colorado Buffaloes",
-          "points": 2,
-          "correct": false
+          "points": 2
         },
         "Caleb": {
           "team": "Brigham Young Cougars",
-          "points": 17,
-          "correct": true
+          "points": 17
         },
         "Asher": {
           "team": "Colorado Buffaloes",
-          "points": 33,
-          "correct": false
+          "points": 33
         },
         "Preston": {
           "team": "Brigham Young Cougars",
-          "points": 32,
-          "correct": true
+          "points": 32
         },
         "Ryan": {
           "team": "Brigham Young Cougars",
-          "points": 31,
-          "correct": true
+          "points": 31
         },
         "Alice": {
           "team": "Brigham Young Cougars",
-          "points": 17,
-          "correct": true
+          "points": 17
         }
       }
     },
@@ -2228,78 +1868,63 @@
       "picks": {
         "Ellen": {
           "team": "Army Black Knights",
-          "points": 20,
-          "correct": true
+          "points": 20
         },
         "Rhys": {
           "team": "Army Black Knights",
-          "points": 33,
-          "correct": true
+          "points": 33
         },
         "Rod": {
           "team": "Army Black Knights",
-          "points": 31,
-          "correct": true
+          "points": 31
         },
         "David": {
           "team": "Army Black Knights",
-          "points": 38,
-          "correct": true
+          "points": 38
         },
         "Rudy": {
           "team": "Army Black Knights",
-          "points": 33,
-          "correct": true
+          "points": 33
         },
         "Kyle": {
           "team": "Army Black Knights",
-          "points": 37,
-          "correct": true
+          "points": 37
         },
         "Scot": {
           "team": "Army Black Knights",
-          "points": 36,
-          "correct": true
+          "points": 36
         },
         "Zale": {
           "team": "Army Black Knights",
-          "points": 24,
-          "correct": true
+          "points": 24
         },
         "Kelly": {
           "team": "Army Black Knights",
-          "points": 30,
-          "correct": true
+          "points": 30
         },
         "Shaye": {
           "team": "Louisiana Tech Bulldogs",
-          "points": 32,
-          "correct": false
+          "points": 32
         },
         "Caleb": {
           "team": "Army Black Knights",
-          "points": 30,
-          "correct": true
+          "points": 30
         },
         "Asher": {
           "team": "Army Black Knights",
-          "points": 28,
-          "correct": true
+          "points": 28
         },
         "Preston": {
           "team": "Army Black Knights",
-          "points": 34,
-          "correct": true
+          "points": 34
         },
         "Ryan": {
           "team": "Louisiana Tech Bulldogs",
-          "points": 7,
-          "correct": false
+          "points": 7
         },
         "Alice": {
           "team": "Army Black Knights",
-          "points": 29,
-          "correct": true
+          "points": 29
         }
       }
     },
@@ -2315,78 +1940,63 @@
       "picks": {
         "Ellen": {
           "team": "Iowa Hawkeyes ",
-          "points": 8,
-          "correct": false
+          "points": 8
         },
         "Rhys": {
           "team": "Missouri Tigers",
-          "points": 11,
-          "correct": true
+          "points": 11
         },
         "Rod": {
           "team": "Iowa Hawkeyes ",
-          "points": 4,
-          "correct": false
+          "points": 4
         },
         "David": {
           "team": "Missouri Tigers",
-          "points": 8,
-          "correct": true
+          "points": 8
         },
         "Rudy": {
           "team": "Iowa Hawkeyes ",
-          "points": 25,
-          "correct": false
+          "points": 25
         },
         "Kyle": {
           "team": "Iowa Hawkeyes ",
-          "points": 4,
-          "correct": false
+          "points": 4
         },
         "Scot": {
           "team": "Iowa Hawkeyes ",
-          "points": 20,
-          "correct": false
+          "points": 20
         },
         "Zale": {
           "team": "Iowa Hawkeyes ",
-          "points": 27,
-          "correct": false
+          "points": 27
         },
         "Kelly": {
           "team": "Missouri Tigers",
-          "points": 5,
-          "correct": true
+          "points": 5
         },
         "Shaye": {
           "team": "Missouri Tigers",
-          "points": 19,
-          "correct": true
+          "points": 19
         },
         "Caleb": {
           "team": "Missouri Tigers",
-          "points": 14,
-          "correct": true
+          "points": 14
         },
         "Asher": {
           "team": "Iowa Hawkeyes ",
-          "points": 27,
-          "correct": false
+          "points": 27
         },
         "Preston": {
           "team": "Iowa Hawkeyes ",
-          "points": 35,
-          "correct": false
+          "points": 35
         },
         "Ryan": {
           "team": "Missouri Tigers",
-          "points": 24,
-          "correct": true
+          "points": 24
         },
         "Alice": {
           "team": "Iowa Hawkeyes ",
-          "points": 34,
-          "correct": false
+          "points": 34
         }
       }
     },
@@ -2402,78 +2012,63 @@
       "picks": {
         "Ellen": {
           "team": "Alabama Crimson Tide",
-          "points": 31,
-          "correct": false
+          "points": 31
         },
         "Rhys": {
           "team": "Alabama Crimson Tide",
-          "points": 32,
-          "correct": false
+          "points": 32
         },
         "Rod": {
           "team": "Alabama Crimson Tide",
-          "points": 36,
-          "correct": false
+          "points": 36
         },
         "David": {
           "team": "Alabama Crimson Tide",
-          "points": 28,
-          "correct": false
+          "points": 28
         },
         "Rudy": {
           "team": "Alabama Crimson Tide",
-          "points": 19,
-          "correct": false
+          "points": 19
         },
         "Kyle": {
           "team": "Alabama Crimson Tide",
-          "points": 34,
-          "correct": false
+          "points": 34
         },
         "Scot": {
           "team": "Michigan Wolverines",
-          "points": 13,
-          "correct": true
+          "points": 13
         },
         "Zale": {
           "team": "Alabama Crimson Tide",
-          "points": 38,
-          "correct": false
+          "points": 38
         },
         "Kelly": {
           "team": "Alabama Crimson Tide",
-          "points": 37,
-          "correct": false
+          "points": 37
         },
         "Shaye": {
           "team": "Michigan Wolverines",
-          "points": 13,
-          "correct": true
+          "points": 13
         },
         "Caleb": {
           "team": "Michigan Wolverines",
-          "points": 27,
-          "correct": true
+          "points": 27
         },
         "Asher": {
           "team": "Alabama Crimson Tide",
-          "points": 5,
-          "correct": false
+          "points": 5
         },
         "Preston": {
           "team": "Michigan Wolverines",
-          "points": 24,
-          "correct": true
+          "points": 24
         },
         "Ryan": {
           "team": "Michigan Wolverines",
-          "points": 18,
-          "correct": true
+          "points": 18
         },
         "Alice": {
           "team": "Alabama Crimson Tide",
-          "points": 28,
-          "correct": false
+          "points": 28
         }
       }
     },
@@ -2489,78 +2084,63 @@
       "picks": {
         "Ellen": {
           "team": "Louisville Cardinals",
-          "points": 19,
-          "correct": true
+          "points": 19
         },
         "Rhys": {
           "team": "Louisville Cardinals",
-          "points": 12,
-          "correct": true
+          "points": 12
         },
         "Rod": {
           "team": "Louisville Cardinals",
-          "points": 28,
-          "correct": true
+          "points": 28
         },
         "David": {
           "team": "Louisville Cardinals",
-          "points": 27,
-          "correct": true
+          "points": 27
         },
         "Rudy": {
           "team": "Louisville Cardinals",
-          "points": 13,
-          "correct": true
+          "points": 13
         },
         "Kyle": {
           "team": "Washington Huskies",
-          "points": 5,
-          "correct": false
+          "points": 5
         },
         "Scot": {
           "team": "Louisville Cardinals",
-          "points": 14,
-          "correct": true
+          "points": 14
         },
         "Zale": {
           "team": "Louisville Cardinals",
-          "points": 30,
-          "correct": true
+          "points": 30
         },
         "Kelly": {
           "team": "Louisville Cardinals",
-          "points": 26,
-          "correct": true
+          "points": 26
         },
         "Shaye": {
           "team": "Washington Huskies",
-          "points": 11,
-          "correct": false
+          "points": 11
         },
         "Caleb": {
           "team": "Louisville Cardinals",
-          "points": 21,
-          "correct": true
+          "points": 21
         },
         "Asher": {
           "team": "Louisville Cardinals",
-          "points": 12,
-          "correct": true
+          "points": 12
         },
         "Preston": {
           "team": "Louisville Cardinals",
-          "points": 28,
-          "correct": true
+          "points": 28
         },
         "Ryan": {
           "team": "Louisville Cardinals",
-          "points": 6,
-          "correct": true
+          "points": 6
         },
         "Alice": {
           "team": "Louisville Cardinals",
-          "points": 7,
-          "correct": true
+          "points": 7
         }
       }
     },
@@ -2576,78 +2156,63 @@
       "picks": {
         "Ellen": {
           "team": "South Carolina Gamecocks",
-          "points": 18,
-          "correct": false
+          "points": 18
         },
         "Rhys": {
           "team": "South Carolina Gamecocks",
-          "points": 26,
-          "correct": false
+          "points": 26
         },
         "Rod": {
           "team": "South Carolina Gamecocks",
-          "points": 30,
-          "correct": false
+          "points": 30
         },
         "David": {
           "team": "South Carolina Gamecocks",
-          "points": 29,
-          "correct": false
+          "points": 29
         },
         "Rudy": {
           "team": "South Carolina Gamecocks",
-          "points": 38,
-          "correct": false
+          "points": 38
         },
         "Kyle": {
           "team": "South Carolina Gamecocks",
-          "points": 35,
-          "correct": false
+          "points": 35
         },
         "Scot": {
           "team": "South Carolina Gamecocks",
-          "points": 33,
-          "correct": false
+          "points": 33
         },
         "Zale": {
           "team": "Illinois Fighting Illini",
-          "points": 35,
-          "correct": true
+          "points": 35
         },
         "Kelly": {
           "team": "South Carolina Gamecocks",
-          "points": 34,
-          "correct": false
+          "points": 34
         },
         "Shaye": {
           "team": "South Carolina Gamecocks",
-          "points": 17,
-          "correct": false
+          "points": 17
         },
         "Caleb": {
           "team": "South Carolina Gamecocks",
-          "points": 33,
-          "correct": false
+          "points": 33
         },
         "Asher": {
           "team": "Illinois Fighting Illini",
-          "points": 4,
-          "correct": true
+          "points": 4
         },
         "Preston": {
           "team": "South Carolina Gamecocks",
-          "points": 6,
-          "correct": false
+          "points": 6
         },
         "Ryan": {
           "team": "South Carolina Gamecocks",
-          "points": 5,
-          "correct": false
+          "points": 5
         },
         "Alice": {
           "team": "South Carolina Gamecocks",
-          "points": 33,
-          "correct": false
+          "points": 33
         }
       }
     },
@@ -2663,78 +2228,63 @@
       "picks": {
         "Ellen": {
           "team": "Louisiana State Tigers",
-          "points": 9,
-          "correct": true
+          "points": 9
         },
         "Rhys": {
           "team": "Louisiana State Tigers",
-          "points": 27,
-          "correct": true
+          "points": 27
         },
         "Rod": {
           "team": "Louisiana State Tigers",
-          "points": 5,
-          "correct": true
+          "points": 5
         },
         "David": {
           "team": "Louisiana State Tigers",
-          "points": 26,
-          "correct": true
+          "points": 26
         },
         "Rudy": {
           "team": "Louisiana State Tigers",
-          "points": 34,
-          "correct": true
+          "points": 34
         },
         "Kyle": {
           "team": "Louisiana State Tigers",
-          "points": 20,
-          "correct": true
+          "points": 20
         },
         "Scot": {
           "team": "Louisiana State Tigers",
-          "points": 18,
-          "correct": true
+          "points": 18
         },
         "Zale": {
           "team": "Louisiana State Tigers",
-          "points": 37,
-          "correct": true
+          "points": 37
         },
         "Kelly": {
           "team": "Louisiana State Tigers",
-          "points": 28,
-          "correct": true
+          "points": 28
         },
         "Shaye": {
           "team": "Louisiana State Tigers",
-          "points": 30,
-          "correct": true
+          "points": 30
         },
         "Caleb": {
           "team": "Louisiana State Tigers",
-          "points": 18,
-          "correct": true
+          "points": 18
         },
         "Asher": {
           "team": "Louisiana State Tigers",
-          "points": 29,
-          "correct": true
+          "points": 29
         },
         "Preston": {
           "team": "Baylor Bears",
-          "points": 20,
-          "correct": false
+          "points": 20
         },
         "Ryan": {
           "team": "Baylor Bears",
-          "points": 25,
-          "correct": false
+          "points": 25
         },
         "Alice": {
           "team": "Louisiana State Tigers",
-          "points": 9,
-          "correct": true
+          "points": 9
         }
       }
     },
@@ -2750,78 +2300,63 @@
       "picks": {
         "Ellen": {
           "team": "Boise State Broncos",
-          "points": 13,
-          "correct": false
+          "points": 13
         },
         "Rhys": {
           "team": "SMU/Penn State",
-          "points": 17,
-          "correct": true
+          "points": 17
         },
         "Rod": {
           "team": "Boise State Broncos",
-          "points": 6,
-          "correct": false
+          "points": 6
         },
         "David": {
           "team": "SMU/Penn State",
-          "points": 4,
-          "correct": true
+          "points": 4
         },
         "Rudy": {
           "team": "Boise State Broncos",
-          "points": 9,
-          "correct": false
+          "points": 9
         },
         "Kyle": {
           "team": "Boise State Broncos",
-          "points": 18,
-          "correct": false
+          "points": 18
         },
         "Scot": {
           "team": "SMU/Penn State",
-          "points": 15,
-          "correct": true
+          "points": 15
         },
         "Zale": {
           "team": "SMU/Penn State",
-          "points": 31,
-          "correct": true
+          "points": 31
         },
         "Kelly": {
           "team": "Boise State Broncos",
-          "points": 15,
-          "correct": false
+          "points": 15
         },
         "Shaye": {
           "team": "SMU/Penn State",
-          "points": 5,
-          "correct": true
+          "points": 5
         },
         "Caleb": {
           "team": "Boise State Broncos",
-          "points": 12,
-          "correct": false
+          "points": 12
         },
         "Asher": {
           "team": "Boise State Broncos",
-          "points": 11,
-          "correct": false
+          "points": 11
         },
         "Preston": {
           "team": "SMU/Penn State",
-          "points": 37,
-          "correct": true
+          "points": 37
         },
         "Ryan": {
           "team": "Boise State Broncos",
-          "points": 30,
-          "correct": false
+          "points": 30
         },
         "Alice": {
           "team": "SMU/Penn State",
-          "points": 8,
-          "correct": true
+          "points": 8
         }
       }
     },
@@ -2837,78 +2372,63 @@
       "picks": {
         "Ellen": {
           "team": "Clemson/Texas",
-          "points": 12,
-          "correct": true
+          "points": 12
         },
         "Rhys": {
           "team": "Clemson/Texas",
-          "points": 18,
-          "correct": true
+          "points": 18
         },
         "Rod": {
           "team": "Clemson/Texas",
-          "points": 14,
-          "correct": true
+          "points": 14
         },
         "David": {
           "team": "Clemson/Texas",
-          "points": 2,
-          "correct": true
+          "points": 2
         },
         "Rudy": {
           "team": "Arizona State Sun Devils",
-          "points": 8,
-          "correct": false
+          "points": 8
         },
         "Kyle": {
           "team": "Clemson/Texas",
-          "points": 31,
-          "correct": true
+          "points": 31
         },
         "Scot": {
           "team": "Arizona State Sun Devils",
-          "points": 19,
-          "correct": false
+          "points": 19
         },
         "Zale": {
           "team": "Arizona State Sun Devils",
-          "points": 28,
-          "correct": false
+          "points": 28
         },
         "Kelly": {
           "team": "Clemson/Texas",
-          "points": 23,
-          "correct": true
+          "points": 23
         },
         "Shaye": {
           "team": "Clemson/Texas",
-          "points": 3,
-          "correct": true
+          "points": 3
         },
         "Caleb": {
           "team": "Arizona State Sun Devils",
-          "points": 26,
-          "correct": false
+          "points": 26
         },
         "Asher": {
           "team": "Arizona State Sun Devils",
-          "points": 10,
-          "correct": false
+          "points": 10
         },
         "Preston": {
           "team": "Clemson/Texas",
-          "points": 27,
-          "correct": true
+          "points": 27
         },
         "Ryan": {
           "team": "Arizona State Sun Devils",
-          "points": 4,
-          "correct": false
+          "points": 4
         },
         "Alice": {
           "team": "Arizona State Sun Devils",
-          "points": 27,
-          "correct": false
+          "points": 27
         }
       }
     },
@@ -2924,78 +2444,63 @@
       "picks": {
         "Ellen": {
           "team": "Oregon Ducks",
-          "points": 11,
-          "correct": false
+          "points": 11
         },
         "Rhys": {
           "team": "Oregon Ducks",
-          "points": 19,
-          "correct": false
+          "points": 19
         },
         "Rod": {
           "team": "Oregon Ducks",
-          "points": 19,
-          "correct": false
+          "points": 19
         },
         "David": {
           "team": "Oregon Ducks",
-          "points": 1,
-          "correct": false
+          "points": 1
         },
         "Rudy": {
           "team": "Oregon Ducks",
-          "points": 37,
-          "correct": false
+          "points": 37
         },
         "Kyle": {
           "team": "Oregon Ducks",
-          "points": 26,
-          "correct": false
+          "points": 26
         },
         "Scot": {
           "team": "Oregon Ducks",
-          "points": 35,
-          "correct": false
+          "points": 35
         },
         "Zale": {
           "team": "Oregon Ducks",
-          "points": 34,
-          "correct": false
+          "points": 34
         },
         "Kelly": {
           "team": "Oregon Ducks",
-          "points": 21,
-          "correct": false
+          "points": 21
         },
         "Shaye": {
           "team": "Tennessee/Ohio State",
-          "points": 10,
-          "correct": true
+          "points": 10
         },
         "Caleb": {
           "team": "Oregon Ducks",
-          "points": 28,
-          "correct": false
+          "points": 28
         },
         "Asher": {
           "team": "Oregon Ducks",
-          "points": 38,
-          "correct": false
+          "points": 38
         },
         "Preston": {
           "team": "Oregon Ducks",
-          "points": 31,
-          "correct": false
+          "points": 31
         },
         "Ryan": {
           "team": "Oregon Ducks",
-          "points": 37,
-          "correct": false
+          "points": 37
         },
         "Alice": {
           "team": "Oregon Ducks",
-          "points": 38,
-          "correct": false
+          "points": 38
         }
       }
     },
@@ -3011,78 +2516,63 @@
       "picks": {
         "Ellen": {
           "team": "Georgia Bulldogs",
-          "points": 29,
-          "correct": false
+          "points": 29
         },
         "Rhys": {
           "team": "Notre Dame/Indiana",
-          "points": 23,
-          "correct": true
+          "points": 23
         },
         "Rod": {
           "team": "Notre Dame/Indiana",
-          "points": 7,
-          "correct": true
+          "points": 7
         },
         "David": {
           "team": "Georgia Bulldogs",
-          "points": 3,
-          "correct": false
+          "points": 3
         },
         "Rudy": {
           "team": "Georgia Bulldogs",
-          "points": 36,
-          "correct": false
+          "points": 36
         },
         "Kyle": {
           "team": "Georgia Bulldogs",
-          "points": 33,
-          "correct": false
+          "points": 33
         },
         "Scot": {
           "team": "Georgia Bulldogs",
-          "points": 34,
-          "correct": false
+          "points": 34
         },
         "Zale": {
           "team": "Notre Dame/Indiana",
-          "points": 33,
-          "correct": true
+          "points": 33
         },
         "Kelly": {
           "team": "Georgia Bulldogs",
-          "points": 17,
-          "correct": false
+          "points": 17
         },
         "Shaye": {
           "team": "Notre Dame/Indiana",
-          "points": 34,
-          "correct": true
+          "points": 34
         },
         "Caleb": {
           "team": "Georgia Bulldogs",
-          "points": 8,
-          "correct": false
+          "points": 8
         },
         "Asher": {
           "team": "Georgia Bulldogs",
-          "points": 37,
-          "correct": false
+          "points": 37
         },
         "Preston": {
           "team": "Georgia Bulldogs",
-          "points": 36,
-          "correct": false
+          "points": 36
         },
         "Ryan": {
           "team": "Georgia Bulldogs",
-          "points": 35,
-          "correct": false
+          "points": 35
         },
         "Alice": {
           "team": "Georgia Bulldogs",
-          "points": 21,
-          "correct": false
+          "points": 21
         }
       }
     },
@@ -3098,78 +2588,63 @@
       "picks": {
         "Ellen": {
           "team": "Ole Miss Rebels",
-          "points": 35,
-          "correct": true
+          "points": 35
         },
         "Rhys": {
           "team": "Ole Miss Rebels",
-          "points": 30,
-          "correct": true
+          "points": 30
         },
         "Rod": {
           "team": "Ole Miss Rebels",
-          "points": 38,
-          "correct": true
+          "points": 38
         },
         "David": {
           "team": "Ole Miss Rebels",
-          "points": 7,
-          "correct": true
+          "points": 7
         },
         "Rudy": {
           "team": "Ole Miss Rebels",
-          "points": 20,
-          "correct": true
+          "points": 20
         },
         "Kyle": {
           "team": "Ole Miss Rebels",
-          "points": 32,
-          "correct": true
+          "points": 32
         },
         "Scot": {
           "team": "Ole Miss Rebels",
-          "points": 26,
-          "correct": true
+          "points": 26
         },
         "Zale": {
           "team": "Ole Miss Rebels",
-          "points": 20,
-          "correct": true
+          "points": 20
         },
         "Kelly": {
           "team": "Ole Miss Rebels",
-          "points": 38,
-          "correct": true
+          "points": 38
         },
         "Shaye": {
           "team": "Ole Miss Rebels",
-          "points": 33,
-          "correct": true
+          "points": 33
         },
         "Caleb": {
           "team": "Ole Miss Rebels",
-          "points": 23,
-          "correct": true
+          "points": 23
         },
         "Asher": {
           "team": "Duke Blue Devils",
-          "points": 9,
-          "correct": false
+          "points": 9
         },
         "Preston": {
           "team": "Ole Miss Rebels",
-          "points": 23,
-          "correct": true
+          "points": 23
         },
         "Ryan": {
           "team": "Ole Miss Rebels",
-          "points": 23,
-          "correct": true
+          "points": 23
         },
         "Alice": {
           "team": "Duke Blue Devils",
-          "points": 20,
-          "correct": false
+          "points": 20
         }
       }
     },
@@ -3185,78 +2660,63 @@
       "picks": {
         "Ellen": {
           "team": "Texas State Bobcats",
-          "points": 14,
-          "correct": true
+          "points": 14
         },
         "Rhys": {
           "team": "North Texas Mean Green",
-          "points": 24,
-          "correct": false
+          "points": 24
         },
         "Rod": {
           "team": "Texas State Bobcats",
-          "points": 29,
-          "correct": true
+          "points": 29
         },
         "David": {
           "team": "Texas State Bobcats",
-          "points": 16,
-          "correct": true
+          "points": 16
         },
         "Rudy": {
           "team": "Texas State Bobcats",
-          "points": 7,
-          "correct": true
+          "points": 7
         },
         "Kyle": {
           "team": "Texas State Bobcats",
-          "points": 30,
-          "correct": true
+          "points": 30
         },
         "Scot": {
           "team": "Texas State Bobcats",
-          "points": 16,
-          "correct": true
+          "points": 16
         },
         "Zale": {
           "team": "Texas State Bobcats",
-          "points": 8,
-          "correct": true
+          "points": 8
         },
         "Kelly": {
           "team": "Texas State Bobcats",
-          "points": 31,
-          "correct": true
+          "points": 31
         },
         "Shaye": {
           "team": "Texas State Bobcats",
-          "points": 1,
-          "correct": true
+          "points": 1
         },
         "Caleb": {
           "team": "Texas State Bobcats",
-          "points": 20,
-          "correct": true
+          "points": 20
         },
         "Asher": {
           "team": "Texas State Bobcats",
-          "points": 8,
-          "correct": true
+          "points": 8
         },
         "Preston": {
           "team": "North Texas Mean Green",
-          "points": 33,
-          "correct": false
+          "points": 33
         },
         "Ryan": {
           "team": "Texas State Bobcats",
-          "points": 3,
-          "correct": true
+          "points": 3
         },
         "Alice": {
           "team": "North Texas Mean Green",
-          "points": 23,
-          "correct": false
+          "points": 23
         }
       }
     },
@@ -3272,78 +2732,63 @@
       "picks": {
         "Ellen": {
           "team": "Minnesota Golden Gophers",
-          "points": 15,
-          "correct": true
+          "points": 15
         },
         "Rhys": {
           "team": "Minnesota Golden Gophers",
-          "points": 14,
-          "correct": true
+          "points": 14
         },
         "Rod": {
           "team": "Minnesota Golden Gophers",
-          "points": 21,
-          "correct": true
+          "points": 21
         },
         "David": {
           "team": "Minnesota Golden Gophers",
-          "points": 15,
-          "correct": true
+          "points": 15
         },
         "Rudy": {
           "team": "Virginia Tech Hokies",
-          "points": 21,
-          "correct": false
+          "points": 21
         },
         "Kyle": {
           "team": "Virginia Tech Hokies",
-          "points": 15,
-          "correct": false
+          "points": 15
         },
         "Scot": {
           "team": "Minnesota Golden Gophers",
-          "points": 17,
-          "correct": true
+          "points": 17
         },
         "Zale": {
           "team": "Virginia Tech Hokies",
-          "points": 19,
-          "correct": false
+          "points": 19
         },
         "Kelly": {
           "team": "Minnesota Golden Gophers",
-          "points": 13,
-          "correct": true
+          "points": 13
         },
         "Shaye": {
           "team": "Virginia Tech Hokies",
-          "points": 7,
-          "correct": false
+          "points": 7
         },
         "Caleb": {
           "team": "Virginia Tech Hokies",
-          "points": 22,
-          "correct": false
+          "points": 22
         },
         "Asher": {
           "team": "Virginia Tech Hokies",
-          "points": 7,
-          "correct": false
+          "points": 7
         },
         "Preston": {
           "team": "Virginia Tech Hokies",
-          "points": 38,
-          "correct": false
+          "points": 38
         },
         "Ryan": {
           "team": "Minnesota Golden Gophers",
-          "points": 2,
-          "correct": true
+          "points": 2
         },
         "Alice": {
           "team": "Minnesota Golden Gophers",
-          "points": 22,
-          "correct": true
+          "points": 22
         }
       }
     },
@@ -3359,78 +2804,63 @@
       "picks": {
         "Ellen": {
           "team": "Buffalo Bulls",
-          "points": 16,
-          "correct": true
+          "points": 16
         },
         "Rhys": {
           "team": "Buffalo Bulls",
-          "points": 13,
-          "correct": true
+          "points": 13
         },
         "Rod": {
           "team": "Buffalo Bulls",
-          "points": 20,
-          "correct": true
+          "points": 20
         },
         "David": {
           "team": "Liberty Flames",
-          "points": 14,
-          "correct": false
+          "points": 14
         },
         "Rudy": {
           "team": "Liberty Flames",
-          "points": 6,
-          "correct": false
+          "points": 6
         },
         "Kyle": {
           "team": "Buffalo Bulls",
-          "points": 2,
-          "correct": true
+          "points": 2
         },
         "Scot": {
           "team": "Buffalo Bulls",
-          "points": 25,
-          "correct": true
+          "points": 25
         },
         "Zale": {
           "team": "Liberty Flames",
-          "points": 29,
-          "correct": false
+          "points": 29
         },
         "Kelly": {
           "team": "Liberty Flames",
-          "points": 24,
-          "correct": false
+          "points": 24
         },
         "Shaye": {
           "team": "Liberty Flames",
-          "points": 21,
-          "correct": false
+          "points": 21
         },
         "Caleb": {
           "team": "Buffalo Bulls",
-          "points": 16,
-          "correct": true
+          "points": 16
         },
         "Asher": {
           "team": "Liberty Flames",
-          "points": 6,
-          "correct": false
+          "points": 6
         },
         "Preston": {
           "team": "Liberty Flames",
-          "points": 26,
-          "correct": false
+          "points": 26
         },
         "Ryan": {
           "team": "Liberty Flames",
-          "points": 1,
-          "correct": false
+          "points": 1
         },
         "Alice": {
           "team": "Buffalo Bulls",
-          "points": 4,
-          "correct": true
+          "points": 4
         }
       }
     }
