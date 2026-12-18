@@ -656,20 +656,60 @@
         `).join("");
       }
 
+      function scoredParticipants() {
+        const recordedGames = season.games.filter((game) => game.teams.includes(game.winner));
+        if (!season.hasPickSheets || recordedGames.length === 0) return season.participants;
+
+        const participants = season.participants.map((participant) => ({
+          ...participant,
+          pointsWon: 0,
+          correctPicks: 0
+        }));
+
+        for (const game of recordedGames) {
+          for (const participant of participants) {
+            const pick = game.picks?.[participant.name];
+            if (pick?.team !== game.winner) continue;
+            participant.correctPicks += 1;
+            participant.pointsWon += Number.isFinite(pick.points) ? pick.points : 0;
+          }
+        }
+
+        const ranked = participants.sort((a, b) =>
+          b.pointsWon - a.pointsWon || (a.rank ?? Infinity) - (b.rank ?? Infinity)
+        );
+        return ranked.map((participant, index) => {
+          const previous = ranked[index - 1];
+          const tiedAtExistingRank = previous
+            && participant.pointsWon === previous.pointsWon
+            && participant.rank === previous.rank;
+          return {
+            ...participant,
+            rank: tiedAtExistingRank ? previous.rank : index + 1
+          };
+        });
+      }
+
       function updateStats() {
-        const leader = season.participants.find((participant) => participant.pointsWon != null);
+        const participants = scoredParticipants();
+        const leader = participants.find((participant) => participant.pointsWon != null);
         stats.innerHTML = `
           <article class="stat"><span class="stat-label">Pool entries</span><strong class="stat-value">${formatNumber(season.participants.length)}</strong></article>
           <article class="stat"><span class="stat-label">Bowl matchups</span><strong class="stat-value">${formatNumber(season.games.length)}</strong></article>
           <article class="stat"><span class="stat-label">Points leader</span><strong class="stat-value">${leader ? `${escapeHtml(leader.name)} <small>· ${formatNumber(leader.pointsWon)} pts</small>` : "No results yet"}</strong></article>
           <article class="stat"><span class="stat-label">Correct picks · leader</span><strong class="stat-value">${leader ? `${formatOptionalNumber(leader.correctPicks)} <small>of ${formatNumber(season.games.length)}</small>` : "Awaiting games"}</strong></article>
         `;
-        snapshot.textContent = season.statusText;
+        const recordedGames = season.games.filter((game) => game.teams.includes(game.winner));
+        const latestResult = recordedGames.at(-1);
+        snapshot.textContent = season.hasPickSheets && latestResult && recordedGames.length < season.games.length
+          ? `Results through ${latestResult.bowl}`
+          : season.statusText;
         document.title = `Bowl Picks | ${season.label}`;
       }
 
       function standingsView() {
-        const hasWinChance = season.participants.some((participant) => participant.winChanceWithOneGameLeft != null);
+        const participants = scoredParticipants();
+        const hasWinChance = participants.some((participant) => participant.winChanceWithOneGameLeft != null);
         const description = !season.hasResults
           ? "No games have been played. Pick sheets are blank and scores are not available yet."
           : season.hasPickSheets
@@ -694,7 +734,7 @@
                 ${season.hasPickSheets ? '<th scope="col"><span class="visually-hidden">Pick sheet</span></th>' : ""}
               </tr></thead>
               <tbody>
-                ${season.participants.map((participant) => `
+                ${participants.map((participant) => `
                   <tr data-search="${escapeHtml(participant.name.toLowerCase())}">
                     <td class="rank ${participant.rank === 1 ? "rank-one" : ""}">${participant.rank == null ? "—" : `#${participant.rank}`}</td>
                     <td><span class="entry-cell"><span class="avatar" aria-hidden="true">${escapeHtml(initials(participant.name))}</span><span class="strong">${escapeHtml(participant.name)}</span></span></td>
@@ -712,12 +752,10 @@
       }
 
       function gameStatus(game, pick) {
-        if (!season.hasGameWinners) {
-          return `<span class="status-pill pending">${season.hasResults ? "Not recorded" : "Upcoming"}</span>`;
-        }
-        if (!game.winner) return `<span class="status-pill pending">${season.hasResults ? "Not recorded" : "Upcoming"}</span>`;
+        if (!game.teams.includes(game.winner)) return `<span class="status-pill pending">${season.hasResults ? "Not recorded" : "Upcoming"}</span>`;
         if (!season.hasPickSheets || !pick || !pick.team) return `<span class="status-pill">Result recorded</span>`;
-        return `<span class="status-pill ${pick.correct ? "" : "miss"}">${pick.correct ? "Correct" : "Missed"}</span>`;
+        const correct = pick.team === game.winner;
+        return `<span class="status-pill ${correct ? "" : "miss"}">${correct ? "Correct" : "Missed"}</span>`;
       }
 
       function gamesView() {
@@ -753,8 +791,8 @@
                       `).join("<br>")}</td>
                       ${season.participants.map((participant) => {
                         const pick = game.picks?.[participant.name];
-                        const resultClass = season.hasGameWinners && game.winner && pick?.team
-                          ? pick.correct === true ? "correct" : pick.correct === false ? "incorrect" : ""
+                        const resultClass = game.teams.includes(game.winner) && pick?.team
+                          ? pick.team === game.winner ? "correct" : "incorrect"
                           : "";
                         const resultTitle = resultClass === "correct" ? "Correct pick" : resultClass === "incorrect" ? "Incorrect pick" : "";
                         return `
@@ -781,10 +819,11 @@
             <div class="empty-state">The archived standings and matchups are available, but this workbook does not contain individual pick sheets.</div>
           `;
         }
-        const participant = season.participants.find((entry) => entry.name === state.person);
+        const participant = scoredParticipants().find((entry) => entry.name === state.person);
         const gameRows = season.games.map((game) => {
           const pick = game.picks[participant.name];
-          const earned = !game.winner || pick.points == null ? null : pick.correct ? pick.points : 0;
+          const winnerRecorded = game.teams.includes(game.winner);
+          const earned = !winnerRecorded || pick.points == null ? null : pick.team === game.winner ? pick.points : 0;
           return `
             <tr>
               <td class="number">${game.number}</td>

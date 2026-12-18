@@ -55,3 +55,12 @@ The [Google Forms generator](./create-2026-27-picks-form.gs) can create a separa
 ## Publishing
 
 GitHub Pages serves the site from the root of the `main` branch at <https://wazzukyle.github.io/bowl-picks/>. To update the published site, update `bowl-data.json` or `win-chances.json`, then commit and push the changes. The season workbooks are archived in [`results/`](./results/) and are publicly downloadable from this repository.
+
+## Updating game results from GitHub
+
+1. Open [`bowl-data.json`](./bowl-data.json) in the repository and choose **Edit**.
+2. The JSON is compacted onto one line, so use **Ctrl+F** to find the season's `"id"` (for example, `"2026-27"`), then find the game's `"number"` within that season.
+3. In that game's `"winner"` field, replace the current value with the winning team's exact name from that game's `"teams"` list. For example: `"winner":"Tulsa Golden Hurricane"`.
+4. Commit the change to `main`. GitHub Pages publishes the update automatically; refresh the site after the deployment finishes.
+
+The dashboard recalculates correct picks, points won, and standings from the game winners and each entry's saved team and wager. You only need to edit the winner field; do not change the stored pick results or participant totals.
