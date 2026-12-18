@@ -348,37 +348,91 @@
       .action-link:hover { text-decoration: underline; }
       .chance { color: #526177; }
 
-      .game-layout {
-        display: grid;
-        grid-template-columns: minmax(0, 1.45fr) minmax(280px, .75fr);
-        align-items: start;
-        gap: 18px;
-      }
-
       .game-list {
-        max-height: 690px;
+        max-height: min(720px, 70vh);
       }
 
-      .game-list table { min-width: 650px; }
-      .game-select {
-        width: 100%;
-        padding: 0;
-        border: 0;
-        background: transparent;
-        color: var(--ink);
-        font-weight: 750;
-        text-align: left;
+      .game-list table {
+        width: max-content;
+        min-width: 100%;
       }
 
-      .game-select:hover { color: var(--blue); }
-      tr.is-selected { background: #f2f5ff; }
-      tr.is-selected td { border-top-color: #e1e7fb; }
+      .game-list th,
+      .game-list td { white-space: nowrap; }
+
+      .game-list thead th {
+        position: sticky;
+        top: 0;
+        z-index: 2;
+      }
+
+      .game-list .game-number,
+      .game-list .game-bowl,
+      .game-list .game-matchup {
+        position: sticky;
+        z-index: 3;
+        background: var(--paper);
+      }
+
+      .game-list .game-number {
+        left: 0;
+        width: 56px;
+        min-width: 56px;
+      }
+
+      .game-list .game-bowl {
+        left: 56px;
+        width: 150px;
+        min-width: 150px;
+        white-space: normal;
+      }
+
+      .game-list .game-matchup {
+        left: 206px;
+        width: 240px;
+        min-width: 240px;
+      }
+
+      .game-list thead .game-number,
+      .game-list thead .game-bowl,
+      .game-list thead .game-matchup {
+        z-index: 4;
+        background: #f6f8fb;
+      }
+
+      .game-list .wager-heading,
+      .game-list .wager-cell { min-width: 76px; }
+
+      .game-list .wager-heading,
+      .game-list .wager-cell { text-align: center; }
+
+      .wager-value {
+        display: inline-flex;
+        min-width: 34px;
+        justify-content: center;
+        padding: 3px 7px;
+        border-radius: 999px;
+      }
+
+      .wager-cell.correct .wager-value {
+        background: var(--green-soft);
+        color: var(--green);
+        font-weight: 850;
+      }
+
+      .wager-cell.incorrect .wager-value {
+        background: var(--red-soft);
+        color: var(--red);
+        font-weight: 850;
+      }
 
       .matchup {
         min-width: 190px;
         color: #4c5a70;
         line-height: 1.45;
       }
+
+      .game-list .matchup { white-space: normal; }
 
       .status-pill {
         display: inline-flex;
@@ -402,58 +456,7 @@
         color: #68758a;
       }
 
-      .detail-card {
-        overflow: hidden;
-        border: 1px solid var(--line);
-        border-radius: 11px;
-      }
-
-      .detail-head {
-        padding: 17px;
-        background: var(--navy);
-        color: white;
-      }
-
-      .detail-head .eyebrow { color: #b7c8ff; }
-      .detail-head h3 {
-        margin: 0;
-        font-size: 19px;
-        letter-spacing: -.025em;
-      }
-
-      .detail-head p {
-        margin: 4px 0 0;
-        color: #c2cad8;
-        font-size: 12px;
-      }
-
-      .detail-winner {
-        padding: 11px 15px;
-        border-bottom: 1px solid var(--line);
-        background: #f8fafc;
-        color: #46556d;
-        font-size: 12px;
-      }
-
-      .pick-list {
-        max-height: 430px;
-        overflow: auto;
-      }
-
-      .pick-row {
-        display: grid;
-        grid-template-columns: 1fr auto;
-        align-items: center;
-        gap: 10px;
-        padding: 10px 14px;
-        border-bottom: 1px solid #edf0f4;
-        font-size: 12px;
-      }
-
-      .pick-row:last-child { border-bottom: 0; }
-      .pick-name { color: #334159; font-weight: 750; }
       .pick-team { display: block; margin-top: 2px; color: var(--muted); font-weight: 450; }
-      .pick-meta { display: flex; align-items: center; gap: 7px; color: #6c788b; white-space: nowrap; }
 
       .profile-summary {
         display: flex;
@@ -518,8 +521,7 @@
 
       @media (max-width: 850px) {
         .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-        .game-layout { grid-template-columns: 1fr; }
-        .game-list { max-height: 430px; }
+        .game-list { max-height: 70vh; }
       }
 
       @media (max-width: 600px) {
@@ -606,7 +608,7 @@
       const snapshot = document.querySelector("#snapshot");
       const tabs = document.querySelector(".tabs");
       const seasonSelect = document.querySelector("#season-select");
-      const state = { tab: "standings", person: "", gameIndex: 0 };
+      const state = { tab: "standings", person: "" };
       let seasons;
       let season;
 
@@ -712,62 +714,51 @@
       }
 
       function gamesView() {
-        const selectedGame = season.games[state.gameIndex];
-        const entries = season.hasPickSheets ? season.participants.map((participant) => {
-          const pick = selectedGame.picks[participant.name];
-          return `
-            <div class="pick-row">
-              <span class="pick-name">${escapeHtml(participant.name)}<span class="pick-team">${escapeHtml(pick.team || "No pick entered")}</span></span>
-              <span class="pick-meta">${formatOptionalNumber(pick.points)} pts ${gameStatus(selectedGame, pick)}</span>
-            </div>
-          `;
-        }).join("") : `<div class="empty-state">Entry-level picks are not included in this season’s workbook.</div>`;
-
         return `
           <div class="section-heading">
             <div>
               <h2>Games &amp; results</h2>
               <p>${season.hasPickSheets
-                ? "Choose an entry to compare its pick and wager across every matchup."
-                : "Matchups are shown from the archive; entry picks and game winners were not recorded in this workbook."}</p>
+                ? "Each entry’s column shows its wager for every game. Green marks a correct pick; red marks an incorrect pick."
+                : "Matchups and entries are shown from the archive, but this season has no recorded entry-level wagers."}</p>
             </div>
             <div class="controls">
               <input class="search" id="games-search" type="search" placeholder="Search bowl or team…" aria-label="Search bowl games">
-              ${season.hasPickSheets ? `<label class="visually-hidden" for="game-person">Show picks for</label>
-              <select class="control" id="game-person" aria-label="Show picks for">${participantOptions(state.person)}</select>` : ""}
             </div>
           </div>
-          <div class="game-layout">
-            <div class="table-wrap game-list">
-              <table>
-                <thead><tr><th scope="col">#</th><th scope="col">Bowl game</th><th scope="col">Matchup</th><th scope="col">Pick</th><th scope="col">Wager</th><th scope="col">Result</th></tr></thead>
-                <tbody>
-                  ${season.games.map((game, index) => {
-                    const pick = game.picks[state.person];
-                    const searchable = `${game.bowl} ${game.location} ${game.teams.join(" ")} ${game.winner ?? ""}`.toLowerCase();
-                    return `
-                      <tr class="${index === state.gameIndex ? "is-selected" : ""}" data-game-row="${index}" data-search="${escapeHtml(searchable)}">
-                        <td class="number">${game.number}</td>
-                        <td><button class="game-select" type="button" data-game="${index}">${escapeHtml(game.bowl)}</button><span class="pick-team">${escapeHtml(game.location)}</span></td>
-                        <td class="matchup">${escapeHtml(game.teams[0])}<br>${escapeHtml(game.teams[1])}</td>
-                        <td>${escapeHtml(pick.team || (season.hasPickSheets ? "No pick" : "—"))}</td>
-                        <td class="number">${formatOptionalNumber(pick.points)}</td>
-                        <td>${gameStatus(game, pick)}</td>
-                      </tr>
-                    `;
-                  }).join("")}
-                </tbody>
-              </table>
-            </div>
-            <aside class="detail-card" aria-label="Selected game picks">
-              <div class="detail-head">
-                <p class="eyebrow">Game ${selectedGame.number}</p>
-                <h3>${escapeHtml(selectedGame.bowl)}</h3>
-                <p>${escapeHtml(selectedGame.location)}</p>
-              </div>
-              <div class="detail-winner"><strong>Winner:</strong> ${escapeHtml(selectedGame.winner || "Not recorded")}</div>
-              <div class="pick-list">${entries}</div>
-            </aside>
+          <div class="table-wrap game-list">
+            <table>
+              <thead><tr>
+                <th scope="col" class="game-number">#</th>
+                <th scope="col" class="game-bowl">Bowl game</th>
+                <th scope="col" class="game-matchup">Matchup</th>
+                ${season.participants.map((participant) => `<th scope="col" class="wager-heading">${escapeHtml(participant.name)}</th>`).join("")}
+              </tr></thead>
+              <tbody>
+                ${season.games.map((game) => {
+                  const searchable = `${game.bowl} ${game.location} ${game.teams.join(" ")} ${game.winner ?? ""}`.toLowerCase();
+                  return `
+                    <tr data-search="${escapeHtml(searchable)}">
+                      <td class="number game-number">${game.number}</td>
+                      <td class="game-bowl"><span class="strong">${escapeHtml(game.bowl)}</span><span class="pick-team">${escapeHtml(game.location)}</span></td>
+                      <td class="matchup game-matchup">${escapeHtml(game.teams[0])}<br>${escapeHtml(game.teams[1])}</td>
+                      ${season.participants.map((participant) => {
+                        const pick = game.picks?.[participant.name];
+                        const resultClass = season.hasGameWinners && game.winner && pick?.team
+                          ? pick.correct === true ? "correct" : pick.correct === false ? "incorrect" : ""
+                          : "";
+                        const resultTitle = resultClass === "correct" ? "Correct pick" : resultClass === "incorrect" ? "Incorrect pick" : "";
+                        return `
+                          <td class="number wager-cell ${resultClass}"${resultTitle ? ` title="${resultTitle}"` : ""}>
+                            <span class="wager-value">${formatOptionalNumber(pick?.points)}</span>
+                          </td>
+                        `;
+                      }).join("")}
+                    </tr>
+                  `;
+                }).join("")}
+              </tbody>
+            </table>
           </div>
         `;
       }
@@ -871,26 +862,21 @@
         state.person = season.participants.some((participant) => participant.name === state.person)
           ? state.person
           : season.participants[0].name;
-        state.gameIndex = 0;
         updateStats();
         render();
       });
 
       view.addEventListener("click", (event) => {
         const openPicks = event.target.closest("[data-open-picks]");
-        const gameButton = event.target.closest("[data-game]");
         if (openPicks) {
           state.person = openPicks.dataset.openPicks;
           state.tab = "picks";
-          render();
-        } else if (gameButton) {
-          state.gameIndex = Number(gameButton.dataset.game);
           render();
         }
       });
 
       view.addEventListener("change", (event) => {
-        if (event.target.id === "game-person" || event.target.id === "pick-person") {
+        if (event.target.id === "pick-person") {
           state.person = event.target.value;
           render();
         }
