@@ -4,7 +4,7 @@ A static, responsive dashboard for the family bowl-picks pool. The season select
 
 The [win-chances page](./win-chances.html) shows each participant’s chance of winning the season at each game checkpoint. A row is the moment just before its listed game, based on the outcomes of earlier games. The 2025–26 workbook supplies values for checkpoints from 31 games remaining down to 1; other seasons remain blank until values are added to `win-chances.json`. Each row has its own color scale, from red for its lowest chance to green for its highest.
 
-The [Past champions page](./past-champions.html) lists the winner of each season with complete game results, most recent season first.
+The [Past champions page](./past-champions.html) lists recorded season champions, most recent season first.
 
 The site is browse-only. It does not edit picks, change results, or sync visitor updates. It has no tracking or external dependencies.
 
