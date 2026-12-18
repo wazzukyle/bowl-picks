@@ -52,4 +52,4 @@ The [Google Forms generator](./create-2026-27-picks-form.gs) can create a separa
 
 ## Publishing
 
-GitHub Pages serves the site from the root of the `main` branch at <https://wazzukyle.github.io/bowl-picks/>. To update the published site, update `bowl-data.json` or `win-chances.json`, then commit and push the changes. Keep the source workbooks out of the public repo unless you intend to publish them.
+GitHub Pages serves the site from the root of the `main` branch at <https://wazzukyle.github.io/bowl-picks/>. To update the published site, update `bowl-data.json` or `win-chances.json`, then commit and push the changes. The season workbooks are archived in [`results/`](./results/) and are publicly downloadable from this repository.
