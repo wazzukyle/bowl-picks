@@ -658,22 +658,30 @@
 
       function scoredParticipants() {
         const recordedGames = season.games.filter((game) => game.teams.includes(game.winner));
-        if (!season.hasPickSheets || recordedGames.length === 0) return season.participants;
+        if (!season.hasPickSheets) return season.participants;
 
         const participants = season.participants.map((participant) => ({
           ...participant,
-          pointsWon: 0,
-          correctPicks: 0
+          pointsWon: recordedGames.length ? 0 : participant.pointsWon,
+          correctPicks: recordedGames.length ? 0 : participant.correctPicks,
+          pointsPossible: 0
         }));
 
-        for (const game of recordedGames) {
+        for (const game of season.games) {
           for (const participant of participants) {
             const pick = game.picks?.[participant.name];
-            if (pick?.team !== game.winner) continue;
-            participant.correctPicks += 1;
-            participant.pointsWon += Number.isFinite(pick.points) ? pick.points : 0;
+            if (Number.isFinite(pick?.points)) participant.pointsPossible += pick.points;
+            if (!game.teams.includes(game.winner) || !pick?.team) continue;
+            if (pick.team === game.winner) {
+              participant.correctPicks += 1;
+              participant.pointsWon += Number.isFinite(pick.points) ? pick.points : 0;
+            } else if (Number.isFinite(pick.points)) {
+              participant.pointsPossible -= pick.points;
+            }
           }
         }
+
+        if (recordedGames.length === 0) return participants;
 
         const ranked = participants.sort((a, b) =>
           b.pointsWon - a.pointsWon || (a.rank ?? Infinity) - (b.rank ?? Infinity)
