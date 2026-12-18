@@ -344,7 +344,7 @@
         "Alabama Crimson Tide",
         "Cincinnati Bearcats"
       ],
-      "winner": null,
+      "winner": "Alabama Crimson Tide",
       "picks": {
         "Alice": {
           "team": "Alabama Crimson Tide",
