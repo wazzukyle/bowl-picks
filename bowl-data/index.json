@@ -1,0 +1,58 @@
+{
+  "defaultSeason": "2026-27",
+  "seasons": [
+    {
+      "id": "2026-27",
+      "label": "2026–27 Results",
+      "file": "2026-27.json"
+    },
+    {
+      "id": "2025-26",
+      "label": "2025–26 Results",
+      "file": "2025-26.json",
+      "champions": [
+        "Rod"
+      ]
+    },
+    {
+      "id": "2024-25",
+      "label": "2024–25 Results",
+      "file": "2024-25.json",
+      "champions": [
+        "Ellen"
+      ]
+    },
+    {
+      "id": "2023-24",
+      "label": "2023–24 Results",
+      "file": "2023-24.json",
+      "champions": [
+        "Rudy"
+      ]
+    },
+    {
+      "id": "2022-23",
+      "label": "2022–23 Results",
+      "file": "2022-23.json",
+      "champions": [
+        "Kyle"
+      ]
+    },
+    {
+      "id": "2021-22",
+      "label": "2021–22 Results",
+      "file": "2021-22.json",
+      "champions": [
+        "Rod"
+      ]
+    },
+    {
+      "id": "2016-17",
+      "label": "2016–17 Results",
+      "file": "2016-17.json",
+      "champions": [
+        "Dawn"
+      ]
+    }
+  ]
+}

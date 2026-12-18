@@ -930,11 +930,21 @@
         }
       });
 
-      fetch("./bowl-data.json", { cache: "no-cache" })
-        .then((response) => {
-          if (!response.ok) throw new Error(`Could not load bowl data (${response.status}).`);
-          return response.json();
-        })
+      async function loadBowlData() {
+        const indexResponse = await fetch("./bowl-data/index.json", { cache: "no-cache" });
+        if (!indexResponse.ok) throw new Error(`Could not load season index (${indexResponse.status}).`);
+        const index = await indexResponse.json();
+        const seasons = await Promise.all(index.seasons.map(async (entry) => {
+          const response = await fetch(`./bowl-data/${entry.file}`, { cache: "no-cache" });
+          if (!response.ok) throw new Error(`Could not load ${entry.id} season data (${response.status}).`);
+          const data = await response.json();
+          if (data.id !== entry.id) throw new Error(`Season file ${entry.file} does not match its index entry.`);
+          return data;
+        }));
+        return { defaultSeason: index.defaultSeason, seasons };
+      }
+
+      loadBowlData()
         .then((data) => {
           seasons = data.seasons;
           seasonSelect.innerHTML = seasons.map((entry) => `
@@ -948,7 +958,7 @@
           render();
         })
         .catch((error) => {
-          view.innerHTML = `<div class="load-state"><strong>Season data could not be loaded.</strong>${escapeHtml(error.message)} Make sure bowl-data.json is published beside this page and open the site through a web server.</div>`;
+          view.innerHTML = `<div class="load-state"><strong>Season data could not be loaded.</strong>${escapeHtml(error.message)} Make sure the bowl-data folder is published beside this page and open the site through a web server.</div>`;
           snapshot.textContent = "Season data unavailable";
         });
     </script>

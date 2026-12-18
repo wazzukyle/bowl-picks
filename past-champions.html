@@ -115,9 +115,9 @@
         })[character]);
       }
 
-      fetch("./bowl-data.json", { cache: "no-cache" })
+      fetch("./bowl-data/index.json", { cache: "no-cache" })
         .then((response) => {
-          if (!response.ok) throw new Error(`Could not load bowl data (${response.status}).`);
+          if (!response.ok) throw new Error(`Could not load season index (${response.status}).`);
           return response.json();
         })
         .then((data) => {

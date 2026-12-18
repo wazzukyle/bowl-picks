@@ -345,11 +345,24 @@
         render();
       });
 
+      async function loadBowlSeasons() {
+        const response = await fetch("./bowl-data/index.json", { cache: "no-cache" });
+        if (!response.ok) throw new Error(`Could not load season index (${response.status}).`);
+        const index = await response.json();
+        return {
+          defaultSeason: index.defaultSeason,
+          seasons: await Promise.all(index.seasons.map(async (entry) => {
+            const seasonResponse = await fetch(`./bowl-data/${entry.file}`, { cache: "no-cache" });
+            if (!seasonResponse.ok) throw new Error(`Could not load ${entry.id} season data (${seasonResponse.status}).`);
+            const season = await seasonResponse.json();
+            if (season.id !== entry.id) throw new Error(`Season file ${entry.file} does not match its index entry.`);
+            return season;
+          }))
+        };
+      }
+
       Promise.all([
-        fetch("./bowl-data.json").then((response) => {
-          if (!response.ok) throw new Error(`Could not load bowl data (${response.status}).`);
-          return response.json();
-        }),
+        loadBowlSeasons(),
         fetch(`./win-chances.json?refresh=${Date.now()}`, { cache: "no-store" }).then((response) => {
           if (!response.ok) throw new Error(`Could not load simulation data (${response.status}).`);
           return response.json();

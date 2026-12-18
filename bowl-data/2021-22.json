@@ -1,0 +1,3276 @@
+{
+  "id": "2021-22",
+  "label": "2021–22 Results",
+  "statusText": "Standings through Sugar Bowl",
+  "hasResults": true,
+  "hasGameWinners": false,
+  "hasPickSheets": false,
+  "participants": [
+    {
+      "name": "Rod",
+      "pointsWon": 389,
+      "pointsPossible": 389,
+      "correctPicks": null,
+      "winChanceWithOneGameLeft": null,
+      "rank": 1
+    },
+    {
+      "name": "Caleb",
+      "pointsWon": 382,
+      "pointsPossible": 382,
+      "correctPicks": null,
+      "winChanceWithOneGameLeft": null,
+      "rank": 2
+    },
+    {
+      "name": "Kyle",
+      "pointsWon": 352,
+      "pointsPossible": 352,
+      "correctPicks": null,
+      "winChanceWithOneGameLeft": null,
+      "rank": 3
+    },
+    {
+      "name": "Scot",
+      "pointsWon": 350,
+      "pointsPossible": 350,
+      "correctPicks": null,
+      "winChanceWithOneGameLeft": null,
+      "rank": 4
+    },
+    {
+      "name": "Paige",
+      "pointsWon": 346,
+      "pointsPossible": 346,
+      "correctPicks": null,
+      "winChanceWithOneGameLeft": null,
+      "rank": 5
+    },
+    {
+      "name": "Shawna",
+      "pointsWon": 340,
+      "pointsPossible": 340,
+      "correctPicks": null,
+      "winChanceWithOneGameLeft": null,
+      "rank": 6
+    },
+    {
+      "name": "Zale",
+      "pointsWon": 323,
+      "pointsPossible": 323,
+      "correctPicks": null,
+      "winChanceWithOneGameLeft": null,
+      "rank": 7
+    },
+    {
+      "name": "Preston",
+      "pointsWon": 321,
+      "pointsPossible": 321,
+      "correctPicks": null,
+      "winChanceWithOneGameLeft": null,
+      "rank": 8
+    },
+    {
+      "name": "Ellen",
+      "pointsWon": 305,
+      "pointsPossible": 305,
+      "correctPicks": null,
+      "winChanceWithOneGameLeft": null,
+      "rank": 9
+    },
+    {
+      "name": "Zack",
+      "pointsWon": 264,
+      "pointsPossible": 264,
+      "correctPicks": null,
+      "winChanceWithOneGameLeft": null,
+      "rank": 10
+    },
+    {
+      "name": "Shaye",
+      "pointsWon": 260,
+      "pointsPossible": 260,
+      "correctPicks": null,
+      "winChanceWithOneGameLeft": null,
+      "rank": 11
+    },
+    {
+      "name": "Ryan",
+      "pointsWon": 237,
+      "pointsPossible": 237,
+      "correctPicks": null,
+      "winChanceWithOneGameLeft": null,
+      "rank": 12
+    },
+    {
+      "name": "Asher",
+      "pointsWon": null,
+      "pointsPossible": 861,
+      "correctPicks": null,
+      "winChanceWithOneGameLeft": null,
+      "rank": 13
+    }
+  ],
+  "games": [
+    {
+      "number": 1,
+      "bowl": "Bahamas",
+      "location": "Nassau, Bahamas",
+      "teams": [
+        "Miami (OH) Redhawks",
+        "Alabama Birmingham Blazers"
+      ],
+      "winner": null,
+      "picks": {
+        "Rod": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Caleb": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Kyle": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Scot": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Paige": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Shawna": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Zale": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Preston": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Ellen": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Zack": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Shaye": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Ryan": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Asher": {
+          "team": null,
+          "points": null,
+          "correct": null
+        }
+      }
+    },
+    {
+      "number": 2,
+      "bowl": "Cure",
+      "location": "Orlando, FL",
+      "teams": [
+        "Texas San Antonio Roadrunners",
+        "Troy Trojans"
+      ],
+      "winner": null,
+      "picks": {
+        "Rod": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Caleb": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Kyle": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Scot": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Paige": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Shawna": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Zale": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Preston": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Ellen": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Zack": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Shaye": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Ryan": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Asher": {
+          "team": null,
+          "points": null,
+          "correct": null
+        }
+      }
+    },
+    {
+      "number": 3,
+      "bowl": "Fenway",
+      "location": "Boston, MA",
+      "teams": [
+        "Cincinnati Bearcats",
+        "Louisville Cardinals"
+      ],
+      "winner": null,
+      "picks": {
+        "Rod": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Caleb": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Kyle": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Scot": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Paige": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Shawna": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Zale": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Preston": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Ellen": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Zack": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Shaye": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Ryan": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Asher": {
+          "team": null,
+          "points": null,
+          "correct": null
+        }
+      }
+    },
+    {
+      "number": 4,
+      "bowl": "Las Vegas",
+      "location": "Las Vegas, NV",
+      "teams": [
+        "Florida Gators",
+        "Oregon St. Beavers"
+      ],
+      "winner": null,
+      "picks": {
+        "Rod": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Caleb": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Kyle": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Scot": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Paige": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Shawna": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Zale": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Preston": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Ellen": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Zack": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Shaye": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Ryan": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Asher": {
+          "team": null,
+          "points": null,
+          "correct": null
+        }
+      }
+    },
+    {
+      "number": 5,
+      "bowl": "LA",
+      "location": "Inglewood, CA",
+      "teams": [
+        "Washington St. Cougars",
+        "Fresno St. Bulldogs"
+      ],
+      "winner": null,
+      "picks": {
+        "Rod": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Caleb": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Kyle": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Scot": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Paige": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Shawna": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Zale": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Preston": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Ellen": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Zack": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Shaye": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Ryan": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Asher": {
+          "team": null,
+          "points": null,
+          "correct": null
+        }
+      }
+    },
+    {
+      "number": 6,
+      "bowl": "LendingTree",
+      "location": "Mobile, AL",
+      "teams": [
+        "Rice Owls",
+        "Southern Miss Golden Eagles"
+      ],
+      "winner": null,
+      "picks": {
+        "Rod": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Caleb": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Kyle": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Scot": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Paige": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Shawna": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Zale": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Preston": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Ellen": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Zack": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Shaye": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Ryan": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Asher": {
+          "team": null,
+          "points": null,
+          "correct": null
+        }
+      }
+    },
+    {
+      "number": 7,
+      "bowl": "New Mexico",
+      "location": "Albuquerque, NM",
+      "teams": [
+        "Southern Methodist Mustangs",
+        "Brigham Young Cougars"
+      ],
+      "winner": null,
+      "picks": {
+        "Rod": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Caleb": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Kyle": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Scot": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Paige": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Shawna": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Zale": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Preston": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Ellen": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Zack": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Shaye": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Ryan": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Asher": {
+          "team": null,
+          "points": null,
+          "correct": null
+        }
+      }
+    },
+    {
+      "number": 8,
+      "bowl": "Frisco",
+      "location": "Frisco, Tx",
+      "teams": [
+        "North Texas Mean Green",
+        "Boise St. Broncos"
+      ],
+      "winner": null,
+      "picks": {
+        "Rod": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Caleb": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Kyle": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Scot": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Paige": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Shawna": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Zale": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Preston": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Ellen": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Zack": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Shaye": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Ryan": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Asher": {
+          "team": null,
+          "points": null,
+          "correct": null
+        }
+      }
+    },
+    {
+      "number": 9,
+      "bowl": "Myrtle Beach",
+      "location": "Conway, SC",
+      "teams": [
+        "Marshall Thundering Herd",
+        "Connecticut Huskies"
+      ],
+      "winner": null,
+      "picks": {
+        "Rod": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Caleb": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Kyle": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Scot": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Paige": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Shawna": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Zale": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Preston": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Ellen": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Zack": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Shaye": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Ryan": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Asher": {
+          "team": null,
+          "points": null,
+          "correct": null
+        }
+      }
+    },
+    {
+      "number": 10,
+      "bowl": "Potato",
+      "location": "Boise, ID",
+      "teams": [
+        "Eastern Michigan Eagles",
+        "San Jose St. Spartans"
+      ],
+      "winner": null,
+      "picks": {
+        "Rod": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Caleb": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Kyle": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Scot": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Paige": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Shawna": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Zale": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Preston": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Ellen": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Zack": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Shaye": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Ryan": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Asher": {
+          "team": null,
+          "points": null,
+          "correct": null
+        }
+      }
+    },
+    {
+      "number": 11,
+      "bowl": "Boca Raton",
+      "location": "Boca Raton, FL",
+      "teams": [
+        "Liberty Flames",
+        "Toledo Rockets"
+      ],
+      "winner": null,
+      "picks": {
+        "Rod": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Caleb": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Kyle": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Scot": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Paige": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Shawna": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Zale": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Preston": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Ellen": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Zack": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Shaye": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Ryan": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Asher": {
+          "team": null,
+          "points": null,
+          "correct": null
+        }
+      }
+    },
+    {
+      "number": 12,
+      "bowl": "New Orleans",
+      "location": "New Orleans, LA",
+      "teams": [
+        "Western Kentucky Hilltoppers",
+        "South Alabama Jaguars"
+      ],
+      "winner": null,
+      "picks": {
+        "Rod": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Caleb": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Kyle": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Scot": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Paige": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Shawna": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Zale": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Preston": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Ellen": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Zack": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Shaye": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Ryan": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Asher": {
+          "team": null,
+          "points": null,
+          "correct": null
+        }
+      }
+    },
+    {
+      "number": 13,
+      "bowl": "Armed Forces",
+      "location": "Fort Worth, TX",
+      "teams": [
+        "Baylor Bears",
+        "Air Force Falcons"
+      ],
+      "winner": null,
+      "picks": {
+        "Rod": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Caleb": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Kyle": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Scot": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Paige": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Shawna": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Zale": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Preston": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Ellen": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Zack": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Shaye": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Ryan": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Asher": {
+          "team": null,
+          "points": null,
+          "correct": null
+        }
+      }
+    },
+    {
+      "number": 14,
+      "bowl": "Independence",
+      "location": "Shreveport, LA",
+      "teams": [
+        "Louisiana Rajin' Cajuns",
+        "Houston Cougars"
+      ],
+      "winner": null,
+      "picks": {
+        "Rod": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Caleb": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Kyle": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Scot": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Paige": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Shawna": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Zale": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Preston": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Ellen": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Zack": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Shaye": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Ryan": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Asher": {
+          "team": null,
+          "points": null,
+          "correct": null
+        }
+      }
+    },
+    {
+      "number": 15,
+      "bowl": "Gasparilla",
+      "location": "Tampa, FL",
+      "teams": [
+        "Wake Forest Demon Deacons",
+        "Missouri Tigers"
+      ],
+      "winner": null,
+      "picks": {
+        "Rod": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Caleb": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Kyle": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Scot": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Paige": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Shawna": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Zale": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Preston": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Ellen": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Zack": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Shaye": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Ryan": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Asher": {
+          "team": null,
+          "points": null,
+          "correct": null
+        }
+      }
+    },
+    {
+      "number": 16,
+      "bowl": "Hawai'i",
+      "location": "Honolulu, HI",
+      "teams": [
+        "Middle Tennesse Blue Raiders",
+        "San Diego St. Aztecs"
+      ],
+      "winner": null,
+      "picks": {
+        "Rod": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Caleb": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Kyle": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Scot": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Paige": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Shawna": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Zale": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Preston": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Ellen": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Zack": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Shaye": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Ryan": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Asher": {
+          "team": null,
+          "points": null,
+          "correct": null
+        }
+      }
+    },
+    {
+      "number": 17,
+      "bowl": "Quick Lane",
+      "location": "Detroit, MI",
+      "teams": [
+        "New Mexico St. Aggies",
+        "Bowling Green Falcons"
+      ],
+      "winner": null,
+      "picks": {
+        "Rod": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Caleb": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Kyle": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Scot": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Paige": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Shawna": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Zale": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Preston": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Ellen": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Zack": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Shaye": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Ryan": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Asher": {
+          "team": null,
+          "points": null,
+          "correct": null
+        }
+      }
+    },
+    {
+      "number": 18,
+      "bowl": "Camellia",
+      "location": "Montgomery, AL",
+      "teams": [
+        "Georgia Southern Eagles",
+        "Buffalo Bulls"
+      ],
+      "winner": null,
+      "picks": {
+        "Rod": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Caleb": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Kyle": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Scot": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Paige": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Shawna": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Zale": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Preston": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Ellen": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Zack": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Shaye": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Ryan": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Asher": {
+          "team": null,
+          "points": null,
+          "correct": null
+        }
+      }
+    },
+    {
+      "number": 19,
+      "bowl": "First Responder",
+      "location": "Dallas, TX",
+      "teams": [
+        "Memphis Tigers",
+        "Utah St. Aggies"
+      ],
+      "winner": null,
+      "picks": {
+        "Rod": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Caleb": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Kyle": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Scot": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Paige": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Shawna": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Zale": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Preston": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Ellen": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Zack": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Shaye": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Ryan": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Asher": {
+          "team": null,
+          "points": null,
+          "correct": null
+        }
+      }
+    },
+    {
+      "number": 20,
+      "bowl": "Birmingham",
+      "location": "Birmingham, AL",
+      "teams": [
+        "Coastal Carolina Chanticleers",
+        "East Carolina Pirates"
+      ],
+      "winner": null,
+      "picks": {
+        "Rod": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Caleb": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Kyle": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Scot": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Paige": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Shawna": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Zale": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Preston": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Ellen": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Zack": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Shaye": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Ryan": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Asher": {
+          "team": null,
+          "points": null,
+          "correct": null
+        }
+      }
+    },
+    {
+      "number": 21,
+      "bowl": "Guaranteed Rate",
+      "location": "Phoenix, AZ",
+      "teams": [
+        "Wisconsin Badgers",
+        "Oklahoma St. Cowboys"
+      ],
+      "winner": null,
+      "picks": {
+        "Rod": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Caleb": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Kyle": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Scot": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Paige": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Shawna": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Zale": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Preston": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Ellen": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Zack": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Shaye": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Ryan": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Asher": {
+          "team": null,
+          "points": null,
+          "correct": null
+        }
+      }
+    },
+    {
+      "number": 22,
+      "bowl": "Military",
+      "location": "Annapolis, MD",
+      "teams": [
+        "Central Florida Knights",
+        "Duke Blue Devils"
+      ],
+      "winner": null,
+      "picks": {
+        "Rod": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Caleb": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Kyle": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Scot": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Paige": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Shawna": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Zale": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Preston": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Ellen": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Zack": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Shaye": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Ryan": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Asher": {
+          "team": null,
+          "points": null,
+          "correct": null
+        }
+      }
+    },
+    {
+      "number": 23,
+      "bowl": "Liberty",
+      "location": "Memphis, TN",
+      "teams": [
+        "Kansas Jayhawks",
+        "Arkansas Razorbacks"
+      ],
+      "winner": null,
+      "picks": {
+        "Rod": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Caleb": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Kyle": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Scot": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Paige": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Shawna": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Zale": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Preston": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Ellen": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Zack": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Shaye": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Ryan": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Asher": {
+          "team": null,
+          "points": null,
+          "correct": null
+        }
+      }
+    },
+    {
+      "number": 24,
+      "bowl": "Holiday",
+      "location": "San Diego, CA",
+      "teams": [
+        "North Carolina Tar Heels",
+        "Oregon Ducks"
+      ],
+      "winner": null,
+      "picks": {
+        "Rod": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Caleb": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Kyle": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Scot": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Paige": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Shawna": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Zale": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Preston": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Ellen": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Zack": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Shaye": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Ryan": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Asher": {
+          "team": null,
+          "points": null,
+          "correct": null
+        }
+      }
+    },
+    {
+      "number": 25,
+      "bowl": "Texas",
+      "location": "Houston, TX",
+      "teams": [
+        "Texas Tech Red Raiders",
+        "Ole Miss Rebels"
+      ],
+      "winner": null,
+      "picks": {
+        "Rod": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Caleb": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Kyle": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Scot": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Paige": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Shawna": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Zale": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Preston": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Ellen": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Zack": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Shaye": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Ryan": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Asher": {
+          "team": null,
+          "points": null,
+          "correct": null
+        }
+      }
+    },
+    {
+      "number": 26,
+      "bowl": "Pinstripe",
+      "location": "Bronx, NY",
+      "teams": [
+        "Syracuse Orange",
+        "Minnesota Golden Gophers"
+      ],
+      "winner": null,
+      "picks": {
+        "Rod": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Caleb": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Kyle": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Scot": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Paige": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Shawna": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Zale": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Preston": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Ellen": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Zack": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Shaye": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Ryan": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Asher": {
+          "team": null,
+          "points": null,
+          "correct": null
+        }
+      }
+    },
+    {
+      "number": 27,
+      "bowl": "Cheez-It",
+      "location": "Orlando, FL",
+      "teams": [
+        "Oklahoma Sooners",
+        "Florida St. Seminoles"
+      ],
+      "winner": null,
+      "picks": {
+        "Rod": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Caleb": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Kyle": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Scot": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Paige": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Shawna": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Zale": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Preston": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Ellen": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Zack": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Shaye": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Ryan": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Asher": {
+          "team": null,
+          "points": null,
+          "correct": null
+        }
+      }
+    },
+    {
+      "number": 28,
+      "bowl": "Alamo",
+      "location": "San Antonio, TX",
+      "teams": [
+        "Texas Longhorns",
+        "Washington Huskies"
+      ],
+      "winner": null,
+      "picks": {
+        "Rod": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Caleb": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Kyle": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Scot": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Paige": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Shawna": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Zale": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Preston": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Ellen": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Zack": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Shaye": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Ryan": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Asher": {
+          "team": null,
+          "points": null,
+          "correct": null
+        }
+      }
+    },
+    {
+      "number": 29,
+      "bowl": "Duke's Mayo",
+      "location": "Charlotte, NC",
+      "teams": [
+        "Maryland Terrapins",
+        "North Carolina St. Wolfpack"
+      ],
+      "winner": null,
+      "picks": {
+        "Rod": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Caleb": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Kyle": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Scot": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Paige": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Shawna": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Zale": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Preston": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Ellen": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Zack": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Shaye": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Ryan": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Asher": {
+          "team": null,
+          "points": null,
+          "correct": null
+        }
+      }
+    },
+    {
+      "number": 30,
+      "bowl": "Sun",
+      "location": "El Paso, TX",
+      "teams": [
+        "Pittsburgh Panthers",
+        "UCLA Bruins"
+      ],
+      "winner": null,
+      "picks": {
+        "Rod": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Caleb": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Kyle": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Scot": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Paige": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Shawna": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Zale": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Preston": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Ellen": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Zack": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Shaye": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Ryan": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Asher": {
+          "team": null,
+          "points": null,
+          "correct": null
+        }
+      }
+    },
+    {
+      "number": 31,
+      "bowl": "Gator",
+      "location": "Jacksonville, FL",
+      "teams": [
+        "Notre Dame Fighting Irish",
+        "South Carolina Gamecocks"
+      ],
+      "winner": null,
+      "picks": {
+        "Rod": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Caleb": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Kyle": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Scot": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Paige": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Shawna": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Zale": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Preston": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Ellen": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Zack": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Shaye": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Ryan": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Asher": {
+          "team": null,
+          "points": null,
+          "correct": null
+        }
+      }
+    },
+    {
+      "number": 32,
+      "bowl": "Arizona",
+      "location": "Tucson, AZ",
+      "teams": [
+        "Ohio Bobcats",
+        "Wyoming Cowboys"
+      ],
+      "winner": null,
+      "picks": {
+        "Rod": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Caleb": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Kyle": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Scot": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Paige": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Shawna": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Zale": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Preston": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Ellen": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Zack": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Shaye": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Ryan": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Asher": {
+          "team": null,
+          "points": null,
+          "correct": null
+        }
+      }
+    },
+    {
+      "number": 33,
+      "bowl": "Orange",
+      "location": "Miami Gardens, FL",
+      "teams": [
+        "Tennessee Volunteers",
+        "Clemson Tigers"
+      ],
+      "winner": null,
+      "picks": {
+        "Rod": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Caleb": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Kyle": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Scot": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Paige": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Shawna": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Zale": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Preston": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Ellen": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Zack": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Shaye": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Ryan": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Asher": {
+          "team": null,
+          "points": null,
+          "correct": null
+        }
+      }
+    },
+    {
+      "number": 34,
+      "bowl": "Sugar",
+      "location": "New Orleans, LA",
+      "teams": [
+        "Alabama Crimson Tide",
+        "Kansas St. Wildcats"
+      ],
+      "winner": null,
+      "picks": {
+        "Rod": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Caleb": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Kyle": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Scot": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Paige": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Shawna": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Zale": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Preston": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Ellen": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Zack": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Shaye": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Ryan": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Asher": {
+          "team": null,
+          "points": null,
+          "correct": null
+        }
+      }
+    },
+    {
+      "number": 35,
+      "bowl": "Music City",
+      "location": "Nashville, TN",
+      "teams": [
+        "Iowa Hawkeyes",
+        "Kentucky Wildcats"
+      ],
+      "winner": null,
+      "picks": {
+        "Rod": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Caleb": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Kyle": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Scot": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Paige": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Shawna": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Zale": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Preston": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Ellen": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Zack": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Shaye": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Ryan": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Asher": {
+          "team": null,
+          "points": null,
+          "correct": null
+        }
+      }
+    },
+    {
+      "number": 36,
+      "bowl": "Fiesta",
+      "location": "Glendale, AZ",
+      "teams": [
+        "Texas Christian Horned Frogs",
+        "Michigan Wolverines"
+      ],
+      "winner": null,
+      "picks": {
+        "Rod": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Caleb": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Kyle": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Scot": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Paige": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Shawna": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Zale": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Preston": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Ellen": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Zack": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Shaye": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Ryan": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Asher": {
+          "team": null,
+          "points": null,
+          "correct": null
+        }
+      }
+    },
+    {
+      "number": 37,
+      "bowl": "Peach",
+      "location": "Atlanta, GA",
+      "teams": [
+        "Ohio St. Buckeyes",
+        "Georgia Bulldogs"
+      ],
+      "winner": null,
+      "picks": {
+        "Rod": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Caleb": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Kyle": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Scot": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Paige": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Shawna": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Zale": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Preston": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Ellen": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Zack": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Shaye": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Ryan": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Asher": {
+          "team": null,
+          "points": null,
+          "correct": null
+        }
+      }
+    },
+    {
+      "number": 38,
+      "bowl": "ReliaQuest",
+      "location": "Tampa, FL",
+      "teams": [
+        "Mississippi St. Bulldogs",
+        "Illinois Fighting Illini"
+      ],
+      "winner": null,
+      "picks": {
+        "Rod": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Caleb": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Kyle": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Scot": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Paige": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Shawna": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Zale": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Preston": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Ellen": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Zack": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Shaye": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Ryan": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Asher": {
+          "team": null,
+          "points": null,
+          "correct": null
+        }
+      }
+    },
+    {
+      "number": 39,
+      "bowl": "Cotton",
+      "location": "Arlington, TX",
+      "teams": [
+        "Tulane Green Wave",
+        "Southern California Trojans"
+      ],
+      "winner": null,
+      "picks": {
+        "Rod": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Caleb": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Kyle": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Scot": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Paige": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Shawna": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Zale": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Preston": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Ellen": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Zack": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Shaye": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Ryan": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Asher": {
+          "team": null,
+          "points": null,
+          "correct": null
+        }
+      }
+    },
+    {
+      "number": 40,
+      "bowl": "Citrus",
+      "location": "Orlando, FL",
+      "teams": [
+        "Louisiana St. Tigers",
+        "Purdue Boilermakers"
+      ],
+      "winner": null,
+      "picks": {
+        "Rod": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Caleb": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Kyle": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Scot": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Paige": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Shawna": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Zale": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Preston": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Ellen": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Zack": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Shaye": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Ryan": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Asher": {
+          "team": null,
+          "points": null,
+          "correct": null
+        }
+      }
+    },
+    {
+      "number": 41,
+      "bowl": "Rose",
+      "location": "Pasadena, CA",
+      "teams": [
+        "Utah Utes",
+        "Penn St. Nittany Lions"
+      ],
+      "winner": null,
+      "picks": {
+        "Rod": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Caleb": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Kyle": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Scot": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Paige": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Shawna": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Zale": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Preston": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Ellen": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Zack": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Shaye": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Ryan": {
+          "team": null,
+          "points": null,
+          "correct": null
+        },
+        "Asher": {
+          "team": null,
+          "points": null,
+          "correct": null
+        }
+      }
+    }
+  ],
+  "champions": [
+    "Rod"
+  ]
+}
