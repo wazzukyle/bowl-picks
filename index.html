@@ -434,6 +434,13 @@
 
       .game-list .matchup { white-space: normal; }
 
+      .game-winner {
+        border-radius: 4px;
+        background: var(--green-soft);
+        color: var(--green);
+        font-weight: 800;
+      }
+
       .status-pill {
         display: inline-flex;
         align-items: center;
@@ -741,7 +748,9 @@
                     <tr data-search="${escapeHtml(searchable)}">
                       <td class="number game-number">${game.number}</td>
                       <td class="game-bowl"><span class="strong">${escapeHtml(game.bowl)}</span><span class="pick-team">${escapeHtml(game.location)}</span></td>
-                      <td class="matchup game-matchup">${escapeHtml(game.teams[0])}<br>${escapeHtml(game.teams[1])}</td>
+                      <td class="matchup game-matchup">${game.teams.map((team) => `
+                        <span class="${game.winner === team ? "game-winner" : ""}">${escapeHtml(team)}</span>
+                      `).join("<br>")}</td>
                       ${season.participants.map((participant) => {
                         const pick = game.picks?.[participant.name];
                         const resultClass = season.hasGameWinners && game.winner && pick?.team
