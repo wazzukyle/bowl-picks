@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Past champions of the family bowl picks pool.">
+    <meta name="theme-color" content="#101a2d">
+    <title>Past Champions | Bowl Picks</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --ink: #17243a;
+        --muted: #6b778a;
+        --line: #e4e9f0;
+        --paper: #fff;
+        --canvas: #f3f6fa;
+        --navy: #101a2d;
+        --blue: #4169e1;
+        --gold: #f0c05a;
+      }
+
+      * { box-sizing: border-box; }
+
+      body {
+        margin: 0;
+        background: var(--canvas);
+        color: var(--ink);
+        font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        font-size: 14px;
+        line-height: 1.5;
+      }
+
+      .topbar { background: var(--navy); color: #fff; }
+      .topbar-inner, main, footer { width: min(1120px, calc(100% - 40px)); margin: 0 auto; }
+      .topbar-inner { min-height: 68px; display: flex; align-items: center; justify-content: space-between; gap: 18px; }
+      .brand { display: flex; align-items: center; gap: 11px; color: #fff; font-size: 14px; font-weight: 850; letter-spacing: .12em; text-decoration: none; }
+      .brand-mark { display: grid; width: 32px; height: 32px; place-items: center; border-radius: 9px; background: var(--gold); color: var(--navy); font-size: 17px; letter-spacing: 0; }
+      .topbar-links { display: flex; align-items: center; gap: 18px; }
+      .section-link { color: #c4cede; font-size: 12px; font-weight: 700; text-decoration: none; }
+      .section-link:hover { color: #fff; }
+
+      main { padding: 34px 0 46px; }
+      .eyebrow { margin: 0 0 6px; color: var(--blue); font-size: 11px; font-weight: 850; letter-spacing: .14em; text-transform: uppercase; }
+      h1 { margin: 0; color: var(--navy); font-size: clamp(29px, 4vw, 40px); letter-spacing: -.045em; line-height: 1.1; }
+      .intro-copy { max-width: 760px; margin: 10px 0 23px; color: var(--muted); }
+      .panel { overflow: hidden; border: 1px solid var(--line); border-radius: 13px; background: var(--paper); box-shadow: 0 4px 16px rgb(22 37 61 / 3%); }
+      .panel-head { padding: 20px 22px 16px; }
+      .panel-head h2 { margin: 0; color: var(--navy); font-size: 19px; letter-spacing: -.02em; }
+      .panel-head p { margin: 4px 0 0; color: var(--muted); font-size: 12px; }
+      .table-wrap { width: 100%; overflow-x: auto; border-top: 1px solid var(--line); }
+      table { width: 100%; border-collapse: collapse; text-align: left; }
+      th, td { padding: 13px 22px; border-bottom: 1px solid var(--line); }
+      th { color: var(--muted); font-size: 10px; letter-spacing: .1em; text-transform: uppercase; }
+      tbody tr:last-child td { border-bottom: 0; }
+      .season { color: var(--muted); font-variant-numeric: tabular-nums; }
+      .champion { color: var(--navy); font-weight: 800; }
+      .load-state, .empty-state { padding: 25px 22px; color: var(--muted); }
+      .load-state strong { display: block; color: var(--navy); }
+      .error { color: #a63b44; }
+      footer { padding: 18px 0 25px; color: #768297; font-size: 11px; }
+
+      @media (max-width: 640px) {
+        .topbar-inner, main, footer { width: min(100% - 24px, 1120px); }
+        .topbar-inner { min-height: 60px; }
+        .topbar-links { gap: 10px; }
+        .section-link { font-size: 11px; }
+        main { padding: 25px 0 35px; }
+        .panel-head { padding: 16px 14px 12px; }
+        th, td { padding: 12px 14px; }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="./index.html" aria-label="Bowl Picks dashboard">
+          <span class="brand-mark" aria-hidden="true">B</span>
+          <span>BOWL PICKS</span>
+        </a>
+        <nav class="topbar-links" aria-label="Main navigation">
+          <a class="section-link" href="./index.html">Dashboard</a>
+          <a class="section-link" href="./win-chances.html">Win chances</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <p class="eyebrow">The family bowl pool</p>
+      <h1>Past champions</h1>
+      <p class="intro-copy">A season is listed once results are recorded for every game. Seasons with incomplete results, including the current season, are not shown.</p>
+
+      <section class="panel" aria-labelledby="champions-heading">
+        <div class="panel-head">
+          <h2 id="champions-heading">Champions by season</h2>
+          <p>Most recent season first. Shared first-place finishes are listed together.</p>
+        </div>
+        <div class="table-wrap" id="champions-list" role="status" aria-live="polite">
+          <div class="load-state"><strong>Loading champions…</strong>Please wait while the season data is read.</div>
+        </div>
+      </section>
+    </main>
+
+    <footer>Champions are taken from the archived standings for seasons with complete game results.</footer>
+
+    <script>
+      const championsList = document.querySelector("#champions-list");
+
+      function escapeHtml(value) {
+        return String(value ?? "").replace(/[&<>"']/g, (character) => ({
+          "&": "&amp;",
+          "<": "&lt;",
+          ">": "&gt;",
+          '"': "&quot;",
+          "'": "&#39;"
+        })[character]);
+      }
+
+      fetch("./bowl-data.json", { cache: "no-cache" })
+        .then((response) => {
+          if (!response.ok) throw new Error(`Could not load bowl data (${response.status}).`);
+          return response.json();
+        })
+        .then((data) => {
+          const champions = data.seasons
+            .filter((season) => season.hasResults && season.games.length > 0
+              && season.games.every((game) => typeof game.winner === "string" && game.winner))
+            .map((season) => ({
+              id: season.id,
+              year: Number(season.id.split("-")[0]),
+              label: season.id.replace("-", "–"),
+              entries: season.participants.filter((participant) => participant.rank === 1)
+            }))
+            .filter((season) => season.entries.length > 0)
+            .sort((a, b) => b.year - a.year);
+
+          if (champions.length === 0) {
+            championsList.innerHTML = '<div class="empty-state">No completed season champions are available yet.</div>';
+            return;
+          }
+
+          championsList.innerHTML = `
+            <table>
+              <thead><tr><th scope="col">Season</th><th scope="col">Champion</th></tr></thead>
+              <tbody>
+                ${champions.map((season) => `
+                  <tr>
+                    <td class="season">${escapeHtml(season.label)}</td>
+                    <td class="champion">${season.entries.map((entry) => escapeHtml(entry.name)).join(", ")}</td>
+                  </tr>
+                `).join("")}
+              </tbody>
+            </table>
+          `;
+        })
+        .catch((error) => {
+          championsList.innerHTML = `<div class="load-state error"><strong>Champions could not be loaded.</strong>${escapeHtml(error.message)}</div>`;
+        });
+    </script>
+  </body>
+</html>

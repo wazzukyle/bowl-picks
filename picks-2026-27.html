@@ -36,6 +36,7 @@
       .brand-mark { display: grid; width: 32px; height: 32px; place-items: center; border-radius: 9px; background: #f0c05a; color: var(--navy); font-size: 17px; letter-spacing: 0; }
       .section-link { color: #c4cede; font-size: 12px; font-weight: 700; text-decoration: none; }
       .section-link:hover { color: #fff; }
+      .topbar-links { display: flex; align-items: center; gap: 18px; }
 
       main { padding: 34px 0 46px; }
       .eyebrow { margin: 0 0 6px; color: var(--blue); font-size: 11px; font-weight: 850; letter-spacing: .14em; text-transform: uppercase; }
@@ -51,6 +52,8 @@
       @media (max-width: 640px) {
         .topbar-inner, main, footer { width: min(100% - 24px, 1120px); }
         .topbar-inner { min-height: 60px; }
+        .topbar-links { gap: 10px; }
+        .section-link { font-size: 11px; }
         main { padding: 25px 0 35px; }
         iframe { height: 5600px; }
       }
@@ -63,7 +66,10 @@
           <span class="brand-mark" aria-hidden="true">B</span>
           <span>BOWL PICKS</span>
         </a>
-        <a class="section-link" href="./index.html">Dashboard</a>
+        <div class="topbar-links">
+          <a class="section-link" href="./index.html">Dashboard</a>
+          <a class="section-link" href="./past-champions.html">Past champions</a>
+        </div>
       </div>
     </header>
 
