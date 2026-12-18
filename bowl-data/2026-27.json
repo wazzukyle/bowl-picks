@@ -8,114 +8,58 @@
   "participants": [
     {
       "name": "David",
-      "rank": 1,
-      "pointsWon": 98,
-      "pointsPossible": 990,
-      "correctPicks": 3,
       "winChanceWithOneGameLeft": null
     },
     {
       "name": "Asher",
-      "rank": 2,
-      "pointsWon": 87,
-      "pointsPossible": 990,
-      "correctPicks": 3,
       "winChanceWithOneGameLeft": null
     },
     {
       "name": "Ryan",
-      "rank": 2,
-      "pointsWon": 87,
-      "pointsPossible": 990,
-      "correctPicks": 3,
       "winChanceWithOneGameLeft": null
     },
     {
       "name": "Kyle",
-      "rank": 4,
-      "pointsWon": 80,
-      "pointsPossible": 990,
-      "correctPicks": 3,
       "winChanceWithOneGameLeft": null
     },
     {
       "name": "Rudy",
-      "rank": 5,
-      "pointsWon": 69,
-      "pointsPossible": 987,
-      "correctPicks": 2,
       "winChanceWithOneGameLeft": null
     },
     {
       "name": "Caleb",
-      "rank": 6,
-      "pointsWon": 65,
-      "pointsPossible": 990,
-      "correctPicks": 3,
       "winChanceWithOneGameLeft": null
     },
     {
       "name": "Scot",
-      "rank": 7,
-      "pointsWon": 49,
-      "pointsPossible": 990,
-      "correctPicks": 3,
       "winChanceWithOneGameLeft": null
     },
     {
       "name": "Ellen",
-      "rank": 8,
-      "pointsWon": 47,
-      "pointsPossible": 990,
-      "correctPicks": 3,
       "winChanceWithOneGameLeft": null
     },
     {
       "name": "Rod",
-      "rank": 9,
-      "pointsWon": 39,
-      "pointsPossible": 987,
-      "correctPicks": 2,
       "winChanceWithOneGameLeft": null
     },
     {
       "name": "Shaye",
-      "rank": 9,
-      "pointsWon": 39,
-      "pointsPossible": 929,
-      "correctPicks": 1,
       "winChanceWithOneGameLeft": null
     },
     {
       "name": "Zale",
-      "rank": 11,
-      "pointsWon": 26,
-      "pointsPossible": 985,
-      "correctPicks": 2,
       "winChanceWithOneGameLeft": null
     },
     {
       "name": "Preston",
-      "rank": 12,
-      "pointsWon": 25,
-      "pointsPossible": 990,
-      "correctPicks": 3,
       "winChanceWithOneGameLeft": null
     },
     {
       "name": "Jacqui",
-      "rank": 13,
-      "pointsWon": 13,
-      "pointsPossible": 979,
-      "correctPicks": 2,
       "winChanceWithOneGameLeft": null
     },
     {
       "name": "Alice",
-      "rank": 14,
-      "pointsWon": 8,
-      "pointsPossible": 990,
-      "correctPicks": 3,
       "winChanceWithOneGameLeft": null
     }
   ],

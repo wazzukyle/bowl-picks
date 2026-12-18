@@ -684,18 +684,15 @@
         if (recordedGames.length === 0) return participants;
 
         const ranked = participants.sort((a, b) =>
-          b.pointsWon - a.pointsWon || (a.rank ?? Infinity) - (b.rank ?? Infinity)
+          b.pointsWon - a.pointsWon
+          || b.pointsPossible - a.pointsPossible
+          || b.correctPicks - a.correctPicks
+          || a.name.localeCompare(b.name, "en", { sensitivity: "base" })
         );
-        return ranked.map((participant, index) => {
-          const previous = ranked[index - 1];
-          const tiedAtExistingRank = previous
-            && participant.pointsWon === previous.pointsWon
-            && participant.rank === previous.rank;
-          return {
-            ...participant,
-            rank: tiedAtExistingRank ? previous.rank : index + 1
-          };
-        });
+        return ranked.map((participant, index) => ({
+          ...participant,
+          rank: index + 1
+        }));
       }
 
       function updateStats() {

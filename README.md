@@ -63,4 +63,4 @@ GitHub Pages serves the site from the root of the `main` branch at <https://wazz
 3. In that game's `"winner"` field, replace the current value with the winning team's exact name from that game's `"teams"` list. For example: `"winner":"Tulsa Golden Hurricane"`.
 4. Commit the change to `main`. GitHub Pages publishes the update automatically; refresh the site after the deployment finishes.
 
-The dashboard recalculates correct picks, points won, points possible, and standings from the game winners and each entry's saved team and wager. Points possible is the total wager for the season minus wagers on games the entry has lost. You only need to edit the winner field; leave the saved picks and participant totals unchanged.
+The dashboard recalculates correct picks, points won, points possible, and standings from the game winners and each entry's saved team and wager. Points possible is the total wager for the season minus wagers on games the entry has lost. Ranks are ordered by points won, points possible, correct picks, then entry name alphabetically. You only need to edit the winner field; leave the saved picks and participant totals unchanged.
