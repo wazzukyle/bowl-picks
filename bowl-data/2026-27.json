@@ -480,7 +480,7 @@
         "Iowa Hawkeyes",
         "Tennessee Volunteers"
       ],
-      "winner": null,
+      "winner": "Iowa Hawkeyes",
       "picks": {
         "Alice": {
           "team": "Iowa Hawkeyes",
