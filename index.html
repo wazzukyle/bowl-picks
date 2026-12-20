@@ -326,6 +326,23 @@
         white-space: nowrap;
       }
 
+      .sort-button {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        padding: 0;
+        border: 0;
+        background: transparent;
+        color: inherit;
+        font: inherit;
+        letter-spacing: inherit;
+        text-transform: inherit;
+      }
+
+      .sort-button:hover { color: var(--navy); }
+      .sort-button:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+      .sort-indicator { color: var(--blue); }
+
       td {
         padding: 12px 14px;
         border-top: 1px solid #edf0f4;
@@ -564,6 +581,8 @@
         .stat { min-height: 88px; padding: 13px; }
         .stat-value { font-size: 23px; }
         #view { padding: 16px 12px; }
+        .game-list .game-number,
+        .game-list .game-bowl,
         .game-list .game-matchup { left: auto; }
         .section-heading { flex-direction: column; }
         .controls { width: 100%; }
@@ -629,7 +648,11 @@
       const snapshot = document.querySelector("#snapshot");
       const tabs = document.querySelector(".tabs");
       const seasonSelect = document.querySelector("#season-select");
-      const state = { tab: "standings", person: "" };
+      const state = {
+        tab: "standings",
+        person: "",
+        standingsSort: { column: "rank", direction: "ascending" }
+      };
       let seasons;
       let season;
 
@@ -750,14 +773,37 @@
         document.title = `Bowl Picks | ${season.label}`;
       }
 
+      function sortableHeader(label, column) {
+        const active = state.standingsSort.column === column;
+        const direction = active ? state.standingsSort.direction : "none";
+        const indicator = direction === "ascending" ? "↑" : direction === "descending" ? "↓" : "↕";
+        return `
+          <th scope="col" aria-sort="${direction}">
+            <button class="sort-button" type="button" data-sort-column="${column}">
+              ${label}<span class="sort-indicator" aria-hidden="true">${indicator}</span>
+            </button>
+          </th>
+        `;
+      }
+
       function standingsView() {
         const participants = scoredParticipants();
+        const { column, direction } = state.standingsSort;
+        const sortMultiplier = direction === "ascending" ? 1 : -1;
+        const sortedParticipants = [...participants].sort((a, b) => {
+          const aValue = a[column];
+          const bValue = b[column];
+          const aMissing = !Number.isFinite(aValue);
+          const bMissing = !Number.isFinite(bValue);
+          if (aMissing || bMissing) return aMissing === bMissing ? 0 : aMissing ? 1 : -1;
+          return (aValue - bValue) * sortMultiplier;
+        });
         const hasWinChance = participants.some((participant) => participant.winChanceWithOneGameLeft != null);
         const description = !season.hasResults
-          ? "No games have been played. Pick sheets are blank and scores are not available yet."
+          ? "Standings will update as games are played."
           : season.hasPickSheets
-            ? "Points, correct picks, and any win chance recorded in the workbook."
-            : "Archived standings and matchups are available; this workbook does not include entry-level picks.";
+            ? `Compare entries by points won, points possible, correct picks${hasWinChance ? ", and win chance" : ""}. Select a column heading to sort.`
+            : "Browse archived standings and matchups; individual picks are unavailable for this season.";
         return `
           <div class="section-heading">
             <div>
@@ -768,13 +814,13 @@
           <div class="table-wrap">
             <table>
               <thead><tr>
-                <th scope="col">Rank</th><th scope="col">Entry</th><th scope="col">Points won</th>
-                <th scope="col">Points possible</th><th scope="col">Correct picks</th>
-                <th scope="col">${hasWinChance ? "Win chance · 1 game left" : "Win chance"}</th>
+                ${sortableHeader("Rank", "rank")}<th scope="col">Entry</th>${sortableHeader("Points won", "pointsWon")}
+                ${sortableHeader("Points possible", "pointsPossible")}${sortableHeader("Correct picks", "correctPicks")}
+                ${sortableHeader(hasWinChance ? "Win chance · 1 game left" : "Win chance", "winChanceWithOneGameLeft")}
                 ${season.hasPickSheets ? '<th scope="col"><span class="visually-hidden">Pick sheet</span></th>' : ""}
               </tr></thead>
               <tbody>
-                ${participants.map((participant) => `
+                ${sortedParticipants.map((participant) => `
                   <tr>
                     <td class="rank ${participant.rank === 1 ? "rank-one" : ""}">${participant.rank == null ? "—" : `#${participant.rank}`}</td>
                     <td><span class="entry-cell"><span class="avatar" aria-hidden="true">${escapeHtml(initials(participant.name))}</span><span class="strong">${escapeHtml(participant.name)}</span></span></td>
@@ -942,6 +988,17 @@
       });
 
       view.addEventListener("click", (event) => {
+        const sortButton = event.target.closest("[data-sort-column]");
+        if (sortButton) {
+          const column = sortButton.dataset.sortColumn;
+          const direction = state.standingsSort.column === column && state.standingsSort.direction === "ascending"
+            ? "descending"
+            : "ascending";
+          state.standingsSort = { column, direction };
+          render();
+          return;
+        }
+
         const openPicks = event.target.closest("[data-open-picks]");
         if (openPicks) {
           state.person = openPicks.dataset.openPicks;
