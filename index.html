@@ -772,9 +772,6 @@
         const playedGames = gamesPlayed();
         const nextGame = season.games.find((game) => !game.teams.includes(game.winner));
         stats.innerHTML = `
-          <article class="stat"><span class="stat-label">Next up</span><strong class="stat-value next-game">${nextGame
-            ? `${escapeHtml(nextGame.bowl)} <small>${nextGame.teams.map(escapeHtml).join(" vs ")}</small>`
-            : "Season complete"}</strong></article>
           <article class="stat"><span class="stat-label">${leaderLabel("Points won", pointsWonLeaders)}</span><strong class="stat-value leaders">${pointsWonLeaders.length
             ? `${pointsWonLeaders.map((participant) => escapeHtml(participant.name)).join(", ")} <small>· ${formatNumber(pointsWonLeaders[0].pointsWon)} pts</small>`
             : "No results yet"}</strong></article>
@@ -784,6 +781,9 @@
           <article class="stat"><span class="stat-label">${leaderLabel("Correct picks", correctPickLeaders)}</span><strong class="stat-value leaders">${playedGames && correctPickLeaders.length
             ? `${correctPickLeaders.map((participant) => escapeHtml(participant.name)).join(", ")} <small>· ${formatNumber(correctPickLeaders[0].correctPicks)} of ${formatNumber(playedGames)}</small>`
             : "Awaiting games"}</strong></article>
+          <article class="stat"><span class="stat-label">Next up</span><strong class="stat-value next-game">${nextGame
+            ? `${escapeHtml(nextGame.bowl)} <small>${nextGame.teams.map(escapeHtml).join(" vs ")}</small>`
+            : "Season complete"}</strong></article>
         `;
         const recordedGames = season.games.filter((game) => game.teams.includes(game.winner));
         const latestResult = recordedGames.at(-1);
