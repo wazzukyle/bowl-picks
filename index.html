@@ -197,6 +197,31 @@
         letter-spacing: 0;
       }
 
+      .stat-value.next-game {
+        font-size: 18px;
+        letter-spacing: -.02em;
+      }
+
+      .stat-value.next-game small {
+        display: block;
+        margin-top: 4px;
+        font-size: 12px;
+        line-height: 1.35;
+      }
+
+      .stat-value.leaders {
+        font-size: 16px;
+        letter-spacing: 0;
+        overflow-wrap: anywhere;
+      }
+
+      .stat-value.leaders small {
+        display: block;
+        margin-top: 4px;
+        font-size: 12px;
+        line-height: 1.35;
+      }
+
       .tabs {
         display: flex;
         gap: 5px;
@@ -687,11 +712,31 @@
       function updateStats() {
         const participants = scoredParticipants();
         const leader = participants.find((participant) => participant.pointsWon != null);
+        const pointsPossibleLeader = participants.reduce((currentLeader, participant) =>
+          Number.isFinite(participant.pointsPossible)
+            && (currentLeader == null || participant.pointsPossible > currentLeader.pointsPossible)
+            ? participant
+            : currentLeader,
+        null);
+        const correctPickLeaders = participants.filter((participant) => Number.isFinite(participant.correctPicks));
+        const mostCorrectPicks = correctPickLeaders.length
+          ? Math.max(...correctPickLeaders.map((participant) => participant.correctPicks))
+          : null;
+        const correctPickLeaderNames = correctPickLeaders
+          .filter((participant) => participant.correctPicks === mostCorrectPicks)
+          .map((participant) => escapeHtml(participant.name))
+          .join(", ");
+        const playedGames = gamesPlayed();
+        const nextGame = season.games.find((game) => !game.teams.includes(game.winner));
         stats.innerHTML = `
-          <article class="stat"><span class="stat-label">Pool entries</span><strong class="stat-value">${formatNumber(season.participants.length)}</strong></article>
-          <article class="stat"><span class="stat-label">Bowl matchups</span><strong class="stat-value">${formatNumber(season.games.length)}</strong></article>
-          <article class="stat"><span class="stat-label">Points leader</span><strong class="stat-value">${leader ? `${escapeHtml(leader.name)} <small>· ${formatNumber(leader.pointsWon)} pts</small>` : "No results yet"}</strong></article>
-          <article class="stat"><span class="stat-label">Correct picks · leader</span><strong class="stat-value">${leader ? `${formatOptionalNumber(leader.correctPicks)} <small>of ${formatNumber(gamesPlayed())}</small>` : "Awaiting games"}</strong></article>
+          <article class="stat"><span class="stat-label">Next up</span><strong class="stat-value next-game">${nextGame
+            ? `${escapeHtml(nextGame.bowl)} <small>${nextGame.teams.map(escapeHtml).join(" vs ")}</small>`
+            : "Season complete"}</strong></article>
+          <article class="stat"><span class="stat-label">Points won leader</span><strong class="stat-value">${leader ? `${escapeHtml(leader.name)} <small>· ${formatNumber(leader.pointsWon)} pts</small>` : "No results yet"}</strong></article>
+          <article class="stat"><span class="stat-label">Points possible leader</span><strong class="stat-value">${pointsPossibleLeader ? `${escapeHtml(pointsPossibleLeader.name)} <small>· ${formatNumber(pointsPossibleLeader.pointsPossible)} pts</small>` : "No results yet"}</strong></article>
+          <article class="stat"><span class="stat-label">Correct picks leader(s)</span><strong class="stat-value leaders">${playedGames && correctPickLeaders.length
+            ? `${correctPickLeaderNames} <small>· ${formatNumber(mostCorrectPicks)} of ${formatNumber(playedGames)}</small>`
+            : "Awaiting games"}</strong></article>
         `;
         const recordedGames = season.games.filter((game) => game.teams.includes(game.winner));
         const latestResult = recordedGames.at(-1);
