@@ -275,7 +275,7 @@
         "Florida Atlantic Owls",
         "Connecticut Huskies"
       ],
-      "winner": null,
+      "winner": "Connecticut Huskies",
       "picks": {
         "Alice": {
           "team": "Connecticut Huskies",
@@ -343,7 +343,7 @@
         "Alabama Crimson Tide",
         "Cincinnati Bearcats"
       ],
-      "winner": null,
+      "winner": "Alabama Crimson Tide",
       "picks": {
         "Alice": {
           "team": "Alabama Crimson Tide",
@@ -411,7 +411,7 @@
         "Indiana Hoosiers",
         "Brigham Young Cougars"
       ],
-      "winner": null,
+      "winner": "Brigham Young Cougars",
       "picks": {
         "Alice": {
           "team": "Indiana Hoosiers",
@@ -479,7 +479,7 @@
         "Iowa Hawkeyes",
         "Tennessee Volunteers"
       ],
-      "winner": null,
+      "winner": "Iowa Hawkeyes",
       "picks": {
         "Alice": {
           "team": "Iowa Hawkeyes",
@@ -547,7 +547,7 @@
         "Boise State Broncos",
         "Texas Longhorns"
       ],
-      "winner": null,
+      "winner": "Texas Longhorns",
       "picks": {
         "Alice": {
           "team": "Boise State Broncos",
@@ -615,7 +615,7 @@
         "Texas Tech Red Raiders",
         "Miami (FL) Hurricanes"
       ],
-      "winner": null,
+      "winner": "Miami (FL) Hurricanes",
       "picks": {
         "Alice": {
           "team": "Texas Tech Red Raiders",
