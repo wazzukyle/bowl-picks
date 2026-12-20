@@ -43,7 +43,7 @@
         border-bottom: 1px solid #29354a;
       }
 
-      .topbar-inner, main, footer {
+      .topbar-inner, main {
         width: min(1160px, calc(100% - 40px));
         margin: 0 auto;
       }
@@ -517,22 +517,13 @@
 
       .load-state strong { display: block; margin-bottom: 6px; color: var(--navy); }
 
-      footer {
-        display: flex;
-        justify-content: space-between;
-        gap: 18px;
-        padding: 20px 0 28px;
-        color: #768297;
-        font-size: 11px;
-      }
-
       @media (max-width: 850px) {
         .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
         .game-list { max-height: 70vh; }
       }
 
       @media (max-width: 600px) {
-        .topbar-inner, main, footer { width: min(100% - 24px, 1160px); }
+        .topbar-inner, main { width: min(100% - 24px, 1160px); }
         .topbar-inner { min-height: 60px; flex-wrap: wrap; padding: 10px 0; row-gap: 8px; }
         .topbar-actions { flex: 1 0 100%; justify-content: space-between; gap: 8px; }
         .season-control label { display: none; }
@@ -550,12 +541,11 @@
         .search { flex: 1; min-width: 0; }
         .profile-summary { align-items: flex-start; flex-direction: column; }
         .profile-numbers { width: 100%; justify-content: space-between; text-align: left; }
-        footer { flex-direction: column; gap: 5px; }
       }
 
       @media print {
         body { background: #fff; }
-        .topbar, .tabs, .controls, footer, .action-link { display: none !important; }
+        .topbar, .tabs, .controls, .action-link { display: none !important; }
         main { width: 100%; padding: 0; }
         #view { border: 0; box-shadow: none; }
         .table-wrap { overflow: visible; }
@@ -604,11 +594,6 @@
       </section>
     </main>
 
-    <footer>
-      <span>Historical workbook snapshots · 2016–17 to 2026–27</span>
-      <span>2026–27 submissions go to a private Google Form and do not update this dashboard.</span>
-    </footer>
-
     <script>
       const view = document.querySelector("#view");
       const stats = document.querySelector("#stats");
@@ -642,6 +627,10 @@
         if (value === 0) return "0%";
         if (value > 0 && value < 1) return `${value.toFixed(2)}%`;
         return `${Number.isInteger(value) ? value : value.toFixed(1)}%`;
+      }
+
+      function gamesPlayed() {
+        return season.games.filter((game) => game.teams.includes(game.winner)).length;
       }
 
       function initials(name) {
@@ -702,7 +691,7 @@
           <article class="stat"><span class="stat-label">Pool entries</span><strong class="stat-value">${formatNumber(season.participants.length)}</strong></article>
           <article class="stat"><span class="stat-label">Bowl matchups</span><strong class="stat-value">${formatNumber(season.games.length)}</strong></article>
           <article class="stat"><span class="stat-label">Points leader</span><strong class="stat-value">${leader ? `${escapeHtml(leader.name)} <small>· ${formatNumber(leader.pointsWon)} pts</small>` : "No results yet"}</strong></article>
-          <article class="stat"><span class="stat-label">Correct picks · leader</span><strong class="stat-value">${leader ? `${formatOptionalNumber(leader.correctPicks)} <small>of ${formatNumber(season.games.length)}</small>` : "Awaiting games"}</strong></article>
+          <article class="stat"><span class="stat-label">Correct picks · leader</span><strong class="stat-value">${leader ? `${formatOptionalNumber(leader.correctPicks)} <small>of ${formatNumber(gamesPlayed())}</small>` : "Awaiting games"}</strong></article>
         `;
         const recordedGames = season.games.filter((game) => game.teams.includes(game.winner));
         const latestResult = recordedGames.at(-1);
@@ -726,9 +715,6 @@
               <h2>Pool standings</h2>
               <p>${description}</p>
             </div>
-            <div class="controls">
-              <input class="search" id="standings-search" type="search" placeholder="Find an entry…" aria-label="Search standings">
-            </div>
           </div>
           <div class="table-wrap">
             <table>
@@ -740,12 +726,12 @@
               </tr></thead>
               <tbody>
                 ${participants.map((participant) => `
-                  <tr data-search="${escapeHtml(participant.name.toLowerCase())}">
+                  <tr>
                     <td class="rank ${participant.rank === 1 ? "rank-one" : ""}">${participant.rank == null ? "—" : `#${participant.rank}`}</td>
                     <td><span class="entry-cell"><span class="avatar" aria-hidden="true">${escapeHtml(initials(participant.name))}</span><span class="strong">${escapeHtml(participant.name)}</span></span></td>
                     <td class="number strong">${formatOptionalNumber(participant.pointsWon)}</td>
                     <td class="number">${formatOptionalNumber(participant.pointsPossible)}</td>
-                    <td class="number">${formatOptionalNumber(participant.correctPicks)} / ${formatNumber(season.games.length)}</td>
+                    <td class="number">${formatOptionalNumber(participant.correctPicks)} / ${formatNumber(gamesPlayed())}</td>
                     <td class="number chance">${formatChance(participant.winChanceWithOneGameLeft)}</td>
                     ${season.hasPickSheets ? `<td><button class="action-link" type="button" data-open-picks="${escapeHtml(participant.name)}">View picks →</button></td>` : ""}
                   </tr>
@@ -772,9 +758,6 @@
                 ? "Each entry’s column shows its wager for every game. Green marks a correct pick; red marks an incorrect pick."
                 : "Matchups and entries are shown from the archive, but this season has no recorded entry-level wagers."}</p>
             </div>
-            <div class="controls">
-              <input class="search" id="games-search" type="search" placeholder="Search bowl or team…" aria-label="Search bowl games">
-            </div>
           </div>
           <div class="table-wrap game-list">
             <table>
@@ -785,10 +768,8 @@
                 ${season.participants.map((participant) => `<th scope="col" class="wager-heading">${escapeHtml(participant.name)}</th>`).join("")}
               </tr></thead>
               <tbody>
-                ${season.games.map((game) => {
-                  const searchable = `${game.bowl} ${game.location} ${game.teams.join(" ")} ${game.winner ?? ""}`.toLowerCase();
-                  return `
-                    <tr data-search="${escapeHtml(searchable)}">
+                ${season.games.map((game) => `
+                    <tr>
                       <td class="number game-number">${game.number}</td>
                       <td class="game-bowl"><span class="strong">${escapeHtml(game.bowl)}</span><span class="pick-team">${escapeHtml(game.location)}</span></td>
                       <td class="matchup game-matchup">${game.teams.map((team) => `
@@ -807,8 +788,7 @@
                         `;
                       }).join("")}
                     </tr>
-                  `;
-                }).join("")}
+                  `).join("")}
               </tbody>
             </table>
           </div>
@@ -860,7 +840,7 @@
             </div>
             <div class="profile-numbers">
               <div><span>Points won</span><strong>${formatOptionalNumber(participant.pointsWon)}</strong></div>
-              <div><span>Correct picks</span><strong>${formatOptionalNumber(participant.correctPicks)} / ${formatNumber(season.games.length)}</strong></div>
+              <div><span>Correct picks</span><strong>${formatOptionalNumber(participant.correctPicks)} / ${formatNumber(gamesPlayed())}</strong></div>
               <div><span>${participant.rank == null ? "Win chance" : "Win chance · 1 left"}</span><strong>${formatChance(participant.winChanceWithOneGameLeft)}</strong></div>
             </div>
           </div>
@@ -873,17 +853,6 @@
         `;
       }
 
-      function filterRows(inputId) {
-        const input = document.getElementById(inputId);
-        if (!input) return;
-        input.addEventListener("input", () => {
-          const query = input.value.trim().toLowerCase();
-          view.querySelectorAll("tbody tr[data-search]").forEach((row) => {
-            row.hidden = !row.dataset.search.includes(query);
-          });
-        });
-      }
-
       function render() {
         document.querySelectorAll(".tab").forEach((tab) => {
           const selected = tab.dataset.tab === state.tab;
@@ -893,10 +862,8 @@
         view.setAttribute("aria-labelledby", `tab-${state.tab}`);
         if (state.tab === "standings") {
           view.innerHTML = standingsView();
-          filterRows("standings-search");
         } else if (state.tab === "games") {
           view.innerHTML = gamesView();
-          filterRows("games-search");
         } else {
           view.innerHTML = picksView();
         }
