@@ -548,7 +548,7 @@
         "Boise State Broncos",
         "Texas Longhorns"
       ],
-      "winner": null,
+      "winner": "Texas Longhorns",
       "picks": {
         "Alice": {
           "team": "Boise State Broncos",
