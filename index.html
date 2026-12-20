@@ -431,6 +431,9 @@
       .game-list .wager-heading,
       .game-list .wager-cell { text-align: center; }
 
+      .game-list .wager-cell.pick-top { vertical-align: top; }
+      .game-list .wager-cell.pick-bottom { vertical-align: bottom; }
+
       .wager-value {
         display: inline-flex;
         min-width: 34px;
@@ -561,6 +564,7 @@
         .stat { min-height: 88px; padding: 13px; }
         .stat-value { font-size: 23px; }
         #view { padding: 16px 12px; }
+        .game-list .game-matchup { left: auto; }
         .section-heading { flex-direction: column; }
         .controls { width: 100%; }
         .search { flex: 1; min-width: 0; }
@@ -800,7 +804,7 @@
             <div>
               <h2>Games &amp; results</h2>
               <p>${season.hasPickSheets
-                ? "Each entry’s column shows its wager for every game. Green marks a correct pick; red marks an incorrect pick."
+                ? "Each entry’s column shows its wager for every game. Green marks a correct pick; red marks an incorrect pick. For unplayed games, wagers align higher or lower to show whether the top or bottom team was picked."
                 : "Matchups and entries are shown from the archive, but this season has no recorded entry-level wagers."}</p>
             </div>
           </div>
@@ -822,12 +826,18 @@
                       `).join("<br>")}</td>
                       ${season.participants.map((participant) => {
                         const pick = game.picks?.[participant.name];
-                        const resultClass = game.teams.includes(game.winner) && pick?.team
+                        const gameComplete = game.teams.includes(game.winner);
+                        const resultClass = gameComplete && pick?.team
                           ? pick.team === game.winner ? "correct" : "incorrect"
                           : "";
+                        const alignmentClass = !gameComplete && pick?.team === game.teams[0]
+                          ? "pick-top"
+                          : !gameComplete && pick?.team === game.teams[1]
+                            ? "pick-bottom"
+                            : "";
                         const resultTitle = resultClass === "correct" ? "Correct pick" : resultClass === "incorrect" ? "Incorrect pick" : "";
                         return `
-                          <td class="number wager-cell ${resultClass}"${resultTitle ? ` title="${resultTitle}"` : ""}>
+                          <td class="number wager-cell ${resultClass} ${alignmentClass}"${resultTitle ? ` title="${resultTitle}"` : ""}>
                             <span class="wager-value">${formatOptionalNumber(pick?.points)}</span>
                           </td>
                         `;
