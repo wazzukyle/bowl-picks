@@ -685,6 +685,17 @@
         return season.games.filter((game) => game.teams.includes(game.winner)).length;
       }
 
+      function leadersFor(participants, column) {
+        const eligible = participants.filter((participant) => Number.isFinite(participant[column]));
+        if (eligible.length === 0) return [];
+        const maximum = Math.max(...eligible.map((participant) => participant[column]));
+        return eligible.filter((participant) => participant[column] === maximum);
+      }
+
+      function leaderLabel(title, leaders) {
+        return `${title} leader${leaders.length > 1 ? "(s)" : ""}`;
+      }
+
       function initials(name) {
         return name.slice(0, 2).toUpperCase();
       }
@@ -697,9 +708,35 @@
         `).join("");
       }
 
+      function compareNumericValues(a, b, direction = "descending") {
+        const aHasValue = Number.isFinite(a);
+        const bHasValue = Number.isFinite(b);
+        if (aHasValue !== bHasValue) return aHasValue ? -1 : 1;
+        if (!aHasValue || a === b) return 0;
+        const comparison = a < b ? -1 : 1;
+        return direction === "ascending" ? comparison : -comparison;
+      }
+
+      function compareByTiebreakers(a, b) {
+        return compareNumericValues(a.pointsWon, b.pointsWon)
+          || compareNumericValues(a.pointsPossible, b.pointsPossible)
+          || compareNumericValues(a.correctPicks, b.correctPicks)
+          || a.name.localeCompare(b.name, "en", { sensitivity: "base" });
+      }
+
+      function rankParticipants(participants) {
+        const ranked = [...participants].sort(compareByTiebreakers);
+        let rank = 0;
+        return ranked.map((participant, index) => {
+          if (!Number.isFinite(participant.pointsWon)) return { ...participant };
+          if (index === 0 || participant.pointsWon !== ranked[index - 1].pointsWon) rank = index + 1;
+          return { ...participant, rank };
+        });
+      }
+
       function scoredParticipants() {
         const recordedGames = season.games.filter((game) => game.teams.includes(game.winner));
-        if (!season.hasPickSheets) return season.participants;
+        if (!season.hasPickSheets) return rankParticipants(season.participants);
 
         const participants = season.participants.map((participant) => ({
           ...participant,
@@ -724,45 +761,28 @@
 
         if (recordedGames.length === 0) return participants;
 
-        const ranked = participants.sort((a, b) =>
-          b.pointsWon - a.pointsWon
-          || b.pointsPossible - a.pointsPossible
-          || b.correctPicks - a.correctPicks
-          || a.name.localeCompare(b.name, "en", { sensitivity: "base" })
-        );
-        return ranked.map((participant, index) => ({
-          ...participant,
-          rank: index + 1
-        }));
+        return rankParticipants(participants);
       }
 
       function updateStats() {
         const participants = scoredParticipants();
-        const leader = participants.find((participant) => participant.pointsWon != null);
-        const pointsPossibleLeader = participants.reduce((currentLeader, participant) =>
-          Number.isFinite(participant.pointsPossible)
-            && (currentLeader == null || participant.pointsPossible > currentLeader.pointsPossible)
-            ? participant
-            : currentLeader,
-        null);
-        const correctPickLeaders = participants.filter((participant) => Number.isFinite(participant.correctPicks));
-        const mostCorrectPicks = correctPickLeaders.length
-          ? Math.max(...correctPickLeaders.map((participant) => participant.correctPicks))
-          : null;
-        const correctPickLeaderNames = correctPickLeaders
-          .filter((participant) => participant.correctPicks === mostCorrectPicks)
-          .map((participant) => escapeHtml(participant.name))
-          .join(", ");
+        const pointsWonLeaders = leadersFor(participants, "pointsWon");
+        const pointsPossibleLeaders = leadersFor(participants, "pointsPossible");
+        const correctPickLeaders = leadersFor(participants, "correctPicks");
         const playedGames = gamesPlayed();
         const nextGame = season.games.find((game) => !game.teams.includes(game.winner));
         stats.innerHTML = `
           <article class="stat"><span class="stat-label">Next up</span><strong class="stat-value next-game">${nextGame
             ? `${escapeHtml(nextGame.bowl)} <small>${nextGame.teams.map(escapeHtml).join(" vs ")}</small>`
             : "Season complete"}</strong></article>
-          <article class="stat"><span class="stat-label">Points won leader</span><strong class="stat-value">${leader ? `${escapeHtml(leader.name)} <small>· ${formatNumber(leader.pointsWon)} pts</small>` : "No results yet"}</strong></article>
-          <article class="stat"><span class="stat-label">Points possible leader</span><strong class="stat-value">${pointsPossibleLeader ? `${escapeHtml(pointsPossibleLeader.name)} <small>· ${formatNumber(pointsPossibleLeader.pointsPossible)} pts</small>` : "No results yet"}</strong></article>
-          <article class="stat"><span class="stat-label">Correct picks leader(s)</span><strong class="stat-value leaders">${playedGames && correctPickLeaders.length
-            ? `${correctPickLeaderNames} <small>· ${formatNumber(mostCorrectPicks)} of ${formatNumber(playedGames)}</small>`
+          <article class="stat"><span class="stat-label">${leaderLabel("Points won", pointsWonLeaders)}</span><strong class="stat-value leaders">${pointsWonLeaders.length
+            ? `${pointsWonLeaders.map((participant) => escapeHtml(participant.name)).join(", ")} <small>· ${formatNumber(pointsWonLeaders[0].pointsWon)} pts</small>`
+            : "No results yet"}</strong></article>
+          <article class="stat"><span class="stat-label">${leaderLabel("Points possible", pointsPossibleLeaders)}</span><strong class="stat-value leaders">${pointsPossibleLeaders.length
+            ? `${pointsPossibleLeaders.map((participant) => escapeHtml(participant.name)).join(", ")} <small>· ${formatNumber(pointsPossibleLeaders[0].pointsPossible)} pts</small>`
+            : "No results yet"}</strong></article>
+          <article class="stat"><span class="stat-label">${leaderLabel("Correct picks", correctPickLeaders)}</span><strong class="stat-value leaders">${playedGames && correctPickLeaders.length
+            ? `${correctPickLeaders.map((participant) => escapeHtml(participant.name)).join(", ")} <small>· ${formatNumber(correctPickLeaders[0].correctPicks)} of ${formatNumber(playedGames)}</small>`
             : "Awaiting games"}</strong></article>
         `;
         const recordedGames = season.games.filter((game) => game.teams.includes(game.winner));
@@ -789,14 +809,8 @@
       function standingsView() {
         const participants = scoredParticipants();
         const { column, direction } = state.standingsSort;
-        const sortMultiplier = direction === "ascending" ? 1 : -1;
         const sortedParticipants = [...participants].sort((a, b) => {
-          const aValue = a[column];
-          const bValue = b[column];
-          const aMissing = !Number.isFinite(aValue);
-          const bMissing = !Number.isFinite(bValue);
-          if (aMissing || bMissing) return aMissing === bMissing ? 0 : aMissing ? 1 : -1;
-          return (aValue - bValue) * sortMultiplier;
+          return compareNumericValues(a[column], b[column], direction) || compareByTiebreakers(a, b);
         });
         const hasWinChance = participants.some((participant) => participant.winChanceWithOneGameLeft != null);
         const description = !season.hasResults
