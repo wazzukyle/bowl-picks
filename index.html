@@ -694,7 +694,7 @@
 
       <nav class="tabs" role="tablist" aria-label="Bowl picks sections">
         <button class="tab" id="tab-standings" type="button" role="tab" aria-selected="true" aria-controls="view" data-tab="standings">Standings</button>
-        <button class="tab" id="tab-points" type="button" role="tab" aria-selected="false" aria-controls="view" data-tab="points">Points race</button>
+        <button class="tab" id="tab-points" type="button" role="tab" aria-selected="false" aria-controls="view" data-tab="points">Points chart</button>
         <button class="tab" id="tab-games" type="button" role="tab" aria-selected="false" aria-controls="view" data-tab="games">Games &amp; results</button>
         <button class="tab" id="tab-picks" type="button" role="tab" aria-selected="false" aria-controls="view" data-tab="picks">Pick sheets</button>
       </nav>
@@ -916,7 +916,7 @@
         if (!season.hasPickSheets) {
           return `
             <div class="section-heading">
-              <div><h2>Points race</h2><p>Entry-level pick details are not available for this season.</p></div>
+              <div><h2>Points chart</h2><p>Entry-level pick details are not available for this season.</p></div>
             </div>
             <div class="empty-state">This season’s archive does not include individual game wagers.</div>
           `;
@@ -934,7 +934,7 @@
         if (!pointLimit) {
           return `
             <div class="section-heading">
-              <div><h2>Points race</h2><p>No game wagers are available to visualize.</p></div>
+              <div><h2>Points chart</h2><p>No game wagers are available to visualize.</p></div>
             </div>
             <div class="empty-state">Points will appear here when entry wagers are available.</div>
           `;
@@ -943,7 +943,7 @@
         return `
           <div class="section-heading">
             <div>
-              <h2>Points race</h2>
+              <h2>Points chart</h2>
               <p>Each bar shows points won, points still possible, and points eliminated out of ${formatNumber(pointLimit)} total.</p>
             </div>
           </div>
