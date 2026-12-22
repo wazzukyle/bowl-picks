@@ -390,6 +390,64 @@
       .action-link:hover { text-decoration: underline; }
       .chance { color: #526177; }
 
+      .points-chart {
+        display: grid;
+        gap: 13px;
+      }
+
+      .points-legend {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 16px;
+        margin-bottom: 3px;
+        color: var(--muted);
+        font-size: 11px;
+      }
+
+      .points-legend-item {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+      }
+
+      .points-swatch {
+        width: 10px;
+        height: 10px;
+        border-radius: 3px;
+      }
+
+      .points-swatch.won, .points-segment.won { background: var(--green); }
+      .points-swatch.available, .points-segment.available { background: var(--blue); }
+      .points-swatch.lost, .points-segment.lost { background: #dfe4ec; }
+
+      .points-chart-row {
+        display: grid;
+        grid-template-columns: minmax(110px, 150px) minmax(120px, 1fr) minmax(180px, 220px);
+        align-items: center;
+        gap: 14px;
+      }
+
+      .points-chart-name { color: var(--navy); font-weight: 800; }
+
+      .points-track {
+        display: flex;
+        height: 18px;
+        overflow: hidden;
+        border-radius: 999px;
+        background: #dfe4ec;
+      }
+
+      .points-segment { height: 100%; }
+
+      .points-chart-value {
+        color: #526177;
+        font-size: 11px;
+        font-variant-numeric: tabular-nums;
+        white-space: nowrap;
+      }
+
+      .points-chart-value strong { color: var(--navy); }
+
       .game-list {
         max-height: min(720px, 70vh);
       }
@@ -589,6 +647,8 @@
         .search { flex: 1; min-width: 0; }
         .profile-summary { align-items: flex-start; flex-direction: column; }
         .profile-numbers { width: 100%; justify-content: space-between; text-align: left; }
+        .points-chart-row { grid-template-columns: minmax(80px, 100px) minmax(80px, 1fr); gap: 6px 10px; }
+        .points-chart-value { grid-column: 1 / -1; }
       }
 
       @media print {
@@ -634,6 +694,7 @@
 
       <nav class="tabs" role="tablist" aria-label="Bowl picks sections">
         <button class="tab" id="tab-standings" type="button" role="tab" aria-selected="true" aria-controls="view" data-tab="standings">Standings</button>
+        <button class="tab" id="tab-points" type="button" role="tab" aria-selected="false" aria-controls="view" data-tab="points">Points race</button>
         <button class="tab" id="tab-games" type="button" role="tab" aria-selected="false" aria-controls="view" data-tab="games">Games &amp; results</button>
         <button class="tab" id="tab-picks" type="button" role="tab" aria-selected="false" aria-controls="view" data-tab="picks">Pick sheets</button>
       </nav>
@@ -851,6 +912,71 @@
         `;
       }
 
+      function pointsChartView() {
+        if (!season.hasPickSheets) {
+          return `
+            <div class="section-heading">
+              <div><h2>Points race</h2><p>Entry-level pick details are not available for this season.</p></div>
+            </div>
+            <div class="empty-state">This season’s archive does not include individual game wagers.</div>
+          `;
+        }
+
+        const participants = scoredParticipants().sort(compareByTiebreakers);
+        const assignedTotals = season.participants.map((entry) => season.games.reduce((total, game) => {
+          const points = game.picks?.[entry.name]?.points;
+          return total + (Number.isFinite(points) ? points : 0);
+        }, 0));
+        const pointLimit = Math.max(
+          season.games.length * (season.games.length + 1) / 2,
+          ...assignedTotals
+        );
+        if (!pointLimit) {
+          return `
+            <div class="section-heading">
+              <div><h2>Points race</h2><p>No game wagers are available to visualize.</p></div>
+            </div>
+            <div class="empty-state">Points will appear here when entry wagers are available.</div>
+          `;
+        }
+
+        return `
+          <div class="section-heading">
+            <div>
+              <h2>Points race</h2>
+              <p>Each bar shows points won, points still possible, and points eliminated out of ${formatNumber(pointLimit)} total.</p>
+            </div>
+          </div>
+          <div class="points-legend" aria-label="Chart legend">
+            <span class="points-legend-item"><span class="points-swatch won" aria-hidden="true"></span>Points won</span>
+            <span class="points-legend-item"><span class="points-swatch available" aria-hidden="true"></span>Still possible</span>
+            <span class="points-legend-item"><span class="points-swatch lost" aria-hidden="true"></span>Eliminated</span>
+          </div>
+          <div class="points-chart">
+            ${participants.map((participant) => {
+              const possible = Math.max(0, Math.min(pointLimit, participant.pointsPossible || 0));
+              const won = Math.max(0, Math.min(possible, participant.pointsWon || 0));
+              const available = possible - won;
+              const eliminated = pointLimit - possible;
+              const wonWidth = won / pointLimit * 100;
+              const availableWidth = available / pointLimit * 100;
+              const eliminatedWidth = eliminated / pointLimit * 100;
+              return `
+                <div class="points-chart-row">
+                  <span class="points-chart-name">${escapeHtml(participant.name)}</span>
+                  <div class="points-track" role="img" aria-label="${escapeHtml(participant.name)}: ${formatNumber(won)} points won, ${formatNumber(available)} still possible, ${formatNumber(eliminated)} eliminated, out of ${formatNumber(pointLimit)}">
+                    <span class="points-segment won" style="width:${wonWidth}%"></span>
+                    <span class="points-segment available" style="width:${availableWidth}%"></span>
+                    <span class="points-segment lost" style="width:${eliminatedWidth}%"></span>
+                  </div>
+                  <span class="points-chart-value"><strong>${formatNumber(won)}</strong> won · ${formatNumber(possible)} possible</span>
+                </div>
+              `;
+            }).join("")}
+          </div>
+        `;
+      }
+
       function gameStatus(game, pick) {
         if (!game.teams.includes(game.winner)) return `<span class="status-pill pending">${season.hasResults ? "Not recorded" : "Upcoming"}</span>`;
         if (!season.hasPickSheets || !pick || !pick.team) return `<span class="status-pill">Result recorded</span>`;
@@ -977,6 +1103,8 @@
         view.setAttribute("aria-labelledby", `tab-${state.tab}`);
         if (state.tab === "standings") {
           view.innerHTML = standingsView();
+        } else if (state.tab === "points") {
+          view.innerHTML = pointsChartView();
         } else if (state.tab === "games") {
           view.innerHTML = gamesView();
         } else {
