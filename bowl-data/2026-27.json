@@ -955,7 +955,7 @@
         "Washington Huskies",
         "Arizona State Sun Devils"
       ],
-      "winner": null,
+      "winner": "Washington Huskies",
       "picks": {
         "Alice": {
           "team": "Arizona State Sun Devils",
