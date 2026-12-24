@@ -944,13 +944,13 @@
           <div class="section-heading">
             <div>
               <h2>Points chart</h2>
-              <p>Each bar shows points won, points still possible, and points eliminated out of ${formatNumber(pointLimit)} total.</p>
+              <p>Each bar shows points won, points remaining, and points lost out of ${formatNumber(pointLimit)} total.</p>
             </div>
           </div>
           <div class="points-legend" aria-label="Chart legend">
             <span class="points-legend-item"><span class="points-swatch won" aria-hidden="true"></span>Points won</span>
-            <span class="points-legend-item"><span class="points-swatch available" aria-hidden="true"></span>Still possible</span>
-            <span class="points-legend-item"><span class="points-swatch lost" aria-hidden="true"></span>Eliminated</span>
+            <span class="points-legend-item"><span class="points-swatch available" aria-hidden="true"></span>Points remaining</span>
+            <span class="points-legend-item"><span class="points-swatch lost" aria-hidden="true"></span>Points lost</span>
           </div>
           <div class="points-chart">
             ${participants.map((participant) => {
