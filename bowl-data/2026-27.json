@@ -1363,7 +1363,7 @@
         "Nevada Las Vegas Rebels",
         "San Diego State Aztecs"
       ],
-      "winner": null,
+      "winner": "Nevada Las Vegas Rebels",
       "picks": {
         "Alice": {
           "team": "San Diego State Aztecs",
