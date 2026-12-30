@@ -2111,7 +2111,7 @@
         "Louisville Cardinals",
         "Auburn Tigers"
       ],
-      "winner": null,
+      "winner": "Auburn Tigers",
       "picks": {
         "Alice": {
           "team": "Auburn Tigers",
