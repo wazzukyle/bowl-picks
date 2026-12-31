@@ -20,136 +20,156 @@
         "Alice": 0.0
       },
       "tieChance": 1.54
+    },
+    {
+      "beforeGame": 34,
+      "entries": {
+        "David": 0.0,
+        "Asher": 0.39,
+        "Ryan": 0.0,
+        "Kyle": 7.57,
+        "Rudy": 2.1,
+        "Caleb": 0.0,
+        "Scot": 7.67,
+        "Ellen": 3.86,
+        "Rod": 75.78,
+        "Shaye": 0.0,
+        "Zale": 4.39,
+        "Preston": 0.0,
+        "Jacqui": 0.0,
+        "Alice": 0.0
+      },
+      "tieChance": 1.76
     }
   ],
   "rootingGuide": {
-    "beforeGame": 33,
+    "beforeGame": 34,
     "entries": {
       "David": {
-        "team": "Utah Utes",
+        "team": "Nebraska Cornhuskers",
         "reason": "points",
         "winChances": {
-          "Texas Tech/Miami (FL)": 0.0,
-          "Utah Utes": 0.0
+          "Nebraska Cornhuskers": 0.0,
+          "Florida Gators": 0.0
         },
-        "pointsIfWin": 17
+        "pointsIfWin": 8
       },
       "Asher": {
-        "team": "Utah Utes",
+        "team": "Florida Gators",
         "reason": "win-chance",
         "winChances": {
-          "Texas Tech/Miami (FL)": 0.0,
-          "Utah Utes": 0.39
+          "Nebraska Cornhuskers": 0.0,
+          "Florida Gators": 0.78
         },
-        "pointsIfWin": 36
+        "pointsIfWin": 26
       },
       "Ryan": {
-        "team": "Utah Utes",
+        "team": "Florida Gators",
         "reason": "points",
         "winChances": {
-          "Texas Tech/Miami (FL)": 0.0,
-          "Utah Utes": 0.0
+          "Nebraska Cornhuskers": 0.0,
+          "Florida Gators": 0.0
+        },
+        "pointsIfWin": 22
+      },
+      "Kyle": {
+        "team": "Florida Gators",
+        "reason": "win-chance",
+        "winChances": {
+          "Nebraska Cornhuskers": 4.69,
+          "Florida Gators": 10.45
         },
         "pointsIfWin": 21
       },
-      "Kyle": {
-        "team": "Utah Utes",
-        "reason": "win-chance",
-        "winChances": {
-          "Texas Tech/Miami (FL)": 2.44,
-          "Utah Utes": 7.57
-        },
-        "pointsIfWin": 15
-      },
       "Rudy": {
-        "team": "Texas Tech/Miami (FL)",
+        "team": "Florida Gators",
         "reason": "win-chance",
         "winChances": {
-          "Texas Tech/Miami (FL)": 4.69,
-          "Utah Utes": 2.1
-        },
-        "pointsIfWin": 14
-      },
-      "Caleb": {
-        "team": "Utah Utes",
-        "reason": "points",
-        "winChances": {
-          "Texas Tech/Miami (FL)": 0.0,
-          "Utah Utes": 0.0
-        },
-        "pointsIfWin": 14
-      },
-      "Scot": {
-        "team": "Texas Tech/Miami (FL)",
-        "reason": "win-chance",
-        "winChances": {
-          "Texas Tech/Miami (FL)": 53.52,
-          "Utah Utes": 7.67
-        },
-        "pointsIfWin": 32
-      },
-      "Ellen": {
-        "team": "Utah Utes",
-        "reason": "win-chance",
-        "winChances": {
-          "Texas Tech/Miami (FL)": 0.0,
-          "Utah Utes": 3.86
-        },
-        "pointsIfWin": 35
-      },
-      "Rod": {
-        "team": "Utah Utes",
-        "reason": "win-chance",
-        "winChances": {
-          "Texas Tech/Miami (FL)": 30.57,
-          "Utah Utes": 75.78
-        },
-        "pointsIfWin": 25
-      },
-      "Shaye": {
-        "team": "Utah Utes",
-        "reason": "points",
-        "winChances": {
-          "Texas Tech/Miami (FL)": 0.0,
-          "Utah Utes": 0.0
-        },
-        "pointsIfWin": 29
-      },
-      "Zale": {
-        "team": "Texas Tech/Miami (FL)",
-        "reason": "win-chance",
-        "winChances": {
-          "Texas Tech/Miami (FL)": 10.11,
-          "Utah Utes": 4.39
-        },
-        "pointsIfWin": 16
-      },
-      "Preston": {
-        "team": "Utah Utes",
-        "reason": "points",
-        "winChances": {
-          "Texas Tech/Miami (FL)": 0.0,
-          "Utah Utes": 0.0
+          "Nebraska Cornhuskers": 0.59,
+          "Florida Gators": 3.61
         },
         "pointsIfWin": 33
       },
-      "Jacqui": {
-        "team": "Texas Tech/Miami (FL)",
+      "Caleb": {
+        "team": "Florida Gators",
         "reason": "points",
         "winChances": {
-          "Texas Tech/Miami (FL)": 0.0,
-          "Utah Utes": 0.0
+          "Nebraska Cornhuskers": 0.0,
+          "Florida Gators": 0.0
         },
-        "pointsIfWin": 20
+        "pointsIfWin": 18
+      },
+      "Scot": {
+        "team": "Florida Gators",
+        "reason": "win-chance",
+        "winChances": {
+          "Nebraska Cornhuskers": 2.73,
+          "Florida Gators": 12.6
+        },
+        "pointsIfWin": 34
+      },
+      "Ellen": {
+        "team": "Florida Gators",
+        "reason": "win-chance",
+        "winChances": {
+          "Nebraska Cornhuskers": 1.46,
+          "Florida Gators": 6.25
+        },
+        "pointsIfWin": 36
+      },
+      "Rod": {
+        "team": "Nebraska Cornhuskers",
+        "reason": "win-chance",
+        "winChances": {
+          "Nebraska Cornhuskers": 90.14,
+          "Florida Gators": 61.43
+        },
+        "pointsIfWin": 0
+      },
+      "Shaye": {
+        "team": "Florida Gators",
+        "reason": "points",
+        "winChances": {
+          "Nebraska Cornhuskers": 0.0,
+          "Florida Gators": 0.0
+        },
+        "pointsIfWin": 15
+      },
+      "Zale": {
+        "team": "Florida Gators",
+        "reason": "win-chance",
+        "winChances": {
+          "Nebraska Cornhuskers": 1.56,
+          "Florida Gators": 7.23
+        },
+        "pointsIfWin": 42
+      },
+      "Preston": {
+        "team": "Florida Gators",
+        "reason": "points",
+        "winChances": {
+          "Nebraska Cornhuskers": 0.0,
+          "Florida Gators": 0.0
+        },
+        "pointsIfWin": 40
+      },
+      "Jacqui": {
+        "team": "Florida Gators",
+        "reason": "points",
+        "winChances": {
+          "Nebraska Cornhuskers": 0.0,
+          "Florida Gators": 0.0
+        },
+        "pointsIfWin": 44
       },
       "Alice": {
-        "team": "Utah Utes",
+        "team": "Florida Gators",
         "reason": "points",
         "winChances": {
-          "Texas Tech/Miami (FL)": 0.0,
-          "Utah Utes": 0.0
+          "Nebraska Cornhuskers": 0.0,
+          "Florida Gators": 0.0
         },
-        "pointsIfWin": 41
+        "pointsIfWin": 5
       }
     }
   }
