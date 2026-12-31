@@ -12,7 +12,7 @@ The site is browse-only. It does not edit picks, change results, or sync visitor
 
 ## Simulation data format
 
-Add percentages from the separate simulation to `win-chances.json`. Each checkpoint identifies the next game by its `beforeGame` number and maps each participant’s name to their chance of winning the season at that point. Each value is a percentage from 0 to 100, conditioned on results from games played earlier in the season.
+The script writes percentages to `win-chances.json`. Each checkpoint identifies the next game by its `beforeGame` number and maps each participant’s name to their chance of winning the season at that point. Each value is a percentage from 0 to 100, based on results already recorded and outcomes still possible.
 
 ```json
 {
@@ -24,7 +24,8 @@ Add percentages from the separate simulation to `win-chances.json`. Each checkpo
           "entries": {
             "Alice": 58.2,
             "Bob": 14.6
-          }
+          },
+          "tieChance": 27.2
         }
       ]
     }
@@ -33,6 +34,8 @@ Add percentages from the separate simulation to `win-chances.json`. Each checkpo
 ```
 
 Only provide values actually produced by the simulation. Missing participant values or checkpoints appear as blank cells.
+
+To calculate chances for the current state of a season, run `python3 scripts/calculate_win_chances.py`. The script finds the next unplayed game, benchmarks both methods, then prompts you to choose Monte Carlo simulation or exact enumeration; the prompt includes estimated runtimes. Monte Carlo uses 100,000 trials by default and can be adjusted with `--simulations`. Exact enumeration checks every combination of remaining game winners and can take an impractical amount of time when many games remain. Both methods assume each team is equally likely to win. If multiple entries finish with the most points in an outcome, each is counted as having the most points; `tieChance` is the chance that the top score is shared by multiple entries. Older checkpoints without `tieChance` show a blank in the Tie column. The selected result replaces that season’s checkpoint for the next unplayed game in `win-chances.json`, leaving other checkpoints and seasons intact.
 
 ## 2026–27 one-page picks table
 

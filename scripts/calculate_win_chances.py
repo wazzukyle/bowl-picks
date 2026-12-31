@@ -1,0 +1,242 @@
+#!/usr/bin/env python3
+"""Calculate current bowl-pool win chances and update win-chances.json."""
+
+import argparse
+import json
+import math
+import random
+import sys
+import time
+from pathlib import Path
+
+
+ROOT = Path(__file__).resolve().parents[1]
+DEFAULT_SEASON_INDEX = ROOT / "bowl-data" / "index.json"
+DEFAULT_WIN_CHANCES = ROOT / "win-chances.json"
+DEFAULT_SIMULATIONS = 100_000
+BENCHMARK_TRIALS = 1_000
+BENCHMARK_OUTCOMES = 2_048
+
+
+def build_problem(season):
+    participants = [entry["name"] for entry in season["participants"]]
+    scores = [0] * len(participants)
+    remaining_games = []
+
+    for game in season["games"]:
+        teams = game.get("teams", [])
+        if len(teams) != 2:
+            raise ValueError(f"Game {game.get('number')} must list exactly two teams.")
+
+        if game.get("winner") in teams:
+            for index, name in enumerate(participants):
+                pick = game.get("picks", {}).get(name, {})
+                points = pick.get("points")
+                if (
+                    pick.get("team") == game["winner"]
+                    and isinstance(points, (int, float))
+                    and not isinstance(points, bool)
+                    and math.isfinite(points)
+                ):
+                    scores[index] += points
+            continue
+
+        increments = []
+        for team in teams:
+            team_points = []
+            for name in participants:
+                pick = game.get("picks", {}).get(name, {})
+                points = pick.get("points")
+                team_points.append(
+                    points
+                    if pick.get("team") == team
+                    and isinstance(points, (int, float))
+                    and not isinstance(points, bool)
+                    and math.isfinite(points)
+                    else 0
+                )
+            increments.append(team_points)
+        remaining_games.append((game, increments))
+
+    if not participants:
+        raise ValueError("The season has no participants.")
+    if not remaining_games:
+        raise ValueError("There are no unplayed games left in this season.")
+    return participants, scores, remaining_games
+
+
+def count_leaders(scores, counts):
+    highest = max(scores)
+    leaders = [index for index, score in enumerate(scores) if score == highest]
+    for index in leaders:
+        counts[index] += 1
+    return len(leaders) > 1
+
+
+def exact_counts(base_scores, game_options, limit=None):
+    total_outcomes = 1 << len(game_options)
+    outcomes_to_process = total_outcomes if limit is None else min(limit, total_outcomes)
+    counts = [0] * len(base_scores)
+    ties = 0
+
+    for outcome in range(outcomes_to_process):
+        scores = base_scores.copy()
+        for game_index, increments in enumerate(game_options):
+            result = (outcome >> game_index) & 1
+            for participant_index, points in enumerate(increments[result]):
+                scores[participant_index] += points
+        ties += count_leaders(scores, counts)
+
+    return counts, ties, outcomes_to_process
+
+
+def monte_carlo_counts(base_scores, game_options, simulations, seed):
+    generator = random.Random(seed)
+    counts = [0] * len(base_scores)
+    ties = 0
+
+    for _ in range(simulations):
+        scores = base_scores.copy()
+        for increments in game_options:
+            for participant_index, points in enumerate(increments[generator.randrange(2)]):
+                scores[participant_index] += points
+        ties += count_leaders(scores, counts)
+
+    return counts, ties
+
+
+def format_duration(seconds):
+    if seconds < 1:
+        return f"less than 1 second ({seconds:.2f}s)"
+    if seconds < 60:
+        return f"about {seconds:.1f} seconds"
+    if seconds < 3_600:
+        return f"about {seconds / 60:.1f} minutes"
+    if seconds < 86_400:
+        return f"about {seconds / 3_600:.1f} hours"
+    return f"about {seconds / 86_400:.1f} days"
+
+
+def estimate_duration(work, benchmark_work, benchmark_seconds):
+    if work <= benchmark_work:
+        return benchmark_seconds
+    return benchmark_seconds * work / benchmark_work
+
+
+def prompt_for_method(monte_carlo_estimate, exact_estimate, simulations, outcomes):
+    print(f"Monte Carlo: {simulations:,} trials, estimated {format_duration(monte_carlo_estimate)}")
+    print(f"Exact:       {outcomes:,} outcomes, estimated {format_duration(exact_estimate)}")
+    while True:
+        choice = input("Choose a method: [m]onte Carlo, [e]xact, or [q]uit: ").strip().lower()
+        if choice in ("m", "monte carlo"):
+            return "monte-carlo"
+        if choice in ("e", "exact"):
+            return "exact"
+        if choice in ("q", "quit"):
+            raise SystemExit("Calculation cancelled.")
+        print("Enter m, e, or q.")
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--season", help="Season ID (defaults to the bowl-data index's default season).")
+    parser.add_argument(
+        "--method",
+        choices=("monte-carlo", "exact"),
+        help="Skip the method prompt and use this calculation method.",
+    )
+    parser.add_argument(
+        "--simulations",
+        type=int,
+        default=DEFAULT_SIMULATIONS,
+        help=f"Monte Carlo trials (default: {DEFAULT_SIMULATIONS:,}).",
+    )
+    parser.add_argument("--seed", type=int, default=2026, help="Monte Carlo random seed (default: 2026).")
+    parser.add_argument("--season-index", type=Path, default=DEFAULT_SEASON_INDEX, help=argparse.SUPPRESS)
+    parser.add_argument("--win-chances", type=Path, default=DEFAULT_WIN_CHANCES, help=argparse.SUPPRESS)
+    args = parser.parse_args()
+
+    if args.simulations < 1:
+        parser.error("--simulations must be greater than zero.")
+
+    index = json.loads(args.season_index.read_text(encoding="utf-8"))
+    season_id = args.season or index["defaultSeason"]
+    season_file = next((entry["file"] for entry in index["seasons"] if entry["id"] == season_id), None)
+    if season_file is None:
+        parser.error(f"Season {season_id!r} is not listed in {args.season_index}.")
+
+    season_path = args.season_index.parent / season_file
+    season = json.loads(season_path.read_text(encoding="utf-8"))
+    if season.get("id") != season_id:
+        raise ValueError(f"Season file {season_path} does not match season ID {season_id!r}.")
+    if not season.get("hasPickSheets"):
+        raise ValueError(f"Individual picks are not available for season {season_id}.")
+
+    participants, base_scores, remaining = build_problem(season)
+    game_options = [increments for _, increments in remaining]
+    before_game = min(game["number"] for game, _ in remaining)
+    outcomes = 1 << len(remaining)
+    print(
+        f"{season['label']}: {len(remaining)} unplayed games "
+        f"({outcomes:,} possible outcome combinations); calculating before game {before_game}."
+    )
+
+    benchmark_trials = min(BENCHMARK_TRIALS, args.simulations)
+    started = time.perf_counter()
+    monte_carlo_counts(base_scores, game_options, benchmark_trials, args.seed)
+    monte_carlo_rate = time.perf_counter() - started
+    monte_carlo_estimate = estimate_duration(
+        args.simulations, benchmark_trials, monte_carlo_rate
+    )
+
+    benchmark_outcomes = min(BENCHMARK_OUTCOMES, outcomes)
+    started = time.perf_counter()
+    exact_counts(base_scores, game_options, benchmark_outcomes)
+    exact_rate = time.perf_counter() - started
+    exact_estimate = estimate_duration(outcomes, benchmark_outcomes, exact_rate)
+
+    method = args.method or prompt_for_method(
+        monte_carlo_estimate, exact_estimate, args.simulations, outcomes
+    )
+    if method == "monte-carlo":
+        counts, ties = monte_carlo_counts(base_scores, game_options, args.simulations, args.seed)
+        denominator = args.simulations
+    else:
+        counts, ties, denominator = exact_counts(base_scores, game_options)
+
+    entries = {
+        name: round(count / denominator * 100, 2)
+        for name, count in zip(participants, counts)
+    }
+    tie_chance = round(ties / denominator * 100, 2)
+    win_chances = json.loads(args.win_chances.read_text(encoding="utf-8"))
+    season_data = win_chances.setdefault("seasons", {}).setdefault(season_id, {})
+    checkpoints = season_data.setdefault("checkpoints", [])
+    checkpoints[:] = [
+        checkpoint for checkpoint in checkpoints
+        if int(checkpoint["beforeGame"]) != before_game
+    ]
+    checkpoints.append({
+        "beforeGame": before_game,
+        "entries": entries,
+        "tieChance": tie_chance,
+    })
+    checkpoints.sort(key=lambda checkpoint: int(checkpoint["beforeGame"]))
+    args.win_chances.write_text(
+        json.dumps(win_chances, ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8",
+    )
+
+    print(f"Updated {args.win_chances} with {method} chances before game {before_game}.")
+    if method == "exact":
+        print(f"Evaluated all {denominator:,} possible outcomes.")
+    else:
+        print(f"Used {denominator:,} trials (seed {args.seed}).")
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except (OSError, json.JSONDecodeError, KeyError, ValueError) as error:
+        print(f"Error: {error}", file=sys.stderr)
+        raise SystemExit(1) from error

@@ -233,6 +233,8 @@
 
       function formatChance(value) {
         if (value == null) return "—";
+        if (value === 0) return "0%";
+        if (value > 0 && value < 1) return `${value.toFixed(2)}%`;
         return `${Number.isInteger(value) ? value : value.toFixed(1)}%`;
       }
 
@@ -272,19 +274,29 @@
               rowValues.push(chance);
             }
           }
+          const tieChance = validateChance(
+            checkpoint?.tieChance,
+            selectedSeason.id,
+            game.number,
+            "Tie"
+          );
+          if (tieChance != null) {
+            values.push(tieChance);
+            rowValues.push(tieChance);
+          }
           const bounds = rowValues.length
             ? { min: Math.min(...rowValues), max: Math.max(...rowValues) }
             : { min: 0, max: 0 };
-          return { game, chances, bounds };
+          return { game, chances, tieChance, bounds };
         });
         return { rows, values };
       }
 
-      function chanceCell(value, participant, game, rowBounds) {
+      function chanceCell(value, label, game, rowBounds) {
         if (value == null) {
-          return `<td class="chance-cell" aria-label="${escapeHtml(participant.name)}: no simulation value">—</td>`;
+          return `<td class="chance-cell" aria-label="${escapeHtml(label)}: no simulation value">—</td>`;
         }
-        return `<td class="chance-cell" style="--chance-color:${chanceColor(value, rowBounds.min, rowBounds.max)}" title="${escapeHtml(participant.name)} chance to win the season before game ${game.number}">${formatChance(value)}</td>`;
+        return `<td class="chance-cell" style="--chance-color:${chanceColor(value, rowBounds.min, rowBounds.max)}" title="${escapeHtml(label)} chance before game ${game.number}">${formatChance(value)}</td>`;
       }
 
       function render() {
@@ -306,20 +318,23 @@
                 <th scope="col" class="bowl-col left">Bowl game</th>
                 <th scope="col" class="matchup-col left">Matchup</th>
                 ${participantHeaders}
+                <th scope="col">Tie</th>
               </tr>
             </thead>
             <tbody>
-              ${rows.map(({ game, chances, bounds }) => {
+              ${rows.map(({ game, chances, tieChance, bounds }) => {
                 const searchable = `${game.bowl} ${game.location} ${game.teams.join(" ")}`.toLowerCase();
                 const cells = selectedSeason.participants.map((participant) => {
-                  return chanceCell(chances[participant.name], participant, game, bounds);
+                  return chanceCell(chances[participant.name], participant.name, game, bounds);
                 }).join("");
+                const tieCell = chanceCell(tieChance, "Tie", game, bounds);
                 return `
                   <tr data-search="${escapeHtml(searchable)}">
                     <td>${game.number}</td>
                     <td class="left"><span class="game-name">${escapeHtml(game.bowl)}</span><span class="location">${escapeHtml(game.location)}</span></td>
                     <td class="left"><span class="team-line">${escapeHtml(game.teams[0])}</span><span class="vs">vs</span><span class="team-line">${escapeHtml(game.teams[1])}</span></td>
                     ${cells}
+                    ${tieCell}
                   </tr>
                 `;
               }).join("")}
