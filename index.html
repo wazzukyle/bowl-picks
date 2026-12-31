@@ -357,13 +357,6 @@
       .rank-one { color: #ae7a11; }
       .strong { color: var(--navy); font-weight: 800; }
 
-      .entry-cell {
-        display: flex;
-        align-items: center;
-        gap: 10px;
-        min-width: 125px;
-      }
-
       .avatar {
         display: grid;
         width: 30px;
@@ -898,7 +891,7 @@
                 ${sortedParticipants.map((participant) => `
                   <tr>
                     <td class="rank ${participant.rank === 1 ? "rank-one" : ""}">${participant.rank == null ? "—" : `#${participant.rank}`}</td>
-                    <td><span class="entry-cell"><span class="avatar" aria-hidden="true">${escapeHtml(initials(participant.name))}</span><span class="strong">${escapeHtml(participant.name)}</span></span></td>
+                    <td><span class="strong">${escapeHtml(participant.name)}</span></td>
                     <td class="number strong">${formatOptionalNumber(participant.pointsWon)}</td>
                     <td class="number">${formatOptionalNumber(participant.pointsPossible)}</td>
                     <td class="number">${formatOptionalNumber(participant.correctPicks)} / ${formatNumber(gamesPlayed())}</td>
