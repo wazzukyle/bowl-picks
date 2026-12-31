@@ -2,7 +2,7 @@
 
 A static, responsive dashboard for the family bowl-picks pool. The season selector includes available results for 2016–17, 2021–22 through 2025–26, plus 2026–27 results through the San Juan Bowl, which is the default. Older workbooks without individual game picks show their available standings and matchups.
 
-The [win-chances page](./win-chances.html) shows each participant’s chance of winning the season at each game checkpoint. A row is the moment just before its listed game, based on the outcomes of earlier games. The 2025–26 workbook supplies values for checkpoints from 31 games remaining down to 1; other seasons remain blank until values are added to `win-chances.json`. Each row has its own color scale, from red for its lowest chance to green for its highest.
+The [win-chances page](./win-chances.html) shows each participant’s chance of winning the season at each game checkpoint. Entries are rows in alphabetical order; game columns run from latest to earliest, and each value is for the moment just before that game, based on outcomes of earlier games. The 2025–26 workbook supplies values for checkpoints from 31 games remaining down to 1; other seasons remain blank until values are added to `win-chances.json`. Each game column has its own color scale, from red for its lowest chance to green for its highest.
 
 The dashboard’s **Points chart** tab compares each entry’s points won with its remaining possible points and eliminated points. Bars use the season’s total point pool as their scale (990 points for a 44-game season).
 
