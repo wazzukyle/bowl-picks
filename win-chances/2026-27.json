@@ -40,136 +40,156 @@
         "Alice": 0.0
       },
       "tieChance": 1.76
+    },
+    {
+      "beforeGame": 35,
+      "entries": {
+        "David": 0.0,
+        "Asher": 0.0,
+        "Ryan": 0.0,
+        "Kyle": 4.69,
+        "Rudy": 0.59,
+        "Caleb": 0.0,
+        "Scot": 2.73,
+        "Ellen": 1.46,
+        "Rod": 90.14,
+        "Shaye": 0.0,
+        "Zale": 1.56,
+        "Preston": 0.0,
+        "Jacqui": 0.0,
+        "Alice": 0.0
+      },
+      "tieChance": 1.17
     }
   ],
   "rootingGuide": {
-    "beforeGame": 34,
+    "beforeGame": 35,
     "entries": {
       "David": {
-        "team": "Nebraska Cornhuskers",
+        "team": "UCLA Bruins",
         "reason": "points",
         "winChances": {
-          "Nebraska Cornhuskers": 0.0,
-          "Florida Gators": 0.0
-        },
-        "pointsIfWin": 8
-      },
-      "Asher": {
-        "team": "Florida Gators",
-        "reason": "win-chance",
-        "winChances": {
-          "Nebraska Cornhuskers": 0.0,
-          "Florida Gators": 0.78
+          "Southern Methodist Mustangs": 0.0,
+          "UCLA Bruins": 0.0
         },
         "pointsIfWin": 26
       },
-      "Ryan": {
-        "team": "Florida Gators",
+      "Asher": {
+        "team": "UCLA Bruins",
         "reason": "points",
         "winChances": {
-          "Nebraska Cornhuskers": 0.0,
-          "Florida Gators": 0.0
+          "Southern Methodist Mustangs": 0.0,
+          "UCLA Bruins": 0.0
         },
-        "pointsIfWin": 22
+        "pointsIfWin": 20
+      },
+      "Ryan": {
+        "team": "UCLA Bruins",
+        "reason": "points",
+        "winChances": {
+          "Southern Methodist Mustangs": 0.0,
+          "UCLA Bruins": 0.0
+        },
+        "pointsIfWin": 26
       },
       "Kyle": {
-        "team": "Florida Gators",
+        "team": "UCLA Bruins",
         "reason": "win-chance",
         "winChances": {
-          "Nebraska Cornhuskers": 4.69,
-          "Florida Gators": 10.45
+          "Southern Methodist Mustangs": 2.54,
+          "UCLA Bruins": 6.84
+        },
+        "pointsIfWin": 23
+      },
+      "Rudy": {
+        "team": "Southern Methodist Mustangs",
+        "reason": "win-chance",
+        "winChances": {
+          "Southern Methodist Mustangs": 1.17,
+          "UCLA Bruins": 0.0
+        },
+        "pointsIfWin": 15
+      },
+      "Caleb": {
+        "team": "UCLA Bruins",
+        "reason": "points",
+        "winChances": {
+          "Southern Methodist Mustangs": 0.0,
+          "UCLA Bruins": 0.0
+        },
+        "pointsIfWin": 29
+      },
+      "Scot": {
+        "team": "UCLA Bruins",
+        "reason": "win-chance",
+        "winChances": {
+          "Southern Methodist Mustangs": 1.95,
+          "UCLA Bruins": 3.52
         },
         "pointsIfWin": 21
       },
-      "Rudy": {
-        "team": "Florida Gators",
-        "reason": "win-chance",
-        "winChances": {
-          "Nebraska Cornhuskers": 0.59,
-          "Florida Gators": 3.61
-        },
-        "pointsIfWin": 33
-      },
-      "Caleb": {
-        "team": "Florida Gators",
-        "reason": "points",
-        "winChances": {
-          "Nebraska Cornhuskers": 0.0,
-          "Florida Gators": 0.0
-        },
-        "pointsIfWin": 18
-      },
-      "Scot": {
-        "team": "Florida Gators",
-        "reason": "win-chance",
-        "winChances": {
-          "Nebraska Cornhuskers": 2.73,
-          "Florida Gators": 12.6
-        },
-        "pointsIfWin": 34
-      },
       "Ellen": {
-        "team": "Florida Gators",
+        "team": "UCLA Bruins",
         "reason": "win-chance",
         "winChances": {
-          "Nebraska Cornhuskers": 1.46,
-          "Florida Gators": 6.25
+          "Southern Methodist Mustangs": 0.39,
+          "UCLA Bruins": 2.54
         },
-        "pointsIfWin": 36
+        "pointsIfWin": 32
       },
       "Rod": {
-        "team": "Nebraska Cornhuskers",
+        "team": "Southern Methodist Mustangs",
         "reason": "win-chance",
         "winChances": {
-          "Nebraska Cornhuskers": 90.14,
-          "Florida Gators": 61.43
+          "Southern Methodist Mustangs": 95.12,
+          "UCLA Bruins": 85.16
         },
         "pointsIfWin": 0
       },
       "Shaye": {
-        "team": "Florida Gators",
+        "team": "UCLA Bruins",
         "reason": "points",
         "winChances": {
-          "Nebraska Cornhuskers": 0.0,
-          "Florida Gators": 0.0
+          "Southern Methodist Mustangs": 0.0,
+          "UCLA Bruins": 0.0
         },
-        "pointsIfWin": 15
+        "pointsIfWin": 2
       },
       "Zale": {
-        "team": "Florida Gators",
+        "team": "UCLA Bruins",
         "reason": "win-chance",
         "winChances": {
-          "Nebraska Cornhuskers": 1.56,
-          "Florida Gators": 7.23
+          "Southern Methodist Mustangs": 0.0,
+          "UCLA Bruins": 3.12
+        },
+        "pointsIfWin": 37
+      },
+      "Preston": {
+        "team": "UCLA Bruins",
+        "reason": "points",
+        "winChances": {
+          "Southern Methodist Mustangs": 0.0,
+          "UCLA Bruins": 0.0
         },
         "pointsIfWin": 42
       },
-      "Preston": {
-        "team": "Florida Gators",
-        "reason": "points",
-        "winChances": {
-          "Nebraska Cornhuskers": 0.0,
-          "Florida Gators": 0.0
-        },
-        "pointsIfWin": 40
-      },
       "Jacqui": {
-        "team": "Florida Gators",
+        "team": "UCLA Bruins",
         "reason": "points",
         "winChances": {
-          "Nebraska Cornhuskers": 0.0,
-          "Florida Gators": 0.0
+          "Southern Methodist Mustangs": 0.0,
+          "UCLA Bruins": 0.0
         },
-        "pointsIfWin": 44
+        "pointsIfWin": 21
       },
       "Alice": {
-        "team": "Florida Gators",
+        "team": "UCLA Bruins",
         "reason": "points",
         "winChances": {
-          "Nebraska Cornhuskers": 0.0,
-          "Florida Gators": 0.0
+          "Southern Methodist Mustangs": 0.0,
+          "UCLA Bruins": 0.0
         },
-        "pointsIfWin": 5
+        "pointsIfWin": 9
       }
     }
   }

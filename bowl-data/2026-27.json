@@ -2301,7 +2301,7 @@
         "Nebraska Cornhuskers",
         "Florida Gators"
       ],
-      "winner": null,
+      "winner": "Nebraska Cornhuskers",
       "picks": {
         "Alice": {
           "team": "Florida Gators",
