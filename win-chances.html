@@ -248,8 +248,7 @@
       }
 
       function getGameChances() {
-        const data = simulation.seasons?.[selectedSeason.id];
-        const checkpoints = new Map((data?.checkpoints || []).map((checkpoint) => [Number(checkpoint.beforeGame), checkpoint]));
+        const checkpoints = new Map((simulation[selectedSeason.id]?.checkpoints || []).map((checkpoint) => [Number(checkpoint.beforeGame), checkpoint]));
         const values = [];
         const columns = [...selectedSeason.games].sort((a, b) => b.number - a.number).map((game) => {
           const checkpoint = checkpoints.get(game.number);
@@ -298,7 +297,7 @@
         const hasSimulation = values.length > 0;
         status.textContent = hasSimulation
           ? `${new Intl.NumberFormat().format(values.length)} checkpoint chances loaded for ${selectedSeason.label}. Each game column is scaled independently: red is that game’s lowest chance and green is its highest.`
-          : `No simulation results for ${selectedSeason.label} yet. The checkpoint table is ready; chance cells will fill in when win-chances.json contains simulation output.`;
+          : `No simulation results for ${selectedSeason.label} yet. The checkpoint table is ready; chance cells will fill in when win-chances/${selectedSeason.id}.json contains simulation output.`;
 
         const participantRows = [...selectedSeason.participants]
           .sort((a, b) => a.name.localeCompare(b.name, "en", { sensitivity: "base" }))
@@ -366,15 +365,23 @@
         };
       }
 
-      Promise.all([
-        loadBowlSeasons(),
-        fetch(`./win-chances.json?refresh=${Date.now()}`, { cache: "no-store" }).then((response) => {
-          if (!response.ok) throw new Error(`Could not load simulation data (${response.status}).`);
-          return response.json();
-        })
-      ]).then(([data, chanceData]) => {
+      async function loadSeasonWinChances(seasonId) {
+        const response = await fetch(`./win-chances/${encodeURIComponent(seasonId)}.json?refresh=${Date.now()}`, { cache: "no-store" });
+        if (!response.ok) throw new Error(`Could not load ${seasonId} win-chance data (${response.status}).`);
+        const data = await response.json();
+        if (data.id !== seasonId || !Array.isArray(data.checkpoints)) {
+          throw new Error(`Win-chance file for ${seasonId} has an invalid format.`);
+        }
+        return data;
+      }
+
+      loadBowlSeasons().then(async (data) => {
         seasons = data.seasons;
-        simulation = chanceData;
+        const seasonChances = await Promise.all(seasons.map(async (season) => [
+          season.id,
+          await loadSeasonWinChances(season.id)
+        ]));
+        simulation = Object.fromEntries(seasonChances);
         seasonSelect.innerHTML = seasons.map((season) => `
           <option value="${escapeHtml(season.id)}">${escapeHtml(season.label)}</option>
         `).join("");

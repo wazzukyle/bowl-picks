@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Calculate current bowl-pool win chances and update win-chances.json."""
+"""Calculate current bowl-pool win chances and update its season JSON file."""
 
 import argparse
 import json
@@ -12,7 +12,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_SEASON_INDEX = ROOT / "bowl-data" / "index.json"
-DEFAULT_WIN_CHANCES = ROOT / "win-chances.json"
+DEFAULT_WIN_CHANCES_DIR = ROOT / "win-chances"
 DEFAULT_SIMULATIONS = 100_000
 BENCHMARK_TRIALS = 1_000
 BENCHMARK_OUTCOMES = 2_048
@@ -153,7 +153,7 @@ def main():
     )
     parser.add_argument("--seed", type=int, default=2026, help="Monte Carlo random seed (default: 2026).")
     parser.add_argument("--season-index", type=Path, default=DEFAULT_SEASON_INDEX, help=argparse.SUPPRESS)
-    parser.add_argument("--win-chances", type=Path, default=DEFAULT_WIN_CHANCES, help=argparse.SUPPRESS)
+    parser.add_argument("--win-chances", type=Path, help=argparse.SUPPRESS)
     args = parser.parse_args()
 
     if args.simulations < 1:
@@ -164,6 +164,7 @@ def main():
     season_file = next((entry["file"] for entry in index["seasons"] if entry["id"] == season_id), None)
     if season_file is None:
         parser.error(f"Season {season_id!r} is not listed in {args.season_index}.")
+    win_chances_path = args.win_chances or DEFAULT_WIN_CHANCES_DIR / f"{season_id}.json"
 
     season_path = args.season_index.parent / season_file
     season = json.loads(season_path.read_text(encoding="utf-8"))
@@ -209,9 +210,17 @@ def main():
         for name, count in zip(participants, counts)
     }
     tie_chance = round(ties / denominator * 100, 2)
-    win_chances = json.loads(args.win_chances.read_text(encoding="utf-8"))
-    season_data = win_chances.setdefault("seasons", {}).setdefault(season_id, {})
-    checkpoints = season_data.setdefault("checkpoints", [])
+    if win_chances_path.exists():
+        win_chances = json.loads(win_chances_path.read_text(encoding="utf-8"))
+        if win_chances.get("id") != season_id:
+            raise ValueError(f"Win-chance file {win_chances_path} does not match season ID {season_id!r}.")
+        checkpoints = win_chances.get("checkpoints")
+        if not isinstance(checkpoints, list):
+            raise ValueError(f"Win-chance file {win_chances_path} must contain a checkpoints list.")
+    else:
+        win_chances = {"id": season_id, "checkpoints": []}
+        checkpoints = win_chances["checkpoints"]
+
     checkpoints[:] = [
         checkpoint for checkpoint in checkpoints
         if int(checkpoint["beforeGame"]) != before_game
@@ -222,12 +231,12 @@ def main():
         "tieChance": tie_chance,
     })
     checkpoints.sort(key=lambda checkpoint: int(checkpoint["beforeGame"]))
-    args.win_chances.write_text(
+    win_chances_path.write_text(
         json.dumps(win_chances, ensure_ascii=False, indent=2) + "\n",
         encoding="utf-8",
     )
 
-    print(f"Updated {args.win_chances} with {method} chances before game {before_game}.")
+    print(f"Updated {win_chances_path} with {method} chances before game {before_game}.")
     if method == "exact":
         print(f"Evaluated all {denominator:,} possible outcomes.")
     else:

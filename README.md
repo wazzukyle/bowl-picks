@@ -2,7 +2,7 @@
 
 A static, responsive dashboard for the family bowl-picks pool. The season selector includes available results for 2016–17, 2021–22 through 2025–26, plus 2026–27 results through the San Juan Bowl, which is the default. Older workbooks without individual game picks show their available standings and matchups.
 
-The [win-chances page](./win-chances.html) shows each participant’s chance of winning the season at each game checkpoint. Entries are rows in alphabetical order; game columns run from latest to earliest, and each value is for the moment just before that game, based on outcomes of earlier games. The 2025–26 workbook supplies values for checkpoints from 31 games remaining down to 1; other seasons remain blank until values are added to `win-chances.json`. Each game column has its own color scale, from red for its lowest chance to green for its highest.
+The [win-chances page](./win-chances.html) shows each participant’s chance of winning the season at each game checkpoint. Entries are rows in alphabetical order; game columns run from latest to earliest, and each value is for the moment just before that game, based on outcomes of earlier games. The main dashboard also shows each entry’s chance before the next unplayed game and the chance of a tie when available. Each season has its own JSON file in [`win-chances/`](./win-chances/); the 2025–26 file preserves the existing checkpoints, while the 2026–27 file contains the current results. Each game column has its own color scale, from red for its lowest chance to green for its highest.
 
 The dashboard’s **Points chart** tab compares each entry’s points won with its remaining possible points and eliminated points. Bars use the season’s total point pool as their scale (990 points for a 44-game season).
 
@@ -12,30 +12,27 @@ The site is browse-only. It does not edit picks, change results, or sync visitor
 
 ## Simulation data format
 
-The script writes percentages to `win-chances.json`. Each checkpoint identifies the next game by its `beforeGame` number and maps each participant’s name to their chance of winning the season at that point. Each value is a percentage from 0 to 100, based on results already recorded and outcomes still possible.
+The script writes percentages to a season-specific file such as `win-chances/2026-27.json`. Each file contains its season ID and a list of checkpoints. A checkpoint identifies the next game by its `beforeGame` number and maps each participant’s name to their chance of winning the season at that point. Each value is a percentage from 0 to 100, based on results already recorded and outcomes still possible.
 
 ```json
 {
-  "seasons": {
-    "2026-27": {
-      "checkpoints": [
-        {
-          "beforeGame": 1,
-          "entries": {
-            "Alice": 58.2,
-            "Bob": 14.6
-          },
-          "tieChance": 27.2
-        }
-      ]
+  "id": "2026-27",
+  "checkpoints": [
+    {
+      "beforeGame": 1,
+      "entries": {
+        "Alice": 58.2,
+        "Bob": 14.6
+      },
+      "tieChance": 27.2
     }
-  }
+  ]
 }
 ```
 
 Only provide values actually produced by the simulation. Missing participant values or checkpoints appear as blank cells.
 
-To calculate chances for the current state of a season, run `python3 scripts/calculate_win_chances.py`. The script finds the next unplayed game, benchmarks both methods, then prompts you to choose Monte Carlo simulation or exact enumeration; the prompt includes estimated runtimes. Monte Carlo uses 100,000 trials by default and can be adjusted with `--simulations`. Exact enumeration checks every combination of remaining game winners and can take an impractical amount of time when many games remain. Both methods assume each team is equally likely to win. If multiple entries finish with the most points in an outcome, each is counted as having the most points; `tieChance` is the chance that the top score is shared by multiple entries. Older checkpoints without `tieChance` show a blank in the Tie column. The selected result replaces that season’s checkpoint for the next unplayed game in `win-chances.json`, leaving other checkpoints and seasons intact.
+To calculate chances for the current state of a season, run `python3 scripts/calculate_win_chances.py`. The script finds the next unplayed game, benchmarks both methods, then prompts you to choose Monte Carlo simulation or exact enumeration; the prompt includes estimated runtimes. Monte Carlo uses 100,000 trials by default and can be adjusted with `--simulations`. Exact enumeration checks every combination of remaining game winners and can take an impractical amount of time when many games remain. Both methods assume each team is equally likely to win. If multiple entries finish with the most points in an outcome, each is counted as having the most points; `tieChance` is the chance that the top score is shared by multiple entries. Older checkpoints without `tieChance` show a blank in the Tie row. The selected result replaces that season’s checkpoint for the next unplayed game in `win-chances/<season-id>.json`.
 
 ## 2026–27 one-page picks table
 
@@ -59,7 +56,7 @@ The [Google Forms generator](./create-2026-27-picks-form.gs) can create a separa
 
 ## Publishing
 
-GitHub Pages serves the site from the root of the `main` branch at <https://wazzukyle.github.io/bowl-picks/>. To update the published site, update a season file in [`bowl-data/`](./bowl-data/) or `win-chances.json`, then commit and push the changes. The season workbooks are archived in [`results/`](./results/) and are publicly downloadable from this repository.
+GitHub Pages serves the site from the root of the `main` branch at <https://wazzukyle.github.io/bowl-picks/>. To update the published site, update a season file in [`bowl-data/`](./bowl-data/) or [`win-chances/`](./win-chances/), then commit and push the changes. The season workbooks are archived in [`results/`](./results/) and are publicly downloadable from this repository.
 
 ## Updating game results from GitHub
 

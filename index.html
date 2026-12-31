@@ -709,6 +709,7 @@
       };
       let seasons;
       let season;
+      let winChances;
 
       function escapeHtml(value) {
         return String(value ?? "").replace(/[&<>"']/g, (character) => ({
@@ -737,6 +738,21 @@
 
       function gamesPlayed() {
         return season.games.filter((game) => game.teams.includes(game.winner)).length;
+      }
+
+      function currentWinChanceCheckpoint() {
+        const nextGame = season.games.find((game) => !game.teams.includes(game.winner));
+        return nextGame
+          ? winChances[season.id]?.checkpoints.find((checkpoint) => Number(checkpoint.beforeGame) === nextGame.number)
+          : null;
+      }
+
+      function winChanceColumnLabel(participants) {
+        const checkpoint = currentWinChanceCheckpoint();
+        if (checkpoint) return `Win chance · before game ${checkpoint.beforeGame}`;
+        return participants.some((participant) => participant.winChance != null)
+          ? "Win chance · 1 game left"
+          : "Win chance";
       }
 
       function leadersFor(participants, column) {
@@ -791,9 +807,11 @@
       function scoredParticipants() {
         const recordedGames = season.games.filter((game) => game.teams.includes(game.winner));
         if (!season.hasPickSheets) return rankParticipants(season.participants);
+        const checkpoint = currentWinChanceCheckpoint();
 
         const participants = season.participants.map((participant) => ({
           ...participant,
+          winChance: checkpoint?.entries?.[participant.name] ?? participant.winChanceWithOneGameLeft,
           pointsWon: recordedGames.length ? 0 : participant.pointsWon,
           correctPicks: recordedGames.length ? 0 : participant.correctPicks,
           pointsPossible: 0
@@ -825,6 +843,7 @@
         const correctPickLeaders = leadersFor(participants, "correctPicks");
         const playedGames = gamesPlayed();
         const nextGame = season.games.find((game) => !game.teams.includes(game.winner));
+        const checkpoint = currentWinChanceCheckpoint();
         stats.innerHTML = `
           <article class="stat"><span class="stat-label">${leaderLabel("Points won", pointsWonLeaders)}</span><strong class="stat-value leaders">${pointsWonLeaders.length
             ? `${pointsWonLeaders.map((participant) => escapeHtml(participant.name)).join(", ")} <small>· ${formatNumber(pointsWonLeaders[0].pointsWon)} pts</small>`
@@ -836,7 +855,7 @@
             ? `${correctPickLeaders.map((participant) => escapeHtml(participant.name)).join(", ")} <small>· ${formatNumber(correctPickLeaders[0].correctPicks)} of ${formatNumber(playedGames)}</small>`
             : "Awaiting games"}</strong></article>
           <article class="stat"><span class="stat-label">Next up</span><strong class="stat-value next-game">${nextGame
-            ? `${escapeHtml(nextGame.bowl)} <small>${nextGame.teams.map(escapeHtml).join(" vs ")}</small>`
+            ? `${escapeHtml(nextGame.bowl)} <small>${nextGame.teams.map(escapeHtml).join(" vs ")}</small>${checkpoint?.tieChance == null ? "" : `<small>Chance of a tie before game ${checkpoint.beforeGame}: ${formatChance(checkpoint.tieChance)}</small>`}`
             : "Season complete"}</strong></article>
         `;
         const recordedGames = season.games.filter((game) => game.teams.includes(game.winner));
@@ -866,7 +885,7 @@
         const sortedParticipants = [...participants].sort((a, b) => {
           return compareNumericValues(a[column], b[column], direction) || compareByTiebreakers(a, b);
         });
-        const hasWinChance = participants.some((participant) => participant.winChanceWithOneGameLeft != null);
+        const hasWinChance = participants.some((participant) => participant.winChance != null);
         const description = !season.hasResults
           ? "Standings will update as games are played."
           : season.hasPickSheets
@@ -884,7 +903,7 @@
               <thead><tr>
                 ${sortableHeader("Rank", "rank")}<th scope="col">Entry</th>${sortableHeader("Points won", "pointsWon")}
                 ${sortableHeader("Points possible", "pointsPossible")}${sortableHeader("Correct picks", "correctPicks")}
-                ${sortableHeader(hasWinChance ? "Win chance · 1 game left" : "Win chance", "winChanceWithOneGameLeft")}
+                ${sortableHeader(winChanceColumnLabel(participants), "winChance")}
                 ${season.hasPickSheets ? '<th scope="col"><span class="visually-hidden">Pick sheet</span></th>' : ""}
               </tr></thead>
               <tbody>
@@ -895,7 +914,7 @@
                     <td class="number strong">${formatOptionalNumber(participant.pointsWon)}</td>
                     <td class="number">${formatOptionalNumber(participant.pointsPossible)}</td>
                     <td class="number">${formatOptionalNumber(participant.correctPicks)} / ${formatNumber(gamesPlayed())}</td>
-                    <td class="number chance">${formatChance(participant.winChanceWithOneGameLeft)}</td>
+                    <td class="number chance">${formatChance(participant.winChance)}</td>
                     ${season.hasPickSheets ? `<td><button class="action-link" type="button" data-open-picks="${escapeHtml(participant.name)}">View picks →</button></td>` : ""}
                   </tr>
                 `).join("")}
@@ -1038,7 +1057,8 @@
             <div class="empty-state">The archived standings and matchups are available, but this workbook does not contain individual pick sheets.</div>
           `;
         }
-        const participant = scoredParticipants().find((entry) => entry.name === state.person);
+        const participants = scoredParticipants();
+        const participant = participants.find((entry) => entry.name === state.person);
         const gameRows = season.games.map((game) => {
           const pick = game.picks[participant.name];
           const winnerRecorded = game.teams.includes(game.winner);
@@ -1075,7 +1095,7 @@
             <div class="profile-numbers">
               <div><span>Points won</span><strong>${formatOptionalNumber(participant.pointsWon)}</strong></div>
               <div><span>Correct picks</span><strong>${formatOptionalNumber(participant.correctPicks)} / ${formatNumber(gamesPlayed())}</strong></div>
-              <div><span>${participant.rank == null ? "Win chance" : "Win chance · 1 left"}</span><strong>${formatChance(participant.winChanceWithOneGameLeft)}</strong></div>
+              <div><span>${winChanceColumnLabel(participants)}</span><strong>${formatChance(participant.winChance)}</strong></div>
             </div>
           </div>
           <div class="table-wrap">
@@ -1153,19 +1173,31 @@
         const indexResponse = await fetch("./bowl-data/index.json", { cache: "no-cache" });
         if (!indexResponse.ok) throw new Error(`Could not load season index (${indexResponse.status}).`);
         const index = await indexResponse.json();
-        const seasons = await Promise.all(index.seasons.map(async (entry) => {
-          const response = await fetch(`./bowl-data/${entry.file}`, { cache: "no-cache" });
-          if (!response.ok) throw new Error(`Could not load ${entry.id} season data (${response.status}).`);
-          const data = await response.json();
+        const seasonData = await Promise.all(index.seasons.map(async (entry) => {
+          const [seasonResponse, chancesResponse] = await Promise.all([
+            fetch(`./bowl-data/${entry.file}`, { cache: "no-cache" }),
+            fetch(`./win-chances/${encodeURIComponent(entry.id)}.json`, { cache: "no-cache" })
+          ]);
+          if (!seasonResponse.ok) throw new Error(`Could not load ${entry.id} season data (${seasonResponse.status}).`);
+          if (!chancesResponse.ok) throw new Error(`Could not load ${entry.id} win-chance data (${chancesResponse.status}).`);
+          const [data, chances] = await Promise.all([seasonResponse.json(), chancesResponse.json()]);
           if (data.id !== entry.id) throw new Error(`Season file ${entry.file} does not match its index entry.`);
-          return data;
+          if (chances.id !== entry.id || !Array.isArray(chances.checkpoints)) {
+            throw new Error(`Win-chance file for ${entry.id} has an invalid format.`);
+          }
+          return { data, chances };
         }));
-        return { defaultSeason: index.defaultSeason, seasons };
+        return {
+          defaultSeason: index.defaultSeason,
+          seasons: seasonData.map(({ data }) => data),
+          winChances: Object.fromEntries(seasonData.map(({ data, chances }) => [data.id, chances]))
+        };
       }
 
       loadBowlData()
         .then((data) => {
           seasons = data.seasons;
+          winChances = data.winChances;
           seasonSelect.innerHTML = seasons.map((entry) => `
             <option value="${escapeHtml(entry.id)}">${escapeHtml(entry.label)}</option>
           `).join("");

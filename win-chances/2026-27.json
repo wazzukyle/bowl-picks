@@ -1,0 +1,25 @@
+{
+  "id": "2026-27",
+  "checkpoints": [
+    {
+      "beforeGame": 33,
+      "entries": {
+        "David": 0.0,
+        "Asher": 0.2,
+        "Ryan": 0.0,
+        "Kyle": 5.0,
+        "Rudy": 3.39,
+        "Caleb": 0.0,
+        "Scot": 30.59,
+        "Ellen": 1.93,
+        "Rod": 53.17,
+        "Shaye": 0.0,
+        "Zale": 7.25,
+        "Preston": 0.0,
+        "Jacqui": 0.0,
+        "Alice": 0.0
+      },
+      "tieChance": 1.54
+    }
+  ]
+}
