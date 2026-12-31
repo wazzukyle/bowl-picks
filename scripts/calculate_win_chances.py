@@ -105,6 +105,60 @@ def monte_carlo_counts(base_scores, game_options, simulations, seed):
     return counts, ties
 
 
+def scores_after_outcome(base_scores, increments):
+    return [score + points for score, points in zip(base_scores, increments)]
+
+
+def rooting_recommendations(participants, base_scores, remaining_games, method, simulations, seed):
+    next_game, next_increments = remaining_games[0]
+    future_options = [increments for _, increments in remaining_games[1:]]
+    conditional_counts = []
+
+    for increments in next_increments:
+        scenario_scores = scores_after_outcome(base_scores, increments)
+        if method == "exact":
+            counts, _, denominator = exact_counts(scenario_scores, future_options)
+        else:
+            counts, _ = monte_carlo_counts(scenario_scores, future_options, simulations, seed)
+            denominator = simulations
+        conditional_counts.append((counts, denominator))
+
+    recommendations = {}
+    for participant_index, name in enumerate(participants):
+        first_count = conditional_counts[0][0][participant_index]
+        second_count = conditional_counts[1][0][participant_index]
+        pick = next_game.get("picks", {}).get(name, {})
+        if first_count > second_count:
+            recommended_team = next_game["teams"][0]
+            reason = "win-chance"
+        elif second_count > first_count:
+            recommended_team = next_game["teams"][1]
+            reason = "win-chance"
+        else:
+            recommended_team = pick.get("team") if pick.get("team") in next_game["teams"] else None
+            reason = "points" if recommended_team else "no-pick"
+
+        pick_points = pick.get("points")
+        points_if_win = (
+            pick_points
+            if recommended_team == pick.get("team")
+            and isinstance(pick_points, (int, float))
+            and not isinstance(pick_points, bool)
+            and math.isfinite(pick_points)
+            else 0
+        )
+        recommendations[name] = {
+            "team": recommended_team,
+            "reason": reason,
+            "winChances": {
+                team: round(counts[participant_index] / denominator * 100, 2)
+                for team, (counts, denominator) in zip(next_game["teams"], conditional_counts)
+            },
+            "pointsIfWin": points_if_win,
+        }
+    return recommendations
+
+
 def format_duration(seconds):
     if seconds < 1:
         return f"less than 1 second ({seconds:.2f}s)"
@@ -124,8 +178,14 @@ def estimate_duration(work, benchmark_work, benchmark_seconds):
 
 
 def prompt_for_method(monte_carlo_estimate, exact_estimate, simulations, outcomes):
-    print(f"Monte Carlo: {simulations:,} trials, estimated {format_duration(monte_carlo_estimate)}")
-    print(f"Exact:       {outcomes:,} outcomes, estimated {format_duration(exact_estimate)}")
+    print(
+        f"Monte Carlo: {simulations:,} overall trials plus {simulations:,} for each next-game outcome "
+        f"({simulations * 3:,} total), estimated {format_duration(monte_carlo_estimate)}"
+    )
+    print(
+        f"Exact:       {outcomes:,} overall outcomes plus {outcomes // 2:,} for each next-game outcome "
+        f"({outcomes * 2:,} total), estimated {format_duration(exact_estimate)}"
+    )
     while True:
         choice = input("Choose a method: [m]onte Carlo, [e]xact, or [q]uit: ").strip().lower()
         if choice in ("m", "monte carlo"):
@@ -174,6 +234,7 @@ def main():
         raise ValueError(f"Individual picks are not available for season {season_id}.")
 
     participants, base_scores, remaining = build_problem(season)
+    remaining.sort(key=lambda item: item[0]["number"])
     game_options = [increments for _, increments in remaining]
     before_game = min(game["number"] for game, _ in remaining)
     outcomes = 1 << len(remaining)
@@ -185,16 +246,30 @@ def main():
     benchmark_trials = min(BENCHMARK_TRIALS, args.simulations)
     started = time.perf_counter()
     monte_carlo_counts(base_scores, game_options, benchmark_trials, args.seed)
-    monte_carlo_rate = time.perf_counter() - started
+    future_options = game_options[1:]
+    for increments in game_options[0]:
+        scenario_scores = scores_after_outcome(base_scores, increments)
+        monte_carlo_counts(scenario_scores, future_options, benchmark_trials, args.seed)
+    monte_carlo_benchmark = time.perf_counter() - started
     monte_carlo_estimate = estimate_duration(
-        args.simulations, benchmark_trials, monte_carlo_rate
+        args.simulations, benchmark_trials, monte_carlo_benchmark
     )
 
     benchmark_outcomes = min(BENCHMARK_OUTCOMES, outcomes)
     started = time.perf_counter()
     exact_counts(base_scores, game_options, benchmark_outcomes)
-    exact_rate = time.perf_counter() - started
-    exact_estimate = estimate_duration(outcomes, benchmark_outcomes, exact_rate)
+    exact_overall_benchmark = time.perf_counter() - started
+    branch_outcomes = outcomes // 2
+    benchmark_branch_outcomes = min(BENCHMARK_OUTCOMES, branch_outcomes)
+    started = time.perf_counter()
+    for increments in game_options[0]:
+        scenario_scores = scores_after_outcome(base_scores, increments)
+        exact_counts(scenario_scores, future_options, benchmark_branch_outcomes)
+    exact_branch_benchmark = time.perf_counter() - started
+    exact_estimate = (
+        exact_overall_benchmark * outcomes / benchmark_outcomes
+        + exact_branch_benchmark * branch_outcomes / benchmark_branch_outcomes
+    )
 
     method = args.method or prompt_for_method(
         monte_carlo_estimate, exact_estimate, args.simulations, outcomes
@@ -210,6 +285,9 @@ def main():
         for name, count in zip(participants, counts)
     }
     tie_chance = round(ties / denominator * 100, 2)
+    recommendations = rooting_recommendations(
+        participants, base_scores, remaining, method, args.simulations, args.seed
+    )
     if win_chances_path.exists():
         win_chances = json.loads(win_chances_path.read_text(encoding="utf-8"))
         if win_chances.get("id") != season_id:
@@ -231,12 +309,16 @@ def main():
         "tieChance": tie_chance,
     })
     checkpoints.sort(key=lambda checkpoint: int(checkpoint["beforeGame"]))
+    win_chances["rootingGuide"] = {
+        "beforeGame": before_game,
+        "entries": recommendations,
+    }
     win_chances_path.write_text(
         json.dumps(win_chances, ensure_ascii=False, indent=2) + "\n",
         encoding="utf-8",
     )
 
-    print(f"Updated {win_chances_path} with {method} chances before game {before_game}.")
+    print(f"Updated {win_chances_path} with {method} chances and rooting recommendations before game {before_game}.")
     if method == "exact":
         print(f"Evaluated all {denominator:,} possible outcomes.")
     else:

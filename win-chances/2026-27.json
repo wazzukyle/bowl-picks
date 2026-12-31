@@ -21,5 +21,136 @@
       },
       "tieChance": 1.54
     }
-  ]
+  ],
+  "rootingGuide": {
+    "beforeGame": 33,
+    "entries": {
+      "David": {
+        "team": "Utah Utes",
+        "reason": "points",
+        "winChances": {
+          "Texas Tech/Miami (FL)": 0.0,
+          "Utah Utes": 0.0
+        },
+        "pointsIfWin": 17
+      },
+      "Asher": {
+        "team": "Utah Utes",
+        "reason": "win-chance",
+        "winChances": {
+          "Texas Tech/Miami (FL)": 0.0,
+          "Utah Utes": 0.39
+        },
+        "pointsIfWin": 36
+      },
+      "Ryan": {
+        "team": "Utah Utes",
+        "reason": "points",
+        "winChances": {
+          "Texas Tech/Miami (FL)": 0.0,
+          "Utah Utes": 0.0
+        },
+        "pointsIfWin": 21
+      },
+      "Kyle": {
+        "team": "Utah Utes",
+        "reason": "win-chance",
+        "winChances": {
+          "Texas Tech/Miami (FL)": 2.44,
+          "Utah Utes": 7.57
+        },
+        "pointsIfWin": 15
+      },
+      "Rudy": {
+        "team": "Texas Tech/Miami (FL)",
+        "reason": "win-chance",
+        "winChances": {
+          "Texas Tech/Miami (FL)": 4.69,
+          "Utah Utes": 2.1
+        },
+        "pointsIfWin": 14
+      },
+      "Caleb": {
+        "team": "Utah Utes",
+        "reason": "points",
+        "winChances": {
+          "Texas Tech/Miami (FL)": 0.0,
+          "Utah Utes": 0.0
+        },
+        "pointsIfWin": 14
+      },
+      "Scot": {
+        "team": "Texas Tech/Miami (FL)",
+        "reason": "win-chance",
+        "winChances": {
+          "Texas Tech/Miami (FL)": 53.52,
+          "Utah Utes": 7.67
+        },
+        "pointsIfWin": 32
+      },
+      "Ellen": {
+        "team": "Utah Utes",
+        "reason": "win-chance",
+        "winChances": {
+          "Texas Tech/Miami (FL)": 0.0,
+          "Utah Utes": 3.86
+        },
+        "pointsIfWin": 35
+      },
+      "Rod": {
+        "team": "Utah Utes",
+        "reason": "win-chance",
+        "winChances": {
+          "Texas Tech/Miami (FL)": 30.57,
+          "Utah Utes": 75.78
+        },
+        "pointsIfWin": 25
+      },
+      "Shaye": {
+        "team": "Utah Utes",
+        "reason": "points",
+        "winChances": {
+          "Texas Tech/Miami (FL)": 0.0,
+          "Utah Utes": 0.0
+        },
+        "pointsIfWin": 29
+      },
+      "Zale": {
+        "team": "Texas Tech/Miami (FL)",
+        "reason": "win-chance",
+        "winChances": {
+          "Texas Tech/Miami (FL)": 10.11,
+          "Utah Utes": 4.39
+        },
+        "pointsIfWin": 16
+      },
+      "Preston": {
+        "team": "Utah Utes",
+        "reason": "points",
+        "winChances": {
+          "Texas Tech/Miami (FL)": 0.0,
+          "Utah Utes": 0.0
+        },
+        "pointsIfWin": 33
+      },
+      "Jacqui": {
+        "team": "Texas Tech/Miami (FL)",
+        "reason": "points",
+        "winChances": {
+          "Texas Tech/Miami (FL)": 0.0,
+          "Utah Utes": 0.0
+        },
+        "pointsIfWin": 20
+      },
+      "Alice": {
+        "team": "Utah Utes",
+        "reason": "points",
+        "winChances": {
+          "Texas Tech/Miami (FL)": 0.0,
+          "Utah Utes": 0.0
+        },
+        "pointsIfWin": 41
+      }
+    }
+  }
 }

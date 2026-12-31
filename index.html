@@ -688,6 +688,7 @@
       <nav class="tabs" role="tablist" aria-label="Bowl picks sections">
         <button class="tab" id="tab-standings" type="button" role="tab" aria-selected="true" aria-controls="view" data-tab="standings">Standings</button>
         <button class="tab" id="tab-points" type="button" role="tab" aria-selected="false" aria-controls="view" data-tab="points">Points chart</button>
+        <button class="tab" id="tab-rooting" type="button" role="tab" aria-selected="false" aria-controls="view" data-tab="rooting">Rooting guide</button>
         <button class="tab" id="tab-games" type="button" role="tab" aria-selected="false" aria-controls="view" data-tab="games">Games &amp; results</button>
         <button class="tab" id="tab-picks" type="button" role="tab" aria-selected="false" aria-controls="view" data-tab="picks">Pick sheets</button>
       </nav>
@@ -996,6 +997,80 @@
         return `<span class="status-pill ${correct ? "" : "miss"}">${correct ? "Correct" : "Missed"}</span>`;
       }
 
+      function rootingView() {
+        if (!season.hasPickSheets) {
+          return `
+            <div class="section-heading">
+              <div><h2>Rooting guide</h2><p>Entry-level pick details are not available for this season.</p></div>
+            </div>
+            <div class="empty-state">This season’s archive does not include individual game picks.</div>
+          `;
+        }
+
+        const nextGame = season.games.find((game) => !game.teams.includes(game.winner));
+        if (!nextGame) {
+          return `
+            <div class="section-heading">
+              <div><h2>Rooting guide</h2><p>The season is complete.</p></div>
+            </div>
+            <div class="empty-state">There are no remaining games to root for.</div>
+          `;
+        }
+
+        const guide = winChances[season.id]?.rootingGuide;
+        if (Number(guide?.beforeGame) !== nextGame.number || !guide.entries) {
+          return `
+            <div class="section-heading">
+              <div>
+                <h2>Rooting guide</h2>
+                <p>Recommendations for the next game are not available yet.</p>
+              </div>
+            </div>
+            <div class="empty-state">Run <code>python3 scripts/calculate_win_chances.py</code> to calculate recommendations for the current next game.</div>
+          `;
+        }
+
+        const participants = [...season.participants].sort((a, b) => {
+          return a.name.localeCompare(b.name, "en", { sensitivity: "base" });
+        });
+        return `
+          <div class="section-heading">
+            <div>
+              <h2>Rooting guide</h2>
+              <p>For ${escapeHtml(nextGame.bowl)} (game ${nextGame.number}), root for the outcome that gives your entry the best chance of finishing with the most points. If both outcomes give the same chance, the guide favors your pick for its points.</p>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Entry</th>
+                  <th scope="col">${escapeHtml(nextGame.teams[0])} vs ${escapeHtml(nextGame.teams[1])}</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${participants.map((participant) => {
+                  const recommendation = guide.entries[participant.name];
+                  if (!recommendation?.team) {
+                    return `<tr><td><span class="strong">${escapeHtml(participant.name)}</span></td><td>No pick available</td></tr>`;
+                  }
+                  const otherTeam = nextGame.teams.find((team) => team !== recommendation.team);
+                  const explanation = recommendation.reason === "win-chance"
+                    ? `Higher win chance: ${formatChance(recommendation.winChances[recommendation.team])} vs ${formatChance(recommendation.winChances[otherTeam])}.`
+                    : `Win chance is equal either way; your pick can earn ${formatNumber(recommendation.pointsIfWin)} point${recommendation.pointsIfWin === 1 ? "" : "s"}.`;
+                  return `
+                    <tr>
+                      <td><span class="strong">${escapeHtml(participant.name)}</span></td>
+                      <td><span class="strong">${escapeHtml(recommendation.team)}</span><span class="pick-team">${explanation}</span></td>
+                    </tr>
+                  `;
+                }).join("")}
+              </tbody>
+            </table>
+          </div>
+        `;
+      }
+
       function gamesView() {
         return `
           <div class="section-heading">
@@ -1118,6 +1193,8 @@
           view.innerHTML = standingsView();
         } else if (state.tab === "points") {
           view.innerHTML = pointsChartView();
+        } else if (state.tab === "rooting") {
+          view.innerHTML = rootingView();
         } else if (state.tab === "games") {
           view.innerHTML = gamesView();
         } else {

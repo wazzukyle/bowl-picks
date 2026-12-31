@@ -1,6 +1,6 @@
 import unittest
 
-from scripts.calculate_win_chances import build_problem, exact_counts
+from scripts.calculate_win_chances import build_problem, exact_counts, rooting_recommendations
 
 
 class CalculateWinChancesTests(unittest.TestCase):
@@ -60,6 +60,64 @@ class CalculateWinChancesTests(unittest.TestCase):
         self.assertEqual(counts, [3, 3])
         self.assertEqual(ties, 2)
         self.assertEqual(outcomes, 4)
+
+    def test_rooting_recommendations_prioritize_improved_win_chance(self):
+        participants = ["Alice", "Bob"]
+        game = {
+            "number": 1,
+            "teams": ["A", "B"],
+            "picks": {
+                "Alice": {"team": "A", "points": 5},
+                "Bob": {"team": "A", "points": 20},
+            },
+        }
+        remaining = [(game, [[5, 20], [0, 0]])]
+
+        recommendations = rooting_recommendations(
+            participants, [100, 90], remaining, "exact", 10, 2026
+        )
+
+        self.assertEqual(recommendations["Alice"]["team"], "B")
+        self.assertEqual(recommendations["Bob"]["team"], "A")
+        self.assertEqual(recommendations["Alice"]["reason"], "win-chance")
+
+    def test_rooting_recommendations_support_monte_carlo(self):
+        participants = ["Alice", "Bob"]
+        game = {
+            "number": 1,
+            "teams": ["A", "B"],
+            "picks": {
+                "Alice": {"team": "A", "points": 5},
+                "Bob": {"team": "A", "points": 20},
+            },
+        }
+        remaining = [(game, [[5, 20], [0, 0]])]
+
+        recommendations = rooting_recommendations(
+            participants, [100, 90], remaining, "monte-carlo", 10, 2026
+        )
+
+        self.assertEqual(recommendations["Alice"]["team"], "B")
+
+    def test_rooting_recommendations_use_pick_when_win_chances_are_equal(self):
+        participants = ["Alice", "Bob"]
+        game = {
+            "number": 1,
+            "teams": ["A", "B"],
+            "picks": {
+                "Alice": {"team": "A", "points": 9},
+                "Bob": {"team": "A", "points": 2},
+            },
+        }
+        remaining = [(game, [[9, 2], [0, 0]])]
+
+        recommendations = rooting_recommendations(
+            participants, [10, 0], remaining, "exact", 10, 2026
+        )
+
+        self.assertEqual(recommendations["Alice"]["team"], "A")
+        self.assertEqual(recommendations["Alice"]["reason"], "points")
+        self.assertEqual(recommendations["Alice"]["pointsIfWin"], 9)
 
     def test_completed_games_contribute_to_existing_points(self):
         season = {
