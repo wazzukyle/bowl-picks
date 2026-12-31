@@ -60,136 +60,156 @@
         "Alice": 0.0
       },
       "tieChance": 1.17
+    },
+    {
+      "beforeGame": 36,
+      "entries": {
+        "David": 0.0,
+        "Asher": 0.0,
+        "Ryan": 0.0,
+        "Kyle": 6.84,
+        "Rudy": 0.0,
+        "Caleb": 0.0,
+        "Scot": 3.52,
+        "Ellen": 2.54,
+        "Rod": 85.16,
+        "Shaye": 0.0,
+        "Zale": 3.12,
+        "Preston": 0.0,
+        "Jacqui": 0.0,
+        "Alice": 0.0
+      },
+      "tieChance": 1.17
     }
   ],
   "rootingGuide": {
-    "beforeGame": 35,
+    "beforeGame": 36,
     "entries": {
       "David": {
-        "team": "UCLA Bruins",
+        "team": "Southern California Trojans",
         "reason": "points",
         "winChances": {
-          "Southern Methodist Mustangs": 0.0,
-          "UCLA Bruins": 0.0
+          "Southern California Trojans": 0.0,
+          "Mississippi Rebels": 0.0
         },
-        "pointsIfWin": 26
+        "pointsIfWin": 6
       },
       "Asher": {
-        "team": "UCLA Bruins",
+        "team": "Southern California Trojans",
         "reason": "points",
         "winChances": {
-          "Southern Methodist Mustangs": 0.0,
-          "UCLA Bruins": 0.0
+          "Southern California Trojans": 0.0,
+          "Mississippi Rebels": 0.0
         },
-        "pointsIfWin": 20
+        "pointsIfWin": 40
       },
       "Ryan": {
-        "team": "UCLA Bruins",
+        "team": "Southern California Trojans",
         "reason": "points",
         "winChances": {
-          "Southern Methodist Mustangs": 0.0,
-          "UCLA Bruins": 0.0
+          "Southern California Trojans": 0.0,
+          "Mississippi Rebels": 0.0
         },
-        "pointsIfWin": 26
+        "pointsIfWin": 27
       },
       "Kyle": {
-        "team": "UCLA Bruins",
+        "team": "Mississippi Rebels",
         "reason": "win-chance",
         "winChances": {
-          "Southern Methodist Mustangs": 2.54,
-          "UCLA Bruins": 6.84
-        },
-        "pointsIfWin": 23
-      },
-      "Rudy": {
-        "team": "Southern Methodist Mustangs",
-        "reason": "win-chance",
-        "winChances": {
-          "Southern Methodist Mustangs": 1.17,
-          "UCLA Bruins": 0.0
-        },
-        "pointsIfWin": 15
-      },
-      "Caleb": {
-        "team": "UCLA Bruins",
-        "reason": "points",
-        "winChances": {
-          "Southern Methodist Mustangs": 0.0,
-          "UCLA Bruins": 0.0
-        },
-        "pointsIfWin": 29
-      },
-      "Scot": {
-        "team": "UCLA Bruins",
-        "reason": "win-chance",
-        "winChances": {
-          "Southern Methodist Mustangs": 1.95,
-          "UCLA Bruins": 3.52
-        },
-        "pointsIfWin": 21
-      },
-      "Ellen": {
-        "team": "UCLA Bruins",
-        "reason": "win-chance",
-        "winChances": {
-          "Southern Methodist Mustangs": 0.39,
-          "UCLA Bruins": 2.54
-        },
-        "pointsIfWin": 32
-      },
-      "Rod": {
-        "team": "Southern Methodist Mustangs",
-        "reason": "win-chance",
-        "winChances": {
-          "Southern Methodist Mustangs": 95.12,
-          "UCLA Bruins": 85.16
+          "Southern California Trojans": 4.3,
+          "Mississippi Rebels": 9.38
         },
         "pointsIfWin": 0
       },
-      "Shaye": {
-        "team": "UCLA Bruins",
+      "Rudy": {
+        "team": "Southern California Trojans",
         "reason": "points",
         "winChances": {
-          "Southern Methodist Mustangs": 0.0,
-          "UCLA Bruins": 0.0
+          "Southern California Trojans": 0.0,
+          "Mississippi Rebels": 0.0
         },
-        "pointsIfWin": 2
+        "pointsIfWin": 16
       },
-      "Zale": {
-        "team": "UCLA Bruins",
+      "Caleb": {
+        "team": "Southern California Trojans",
+        "reason": "points",
+        "winChances": {
+          "Southern California Trojans": 0.0,
+          "Mississippi Rebels": 0.0
+        },
+        "pointsIfWin": 10
+      },
+      "Scot": {
+        "team": "Southern California Trojans",
         "reason": "win-chance",
         "winChances": {
-          "Southern Methodist Mustangs": 0.0,
-          "UCLA Bruins": 3.12
+          "Southern California Trojans": 5.08,
+          "Mississippi Rebels": 1.95
         },
-        "pointsIfWin": 37
+        "pointsIfWin": 20
       },
-      "Preston": {
-        "team": "UCLA Bruins",
-        "reason": "points",
+      "Ellen": {
+        "team": "Southern California Trojans",
+        "reason": "win-chance",
         "winChances": {
-          "Southern Methodist Mustangs": 0.0,
-          "UCLA Bruins": 0.0
-        },
-        "pointsIfWin": 42
-      },
-      "Jacqui": {
-        "team": "UCLA Bruins",
-        "reason": "points",
-        "winChances": {
-          "Southern Methodist Mustangs": 0.0,
-          "UCLA Bruins": 0.0
+          "Southern California Trojans": 3.12,
+          "Mississippi Rebels": 1.95
         },
         "pointsIfWin": 21
       },
-      "Alice": {
-        "team": "UCLA Bruins",
+      "Rod": {
+        "team": "Southern California Trojans",
+        "reason": "win-chance",
+        "winChances": {
+          "Southern California Trojans": 88.67,
+          "Mississippi Rebels": 81.64
+        },
+        "pointsIfWin": 10
+      },
+      "Shaye": {
+        "team": "Southern California Trojans",
         "reason": "points",
         "winChances": {
-          "Southern Methodist Mustangs": 0.0,
-          "UCLA Bruins": 0.0
+          "Southern California Trojans": 0.0,
+          "Mississippi Rebels": 0.0
         },
-        "pointsIfWin": 9
+        "pointsIfWin": 3
+      },
+      "Zale": {
+        "team": "Mississippi Rebels",
+        "reason": "win-chance",
+        "winChances": {
+          "Southern California Trojans": 0.0,
+          "Mississippi Rebels": 6.25
+        },
+        "pointsIfWin": 43
+      },
+      "Preston": {
+        "team": "Southern California Trojans",
+        "reason": "points",
+        "winChances": {
+          "Southern California Trojans": 0.0,
+          "Mississippi Rebels": 0.0
+        },
+        "pointsIfWin": 41
+      },
+      "Jacqui": {
+        "team": "Mississippi Rebels",
+        "reason": "points",
+        "winChances": {
+          "Southern California Trojans": 0.0,
+          "Mississippi Rebels": 0.0
+        },
+        "pointsIfWin": 41
+      },
+      "Alice": {
+        "team": "Mississippi Rebels",
+        "reason": "points",
+        "winChances": {
+          "Southern California Trojans": 0.0,
+          "Mississippi Rebels": 0.0
+        },
+        "pointsIfWin": 31
       }
     }
   }
