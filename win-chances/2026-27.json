@@ -80,136 +80,156 @@
         "Alice": 0.0
       },
       "tieChance": 1.17
+    },
+    {
+      "beforeGame": 37,
+      "entries": {
+        "David": 0.0,
+        "Asher": 0.0,
+        "Ryan": 0.0,
+        "Kyle": 9.38,
+        "Rudy": 0.0,
+        "Caleb": 0.0,
+        "Scot": 1.95,
+        "Ellen": 1.95,
+        "Rod": 81.64,
+        "Shaye": 0.0,
+        "Zale": 6.25,
+        "Preston": 0.0,
+        "Jacqui": 0.0,
+        "Alice": 0.0
+      },
+      "tieChance": 1.17
     }
   ],
   "rootingGuide": {
-    "beforeGame": 36,
+    "beforeGame": 37,
     "entries": {
       "David": {
-        "team": "Southern California Trojans",
+        "team": "Missouri Tigers",
         "reason": "points",
         "winChances": {
-          "Southern California Trojans": 0.0,
-          "Mississippi Rebels": 0.0
+          "Missouri Tigers": 0.0,
+          "Baylor Bears": 0.0
         },
-        "pointsIfWin": 6
+        "pointsIfWin": 34
       },
       "Asher": {
-        "team": "Southern California Trojans",
+        "team": "Missouri Tigers",
         "reason": "points",
         "winChances": {
-          "Southern California Trojans": 0.0,
-          "Mississippi Rebels": 0.0
+          "Missouri Tigers": 0.0,
+          "Baylor Bears": 0.0
         },
-        "pointsIfWin": 40
+        "pointsIfWin": 19
       },
       "Ryan": {
-        "team": "Southern California Trojans",
+        "team": "Baylor Bears",
         "reason": "points",
         "winChances": {
-          "Southern California Trojans": 0.0,
-          "Mississippi Rebels": 0.0
+          "Missouri Tigers": 0.0,
+          "Baylor Bears": 0.0
         },
-        "pointsIfWin": 27
+        "pointsIfWin": 28
       },
       "Kyle": {
-        "team": "Mississippi Rebels",
+        "team": "Baylor Bears",
         "reason": "win-chance",
         "winChances": {
-          "Southern California Trojans": 4.3,
-          "Mississippi Rebels": 9.38
+          "Missouri Tigers": 7.03,
+          "Baylor Bears": 11.72
         },
         "pointsIfWin": 0
       },
       "Rudy": {
-        "team": "Southern California Trojans",
+        "team": "Baylor Bears",
         "reason": "points",
         "winChances": {
-          "Southern California Trojans": 0.0,
-          "Mississippi Rebels": 0.0
+          "Missouri Tigers": 0.0,
+          "Baylor Bears": 0.0
         },
-        "pointsIfWin": 16
+        "pointsIfWin": 17
       },
       "Caleb": {
-        "team": "Southern California Trojans",
+        "team": "Missouri Tigers",
         "reason": "points",
         "winChances": {
-          "Southern California Trojans": 0.0,
-          "Mississippi Rebels": 0.0
+          "Missouri Tigers": 0.0,
+          "Baylor Bears": 0.0
         },
-        "pointsIfWin": 10
+        "pointsIfWin": 34
       },
       "Scot": {
-        "team": "Southern California Trojans",
+        "team": "Baylor Bears",
         "reason": "win-chance",
         "winChances": {
-          "Southern California Trojans": 5.08,
-          "Mississippi Rebels": 1.95
+          "Missouri Tigers": 0.78,
+          "Baylor Bears": 3.12
         },
-        "pointsIfWin": 20
+        "pointsIfWin": 0
       },
       "Ellen": {
-        "team": "Southern California Trojans",
+        "team": "Baylor Bears",
         "reason": "win-chance",
         "winChances": {
-          "Southern California Trojans": 3.12,
-          "Mississippi Rebels": 1.95
+          "Missouri Tigers": 0.78,
+          "Baylor Bears": 3.12
         },
-        "pointsIfWin": 21
+        "pointsIfWin": 0
       },
       "Rod": {
-        "team": "Southern California Trojans",
+        "team": "Missouri Tigers",
         "reason": "win-chance",
         "winChances": {
-          "Southern California Trojans": 88.67,
-          "Mississippi Rebels": 81.64
-        },
-        "pointsIfWin": 10
-      },
-      "Shaye": {
-        "team": "Southern California Trojans",
-        "reason": "points",
-        "winChances": {
-          "Southern California Trojans": 0.0,
-          "Mississippi Rebels": 0.0
-        },
-        "pointsIfWin": 3
-      },
-      "Zale": {
-        "team": "Mississippi Rebels",
-        "reason": "win-chance",
-        "winChances": {
-          "Southern California Trojans": 0.0,
-          "Mississippi Rebels": 6.25
-        },
-        "pointsIfWin": 43
-      },
-      "Preston": {
-        "team": "Southern California Trojans",
-        "reason": "points",
-        "winChances": {
-          "Southern California Trojans": 0.0,
-          "Mississippi Rebels": 0.0
-        },
-        "pointsIfWin": 41
-      },
-      "Jacqui": {
-        "team": "Mississippi Rebels",
-        "reason": "points",
-        "winChances": {
-          "Southern California Trojans": 0.0,
-          "Mississippi Rebels": 0.0
-        },
-        "pointsIfWin": 41
-      },
-      "Alice": {
-        "team": "Mississippi Rebels",
-        "reason": "points",
-        "winChances": {
-          "Southern California Trojans": 0.0,
-          "Mississippi Rebels": 0.0
+          "Missouri Tigers": 85.94,
+          "Baylor Bears": 77.34
         },
         "pointsIfWin": 31
+      },
+      "Shaye": {
+        "team": "Baylor Bears",
+        "reason": "points",
+        "winChances": {
+          "Missouri Tigers": 0.0,
+          "Baylor Bears": 0.0
+        },
+        "pointsIfWin": 8
+      },
+      "Zale": {
+        "team": "Missouri Tigers",
+        "reason": "points",
+        "winChances": {
+          "Missouri Tigers": 6.25,
+          "Baylor Bears": 6.25
+        },
+        "pointsIfWin": 31
+      },
+      "Preston": {
+        "team": "Baylor Bears",
+        "reason": "points",
+        "winChances": {
+          "Missouri Tigers": 0.0,
+          "Baylor Bears": 0.0
+        },
+        "pointsIfWin": 18
+      },
+      "Jacqui": {
+        "team": "Missouri Tigers",
+        "reason": "points",
+        "winChances": {
+          "Missouri Tigers": 0.0,
+          "Baylor Bears": 0.0
+        },
+        "pointsIfWin": 37
+      },
+      "Alice": {
+        "team": "Missouri Tigers",
+        "reason": "points",
+        "winChances": {
+          "Missouri Tigers": 0.0,
+          "Baylor Bears": 0.0
+        },
+        "pointsIfWin": 42
       }
     }
   }
