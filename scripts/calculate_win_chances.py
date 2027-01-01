@@ -177,17 +177,19 @@ def estimate_duration(work, benchmark_work, benchmark_seconds):
     return benchmark_seconds * work / benchmark_work
 
 
-def prompt_for_method(monte_carlo_estimate, exact_estimate, simulations, outcomes):
+def prompt_for_method(calculation, monte_carlo_estimate, exact_estimate, monte_carlo_work, exact_work):
     print(
-        f"Monte Carlo: {simulations:,} overall trials plus {simulations:,} for each next-game outcome "
-        f"({simulations * 3:,} total), estimated {format_duration(monte_carlo_estimate)}"
+        f"{calculation} - Monte Carlo: {monte_carlo_work:,} trials, "
+        f"estimated {format_duration(monte_carlo_estimate)}"
     )
     print(
-        f"Exact:       {outcomes:,} overall outcomes plus {outcomes // 2:,} for each next-game outcome "
-        f"({outcomes * 2:,} total), estimated {format_duration(exact_estimate)}"
+        f"{calculation} - Exact:       {exact_work:,} outcomes, "
+        f"estimated {format_duration(exact_estimate)}"
     )
     while True:
-        choice = input("Choose a method: [m]onte Carlo, [e]xact, or [q]uit: ").strip().lower()
+        choice = input(
+            f"Choose a method for {calculation}: [m]onte Carlo, [e]xact, or [q]uit: "
+        ).strip().lower()
         if choice in ("m", "monte carlo"):
             return "monte-carlo"
         if choice in ("e", "exact"):
@@ -197,13 +199,30 @@ def prompt_for_method(monte_carlo_estimate, exact_estimate, simulations, outcome
         print("Enter m, e, or q.")
 
 
+def select_calculation_methods(explicit_method, estimates):
+    if explicit_method:
+        return {calculation: explicit_method for calculation in estimates}
+    if all(details["exact_estimate"] <= 1 for details in estimates.values()):
+        return {calculation: "exact" for calculation in estimates}
+    return {
+        calculation: prompt_for_method(
+            calculation,
+            details["monte_carlo_estimate"],
+            details["exact_estimate"],
+            details["monte_carlo_work"],
+            details["exact_work"],
+        )
+        for calculation, details in estimates.items()
+    }
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--season", help="Season ID (defaults to the bowl-data index's default season).")
     parser.add_argument(
         "--method",
         choices=("monte-carlo", "exact"),
-        help="Skip the method prompt and use this calculation method.",
+        help="Skip prompts and use this method for both calculations.",
     )
     parser.add_argument(
         "--simulations",
@@ -246,35 +265,63 @@ def main():
     benchmark_trials = min(BENCHMARK_TRIALS, args.simulations)
     started = time.perf_counter()
     monte_carlo_counts(base_scores, game_options, benchmark_trials, args.seed)
+    monte_carlo_win_chances_benchmark = time.perf_counter() - started
+
+    started = time.perf_counter()
     future_options = game_options[1:]
     for increments in game_options[0]:
         scenario_scores = scores_after_outcome(base_scores, increments)
         monte_carlo_counts(scenario_scores, future_options, benchmark_trials, args.seed)
-    monte_carlo_benchmark = time.perf_counter() - started
-    monte_carlo_estimate = estimate_duration(
-        args.simulations, benchmark_trials, monte_carlo_benchmark
+    monte_carlo_rooting_guide_benchmark = time.perf_counter() - started
+    monte_carlo_win_chances_estimate = estimate_duration(
+        args.simulations, benchmark_trials, monte_carlo_win_chances_benchmark
+    )
+    monte_carlo_rooting_guide_estimate = estimate_duration(
+        args.simulations * 2,
+        benchmark_trials * 2,
+        monte_carlo_rooting_guide_benchmark,
     )
 
     benchmark_outcomes = min(BENCHMARK_OUTCOMES, outcomes)
     started = time.perf_counter()
     exact_counts(base_scores, game_options, benchmark_outcomes)
-    exact_overall_benchmark = time.perf_counter() - started
-    branch_outcomes = outcomes // 2
-    benchmark_branch_outcomes = min(BENCHMARK_OUTCOMES, branch_outcomes)
+    exact_win_chances_benchmark = time.perf_counter() - started
+
+    rooting_branch_outcomes = outcomes // 2
+    benchmark_branch_outcomes = min(BENCHMARK_OUTCOMES, rooting_branch_outcomes)
     started = time.perf_counter()
     for increments in game_options[0]:
         scenario_scores = scores_after_outcome(base_scores, increments)
         exact_counts(scenario_scores, future_options, benchmark_branch_outcomes)
-    exact_branch_benchmark = time.perf_counter() - started
-    exact_estimate = (
-        exact_overall_benchmark * outcomes / benchmark_outcomes
-        + exact_branch_benchmark * branch_outcomes / benchmark_branch_outcomes
+    exact_rooting_guide_benchmark = time.perf_counter() - started
+    exact_win_chances_estimate = estimate_duration(
+        outcomes, benchmark_outcomes, exact_win_chances_benchmark
+    )
+    exact_rooting_guide_estimate = estimate_duration(
+        rooting_branch_outcomes * 2,
+        benchmark_branch_outcomes * 2,
+        exact_rooting_guide_benchmark,
     )
 
-    method = args.method or prompt_for_method(
-        monte_carlo_estimate, exact_estimate, args.simulations, outcomes
-    )
-    if method == "monte-carlo":
+    calculations = {
+        "Win chances": {
+            "monte_carlo_estimate": monte_carlo_win_chances_estimate,
+            "exact_estimate": exact_win_chances_estimate,
+            "monte_carlo_work": args.simulations,
+            "exact_work": outcomes,
+        },
+        "Rooting guide": {
+            "monte_carlo_estimate": monte_carlo_rooting_guide_estimate,
+            "exact_estimate": exact_rooting_guide_estimate,
+            "monte_carlo_work": args.simulations * 2,
+            "exact_work": rooting_branch_outcomes * 2,
+        },
+    }
+    methods = select_calculation_methods(args.method, calculations)
+    win_chance_method = methods["Win chances"]
+    rooting_guide_method = methods["Rooting guide"]
+
+    if win_chance_method == "monte-carlo":
         counts, ties = monte_carlo_counts(base_scores, game_options, args.simulations, args.seed)
         denominator = args.simulations
     else:
@@ -286,7 +333,7 @@ def main():
     }
     tie_chance = round(ties / denominator * 100, 2)
     recommendations = rooting_recommendations(
-        participants, base_scores, remaining, method, args.simulations, args.seed
+        participants, base_scores, remaining, rooting_guide_method, args.simulations, args.seed
     )
     if win_chances_path.exists():
         win_chances = json.loads(win_chances_path.read_text(encoding="utf-8"))
@@ -318,11 +365,22 @@ def main():
         encoding="utf-8",
     )
 
-    print(f"Updated {win_chances_path} with {method} chances and rooting recommendations before game {before_game}.")
-    if method == "exact":
-        print(f"Evaluated all {denominator:,} possible outcomes.")
+    print(
+        f"Updated {win_chances_path} with {win_chance_method} win chances and "
+        f"{rooting_guide_method} rooting recommendations before game {before_game}."
+    )
+    if win_chance_method == "exact":
+        print(f"Win chances: evaluated all {denominator:,} possible outcomes.")
     else:
-        print(f"Used {denominator:,} trials (seed {args.seed}).")
+        print(f"Win chances: used {denominator:,} trials (seed {args.seed}).")
+    rooting_work = calculations["Rooting guide"]
+    if rooting_guide_method == "exact":
+        print(f"Rooting guide: evaluated all {rooting_work['exact_work']:,} conditional outcomes.")
+    else:
+        print(
+            f"Rooting guide: used {rooting_work['monte_carlo_work']:,} conditional trials "
+            f"(seed {args.seed})."
+        )
 
 
 if __name__ == "__main__":

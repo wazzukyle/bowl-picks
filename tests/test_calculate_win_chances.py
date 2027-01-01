@@ -1,6 +1,12 @@
 import unittest
+from unittest.mock import patch
 
-from scripts.calculate_win_chances import build_problem, exact_counts, rooting_recommendations
+from scripts.calculate_win_chances import (
+    build_problem,
+    exact_counts,
+    rooting_recommendations,
+    select_calculation_methods,
+)
 
 
 class CalculateWinChancesTests(unittest.TestCase):
@@ -118,6 +124,55 @@ class CalculateWinChancesTests(unittest.TestCase):
         self.assertEqual(recommendations["Alice"]["team"], "A")
         self.assertEqual(recommendations["Alice"]["reason"], "points")
         self.assertEqual(recommendations["Alice"]["pointsIfWin"], 9)
+
+    def test_calculation_methods_default_to_exact_when_both_are_fast(self):
+        calculations = {
+            "Win chances": {"exact_estimate": 0.5},
+            "Rooting guide": {"exact_estimate": 1.0},
+        }
+
+        with patch("scripts.calculate_win_chances.prompt_for_method") as prompt:
+            methods = select_calculation_methods(None, calculations)
+
+        self.assertEqual(methods, {"Win chances": "exact", "Rooting guide": "exact"})
+        prompt.assert_not_called()
+
+    def test_calculation_methods_prompt_separately_when_either_is_slow(self):
+        calculations = {
+            "Win chances": {
+                "monte_carlo_estimate": 2,
+                "exact_estimate": 0.5,
+                "monte_carlo_work": 100_000,
+                "exact_work": 256,
+            },
+            "Rooting guide": {
+                "monte_carlo_estimate": 3,
+                "exact_estimate": 1.1,
+                "monte_carlo_work": 200_000,
+                "exact_work": 256,
+            },
+        }
+
+        with patch(
+            "scripts.calculate_win_chances.prompt_for_method",
+            side_effect=["monte-carlo", "exact"],
+        ) as prompt:
+            methods = select_calculation_methods(None, calculations)
+
+        self.assertEqual(methods, {"Win chances": "monte-carlo", "Rooting guide": "exact"})
+        self.assertEqual(prompt.call_count, 2)
+
+    def test_explicit_method_applies_to_both_calculations(self):
+        calculations = {
+            "Win chances": {"exact_estimate": 2},
+            "Rooting guide": {"exact_estimate": 3},
+        }
+
+        with patch("scripts.calculate_win_chances.prompt_for_method") as prompt:
+            methods = select_calculation_methods("monte-carlo", calculations)
+
+        self.assertEqual(methods, {"Win chances": "monte-carlo", "Rooting guide": "monte-carlo"})
+        prompt.assert_not_called()
 
     def test_completed_games_contribute_to_existing_points(self):
         season = {
