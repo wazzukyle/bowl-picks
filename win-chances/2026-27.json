@@ -120,136 +120,156 @@
         "Alice": 0.0
       },
       "tieChance": 0.78
+    },
+    {
+      "beforeGame": 39,
+      "entries": {
+        "David": 0.0,
+        "Asher": 0.0,
+        "Ryan": 0.0,
+        "Kyle": 10.94,
+        "Rudy": 0.0,
+        "Caleb": 0.0,
+        "Scot": 1.56,
+        "Ellen": 0.0,
+        "Rod": 82.81,
+        "Shaye": 0.0,
+        "Zale": 6.25,
+        "Preston": 0.0,
+        "Jacqui": 0.0,
+        "Alice": 0.0
+      },
+      "tieChance": 1.56
     }
   ],
   "rootingGuide": {
-    "beforeGame": 38,
+    "beforeGame": 39,
     "entries": {
       "David": {
-        "team": "Notre Dame Fighting Irish",
+        "team": "Georgia Bulldogs",
         "reason": "points",
         "winChances": {
-          "Iowa/Tennessee": 0.0,
-          "Notre Dame Fighting Irish": 0.0
+          "Indiana/Brigham Young": 0.0,
+          "Georgia Bulldogs": 0.0
         },
-        "pointsIfWin": 25
+        "pointsIfWin": 38
       },
       "Asher": {
-        "team": "Notre Dame Fighting Irish",
+        "team": "Georgia Bulldogs",
         "reason": "points",
         "winChances": {
-          "Iowa/Tennessee": 0.0,
-          "Notre Dame Fighting Irish": 0.0
+          "Indiana/Brigham Young": 0.0,
+          "Georgia Bulldogs": 0.0
         },
-        "pointsIfWin": 29
+        "pointsIfWin": 38
       },
       "Ryan": {
-        "team": "Notre Dame Fighting Irish",
+        "team": "Georgia Bulldogs",
         "reason": "points",
         "winChances": {
-          "Iowa/Tennessee": 0.0,
-          "Notre Dame Fighting Irish": 0.0
+          "Indiana/Brigham Young": 0.0,
+          "Georgia Bulldogs": 0.0
         },
-        "pointsIfWin": 29
+        "pointsIfWin": 40
       },
       "Kyle": {
-        "team": "Notre Dame Fighting Irish",
+        "team": "Georgia Bulldogs",
         "reason": "win-chance",
         "winChances": {
-          "Iowa/Tennessee": 3.12,
-          "Notre Dame Fighting Irish": 10.94
+          "Indiana/Brigham Young": 0.0,
+          "Georgia Bulldogs": 21.88
         },
-        "pointsIfWin": 39
+        "pointsIfWin": 40
       },
       "Rudy": {
-        "team": "Iowa/Tennessee",
+        "team": "Georgia Bulldogs",
         "reason": "points",
         "winChances": {
-          "Iowa/Tennessee": 0.0,
-          "Notre Dame Fighting Irish": 0.0
+          "Indiana/Brigham Young": 0.0,
+          "Georgia Bulldogs": 0.0
         },
-        "pointsIfWin": 18
+        "pointsIfWin": 37
       },
       "Caleb": {
-        "team": "Iowa/Tennessee",
+        "team": "Georgia Bulldogs",
         "reason": "points",
         "winChances": {
-          "Iowa/Tennessee": 0.0,
-          "Notre Dame Fighting Irish": 0.0
+          "Indiana/Brigham Young": 0.0,
+          "Georgia Bulldogs": 0.0
         },
-        "pointsIfWin": 3
+        "pointsIfWin": 23
       },
       "Scot": {
-        "team": "Notre Dame Fighting Irish",
+        "team": "Georgia Bulldogs",
         "reason": "win-chance",
         "winChances": {
-          "Iowa/Tennessee": 0.0,
-          "Notre Dame Fighting Irish": 1.56
+          "Indiana/Brigham Young": 0.0,
+          "Georgia Bulldogs": 3.12
         },
-        "pointsIfWin": 33
+        "pointsIfWin": 36
       },
       "Ellen": {
-        "team": "Iowa/Tennessee",
-        "reason": "win-chance",
+        "team": "Georgia Bulldogs",
+        "reason": "points",
         "winChances": {
-          "Iowa/Tennessee": 1.56,
-          "Notre Dame Fighting Irish": 0.0
+          "Indiana/Brigham Young": 0.0,
+          "Georgia Bulldogs": 0.0
         },
-        "pointsIfWin": 0
+        "pointsIfWin": 26
       },
       "Rod": {
-        "team": "Iowa/Tennessee",
+        "team": "Indiana/Brigham Young",
         "reason": "win-chance",
         "winChances": {
-          "Iowa/Tennessee": 89.06,
-          "Notre Dame Fighting Irish": 82.81
+          "Indiana/Brigham Young": 100.0,
+          "Georgia Bulldogs": 65.62
         },
         "pointsIfWin": 0
       },
       "Shaye": {
-        "team": "Notre Dame Fighting Irish",
+        "team": "Georgia Bulldogs",
         "reason": "points",
         "winChances": {
-          "Iowa/Tennessee": 0.0,
-          "Notre Dame Fighting Irish": 0.0
+          "Indiana/Brigham Young": 0.0,
+          "Georgia Bulldogs": 0.0
         },
-        "pointsIfWin": 16
+        "pointsIfWin": 23
       },
       "Zale": {
-        "team": "Notre Dame Fighting Irish",
-        "reason": "points",
+        "team": "Georgia Bulldogs",
+        "reason": "win-chance",
         "winChances": {
-          "Iowa/Tennessee": 6.25,
-          "Notre Dame Fighting Irish": 6.25
-        },
-        "pointsIfWin": 30
-      },
-      "Preston": {
-        "team": "Notre Dame Fighting Irish",
-        "reason": "points",
-        "winChances": {
-          "Iowa/Tennessee": 0.0,
-          "Notre Dame Fighting Irish": 0.0
+          "Indiana/Brigham Young": 0.0,
+          "Georgia Bulldogs": 12.5
         },
         "pointsIfWin": 44
       },
-      "Jacqui": {
-        "team": "Notre Dame Fighting Irish",
+      "Preston": {
+        "team": "Georgia Bulldogs",
         "reason": "points",
         "winChances": {
-          "Iowa/Tennessee": 0.0,
-          "Notre Dame Fighting Irish": 0.0
+          "Indiana/Brigham Young": 0.0,
+          "Georgia Bulldogs": 0.0
         },
-        "pointsIfWin": 33
+        "pointsIfWin": 25
+      },
+      "Jacqui": {
+        "team": "Georgia Bulldogs",
+        "reason": "points",
+        "winChances": {
+          "Indiana/Brigham Young": 0.0,
+          "Georgia Bulldogs": 0.0
+        },
+        "pointsIfWin": 43
       },
       "Alice": {
-        "team": "Notre Dame Fighting Irish",
+        "team": "Georgia Bulldogs",
         "reason": "points",
         "winChances": {
-          "Iowa/Tennessee": 0.0,
-          "Notre Dame Fighting Irish": 0.0
+          "Indiana/Brigham Young": 0.0,
+          "Georgia Bulldogs": 0.0
         },
-        "pointsIfWin": 8
+        "pointsIfWin": 33
       }
     }
   }
