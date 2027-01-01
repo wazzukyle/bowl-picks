@@ -1030,6 +1030,7 @@
           `;
         }
 
+        const checkpoint = currentWinChanceCheckpoint();
         const participants = [...season.participants].sort((a, b) => {
           return a.name.localeCompare(b.name, "en", { sensitivity: "base" });
         });
@@ -1045,14 +1046,16 @@
               <thead>
                 <tr>
                   <th scope="col">Entry</th>
+                  <th scope="col">Win chance · before game ${nextGame.number}</th>
                   <th scope="col">${escapeHtml(nextGame.teams[0])} vs ${escapeHtml(nextGame.teams[1])}</th>
                 </tr>
               </thead>
               <tbody>
                 ${participants.map((participant) => {
                   const recommendation = guide.entries[participant.name];
+                  const currentChance = formatChance(checkpoint?.entries?.[participant.name]);
                   if (!recommendation?.team) {
-                    return `<tr><td><span class="strong">${escapeHtml(participant.name)}</span></td><td>No pick available</td></tr>`;
+                    return `<tr><td><span class="strong">${escapeHtml(participant.name)}</span></td><td class="number chance">${currentChance}</td><td>No pick available</td></tr>`;
                   }
                   const otherTeam = nextGame.teams.find((team) => team !== recommendation.team);
                   const explanation = recommendation.reason === "win-chance"
@@ -1061,6 +1064,7 @@
                   return `
                     <tr>
                       <td><span class="strong">${escapeHtml(participant.name)}</span></td>
+                      <td class="number chance">${currentChance}</td>
                       <td><span class="strong">${escapeHtml(recommendation.team)}</span><span class="pick-team">${explanation}</span></td>
                     </tr>
                   `;
