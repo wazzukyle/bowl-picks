@@ -8,7 +8,7 @@ The dashboard’s **Points chart** tab compares each entry’s points won with i
 
 The [Past champions page](./past-champions.html) lists recorded season champions, most recent season first.
 
-The site is browse-only. It does not edit picks, change results, or sync visitor updates. It has no tracking or external dependencies.
+The site is browse-only. It does not edit picks, change results, or sync visitor updates. It has no tracking or external dependencies. Pick collection is handled offline in the season workbook; upload the workbook to Google Sheets to collect picks without an online submission form.
 
 ## Simulation data format
 
@@ -33,26 +33,6 @@ The script writes percentages to a season-specific file such as `win-chances/202
 Only provide values actually produced by the simulation. Missing participant values or checkpoints appear as blank cells.
 
 To calculate chances for the current state of a season, run `python3 scripts/calculate_win_chances.py`. The script benchmarks Monte Carlo and exact methods separately for win chances and the rooting guide. If either exact estimate exceeds one second, it prompts separately for a method for each calculation; otherwise, it uses exact enumeration automatically. Monte Carlo uses 100,000 trials by default and can be adjusted with `--simulations`. Use `--method` to skip prompts and apply one method to both calculations. Exact enumeration checks every combination of remaining game winners and can take an impractical amount of time when many games remain. Both methods assume each team is equally likely to win. If multiple entries finish with the most points in an outcome, each is counted as having the most points; `tieChance` is the chance that the top score is shared by multiple entries. Older checkpoints without `tieChance` show a blank in the Tie row. The script also stores per-entry rooting recommendations for the next game in `rootingGuide`; it favors the outcome with the higher conditional win chance, and favors the entry’s pick when those chances are equal. The selected result replaces that season’s checkpoint for the next unplayed game in `win-chances/<season-id>.json`.
-
-## 2026–27 one-page picks table
-
-The [Apps Script web app](./picks-2026-27-webapp.gs) and its [HTML page](./picks-2026-27-webapp.html) create a compact, single-page table with all 44 games. Each row shows the bowl and location, matchup, team dropdown, and points dropdown. The app checks that every team choice is valid and every points value from 1 to 44 is used exactly once.
-
-To set it up:
-
-1. Create a dedicated, private Google Sheet named `Bowl Picks 2026–27 Responses`.
-2. Copy the spreadsheet ID from its URL (the text between `/d/` and `/edit`).
-3. Create a project at <https://script.google.com/>. Replace `Code.gs` with `picks-2026-27-webapp.gs`, set `RESPONSE_SPREADSHEET_ID` to the ID you copied, then add an HTML file named `Index` and paste in `picks-2026-27-webapp.html`.
-4. In **Project Settings**, enable the `appsscript.json` manifest file and replace it with `picks-2026-27-webapp.appsscript.json`.
-5. Run `setupResponseSheet` once and authorize access. The execution log gives you the private spreadsheet URL.
-6. Deploy as a **Web app**, choose **Execute as me**, and allow access to **Anyone** if your Google account offers that setting.
-7. After deployment, put the web app URL in both the link and iframe on [picks-2026-27.html](./picks-2026-27.html). Share the web app URL, never the response spreadsheet URL.
-
-Important permission limitation: Google Apps Script requires the broad `spreadsheets` OAuth scope for a web app to write to a spreadsheet. That authorization persists until you revoke it in your Google Account, and revoking it will stop submissions. The app code uses only the configured spreadsheet ID and checks its exact name; it does not enumerate, create, or modify other spreadsheets. This limits what the current code does, but it is not a Google-enforced per-file permission boundary. The response spreadsheet itself should remain private. The public app accepts anonymous submissions, so it cannot verify a participant's identity or prevent someone from submitting more than once. Each submission is recorded separately, and the public standings are not updated automatically. Until the web app is deployed and linked, the picks page continues to use the Google Form.
-
-## Google Forms alternative
-
-The [Google Forms generator](./create-2026-27-picks-form.gs) can create a separate form with `create2026_27PicksForm`; it does not update the one-page app. The `update2026_27PicksFormInPlace` helper applies locations and paired questions to the existing form. Google Forms cannot show two dropdowns side by side or repeat an earlier answer on a later page. Form responses remain in the form's Responses tab and do not update the public site.
 
 ## Publishing
 

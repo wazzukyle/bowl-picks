@@ -2703,74 +2703,6 @@
     },
     {
       "number": 40,
-      "bowl": "Rose",
-      "location": "Pasadena, CA",
-      "teams": [
-        "Boise State/Texas",
-        "Wake Forest Demon Deacons"
-      ],
-      "winner": null,
-      "picks": {
-        "Alice": {
-          "team": "Wake Forest Demon Deacons",
-          "points": 10
-        },
-        "Asher": {
-          "team": "Wake Forest Demon Deacons",
-          "points": 15
-        },
-        "Caleb": {
-          "team": "Boise State/Texas",
-          "points": 2
-        },
-        "David": {
-          "team": "Boise State/Texas",
-          "points": 1
-        },
-        "Ellen": {
-          "team": "Boise State/Texas",
-          "points": 25
-        },
-        "Jacqui": {
-          "team": "Boise State/Texas",
-          "points": 6
-        },
-        "Kyle": {
-          "team": "Boise State/Texas",
-          "points": 4
-        },
-        "Preston": {
-          "team": "Boise State/Texas",
-          "points": 29
-        },
-        "Rod": {
-          "team": "Wake Forest Demon Deacons",
-          "points": 16
-        },
-        "Rudy": {
-          "team": "Wake Forest Demon Deacons",
-          "points": 19
-        },
-        "Ryan": {
-          "team": "Wake Forest Demon Deacons",
-          "points": 41
-        },
-        "Scot": {
-          "team": "Boise State/Texas",
-          "points": 18
-        },
-        "Shaye": {
-          "team": "Boise State/Texas",
-          "points": 14
-        },
-        "Zale": {
-          "team": "Wake Forest Demon Deacons",
-          "points": 36
-        }
-      }
-    },
-    {
-      "number": 41,
       "bowl": "Citrus",
       "location": "Orlando, FL",
       "teams": [
@@ -2834,6 +2766,74 @@
         "Zale": {
           "team": "Oklahoma Sooners",
           "points": 26
+        }
+      }
+    },
+    {
+      "number": 41,
+      "bowl": "Rose",
+      "location": "Pasadena, CA",
+      "teams": [
+        "Boise State/Texas",
+        "Wake Forest Demon Deacons"
+      ],
+      "winner": null,
+      "picks": {
+        "Alice": {
+          "team": "Wake Forest Demon Deacons",
+          "points": 10
+        },
+        "Asher": {
+          "team": "Wake Forest Demon Deacons",
+          "points": 15
+        },
+        "Caleb": {
+          "team": "Boise State/Texas",
+          "points": 2
+        },
+        "David": {
+          "team": "Boise State/Texas",
+          "points": 1
+        },
+        "Ellen": {
+          "team": "Boise State/Texas",
+          "points": 25
+        },
+        "Jacqui": {
+          "team": "Boise State/Texas",
+          "points": 6
+        },
+        "Kyle": {
+          "team": "Boise State/Texas",
+          "points": 4
+        },
+        "Preston": {
+          "team": "Boise State/Texas",
+          "points": 29
+        },
+        "Rod": {
+          "team": "Wake Forest Demon Deacons",
+          "points": 16
+        },
+        "Rudy": {
+          "team": "Wake Forest Demon Deacons",
+          "points": 19
+        },
+        "Ryan": {
+          "team": "Wake Forest Demon Deacons",
+          "points": 41
+        },
+        "Scot": {
+          "team": "Boise State/Texas",
+          "points": 18
+        },
+        "Shaye": {
+          "team": "Boise State/Texas",
+          "points": 14
+        },
+        "Zale": {
+          "team": "Wake Forest Demon Deacons",
+          "points": 36
         }
       }
     },
