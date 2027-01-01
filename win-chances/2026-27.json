@@ -100,136 +100,156 @@
         "Alice": 0.0
       },
       "tieChance": 1.17
+    },
+    {
+      "beforeGame": 38,
+      "entries": {
+        "David": 0.0,
+        "Asher": 0.0,
+        "Ryan": 0.0,
+        "Kyle": 7.03,
+        "Rudy": 0.0,
+        "Caleb": 0.0,
+        "Scot": 0.78,
+        "Ellen": 0.78,
+        "Rod": 85.94,
+        "Shaye": 0.0,
+        "Zale": 6.25,
+        "Preston": 0.0,
+        "Jacqui": 0.0,
+        "Alice": 0.0
+      },
+      "tieChance": 0.78
     }
   ],
   "rootingGuide": {
-    "beforeGame": 37,
+    "beforeGame": 38,
     "entries": {
       "David": {
-        "team": "Missouri Tigers",
+        "team": "Notre Dame Fighting Irish",
         "reason": "points",
         "winChances": {
-          "Missouri Tigers": 0.0,
-          "Baylor Bears": 0.0
+          "Iowa/Tennessee": 0.0,
+          "Notre Dame Fighting Irish": 0.0
         },
-        "pointsIfWin": 34
+        "pointsIfWin": 25
       },
       "Asher": {
-        "team": "Missouri Tigers",
+        "team": "Notre Dame Fighting Irish",
         "reason": "points",
         "winChances": {
-          "Missouri Tigers": 0.0,
-          "Baylor Bears": 0.0
+          "Iowa/Tennessee": 0.0,
+          "Notre Dame Fighting Irish": 0.0
         },
-        "pointsIfWin": 19
+        "pointsIfWin": 29
       },
       "Ryan": {
-        "team": "Baylor Bears",
+        "team": "Notre Dame Fighting Irish",
         "reason": "points",
         "winChances": {
-          "Missouri Tigers": 0.0,
-          "Baylor Bears": 0.0
+          "Iowa/Tennessee": 0.0,
+          "Notre Dame Fighting Irish": 0.0
         },
-        "pointsIfWin": 28
+        "pointsIfWin": 29
       },
       "Kyle": {
-        "team": "Baylor Bears",
+        "team": "Notre Dame Fighting Irish",
         "reason": "win-chance",
         "winChances": {
-          "Missouri Tigers": 7.03,
-          "Baylor Bears": 11.72
+          "Iowa/Tennessee": 3.12,
+          "Notre Dame Fighting Irish": 10.94
         },
-        "pointsIfWin": 0
+        "pointsIfWin": 39
       },
       "Rudy": {
-        "team": "Baylor Bears",
+        "team": "Iowa/Tennessee",
         "reason": "points",
         "winChances": {
-          "Missouri Tigers": 0.0,
-          "Baylor Bears": 0.0
+          "Iowa/Tennessee": 0.0,
+          "Notre Dame Fighting Irish": 0.0
         },
-        "pointsIfWin": 17
+        "pointsIfWin": 18
       },
       "Caleb": {
-        "team": "Missouri Tigers",
+        "team": "Iowa/Tennessee",
         "reason": "points",
         "winChances": {
-          "Missouri Tigers": 0.0,
-          "Baylor Bears": 0.0
+          "Iowa/Tennessee": 0.0,
+          "Notre Dame Fighting Irish": 0.0
         },
-        "pointsIfWin": 34
+        "pointsIfWin": 3
       },
       "Scot": {
-        "team": "Baylor Bears",
+        "team": "Notre Dame Fighting Irish",
         "reason": "win-chance",
         "winChances": {
-          "Missouri Tigers": 0.78,
-          "Baylor Bears": 3.12
+          "Iowa/Tennessee": 0.0,
+          "Notre Dame Fighting Irish": 1.56
         },
-        "pointsIfWin": 0
+        "pointsIfWin": 33
       },
       "Ellen": {
-        "team": "Baylor Bears",
+        "team": "Iowa/Tennessee",
         "reason": "win-chance",
         "winChances": {
-          "Missouri Tigers": 0.78,
-          "Baylor Bears": 3.12
+          "Iowa/Tennessee": 1.56,
+          "Notre Dame Fighting Irish": 0.0
         },
         "pointsIfWin": 0
       },
       "Rod": {
-        "team": "Missouri Tigers",
+        "team": "Iowa/Tennessee",
         "reason": "win-chance",
         "winChances": {
-          "Missouri Tigers": 85.94,
-          "Baylor Bears": 77.34
+          "Iowa/Tennessee": 89.06,
+          "Notre Dame Fighting Irish": 82.81
         },
-        "pointsIfWin": 31
+        "pointsIfWin": 0
       },
       "Shaye": {
-        "team": "Baylor Bears",
+        "team": "Notre Dame Fighting Irish",
         "reason": "points",
         "winChances": {
-          "Missouri Tigers": 0.0,
-          "Baylor Bears": 0.0
+          "Iowa/Tennessee": 0.0,
+          "Notre Dame Fighting Irish": 0.0
         },
-        "pointsIfWin": 8
+        "pointsIfWin": 16
       },
       "Zale": {
-        "team": "Missouri Tigers",
+        "team": "Notre Dame Fighting Irish",
         "reason": "points",
         "winChances": {
-          "Missouri Tigers": 6.25,
-          "Baylor Bears": 6.25
+          "Iowa/Tennessee": 6.25,
+          "Notre Dame Fighting Irish": 6.25
         },
-        "pointsIfWin": 31
+        "pointsIfWin": 30
       },
       "Preston": {
-        "team": "Baylor Bears",
+        "team": "Notre Dame Fighting Irish",
         "reason": "points",
         "winChances": {
-          "Missouri Tigers": 0.0,
-          "Baylor Bears": 0.0
+          "Iowa/Tennessee": 0.0,
+          "Notre Dame Fighting Irish": 0.0
         },
-        "pointsIfWin": 18
+        "pointsIfWin": 44
       },
       "Jacqui": {
-        "team": "Missouri Tigers",
+        "team": "Notre Dame Fighting Irish",
         "reason": "points",
         "winChances": {
-          "Missouri Tigers": 0.0,
-          "Baylor Bears": 0.0
+          "Iowa/Tennessee": 0.0,
+          "Notre Dame Fighting Irish": 0.0
         },
-        "pointsIfWin": 37
+        "pointsIfWin": 33
       },
       "Alice": {
-        "team": "Missouri Tigers",
+        "team": "Notre Dame Fighting Irish",
         "reason": "points",
         "winChances": {
-          "Missouri Tigers": 0.0,
-          "Baylor Bears": 0.0
+          "Iowa/Tennessee": 0.0,
+          "Notre Dame Fighting Irish": 0.0
         },
-        "pointsIfWin": 42
+        "pointsIfWin": 8
       }
     }
   }
