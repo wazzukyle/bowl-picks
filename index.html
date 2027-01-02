@@ -767,6 +767,20 @@
         "Louisiana State Tigers": { primary: "#461D7C", accent: "#FDD023", foreground: "#FFFFFF" },
         "Iowa State Cyclones": { primary: "#C8102E", accent: "#F1BE48", foreground: "#FFFFFF" }
       };
+      const outcomePrimaryColorsConflict = (first, second) => {
+        const channels = (color) => [1, 3, 5].map((offset) => Number.parseInt(color.slice(offset, offset + 2), 16));
+        const firstChannels = channels(first);
+        const secondChannels = channels(second);
+        return Math.hypot(...firstChannels.map((channel, index) => channel - secondChannels[index])) <= 8;
+      };
+      const outcomeForegroundForColor = (color) => {
+        const channels = [1, 3, 5].map((offset) => {
+          const channel = Number.parseInt(color.slice(offset, offset + 2), 16) / 255;
+          return channel <= 0.04045 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4;
+        });
+        const luminance = 0.2126 * channels[0] + 0.7152 * channels[1] + 0.0722 * channels[2];
+        return luminance > 0.179 ? "#000000" : "#FFFFFF";
+      };
       let seasons;
       let season;
       let currentSeasonId;
@@ -1218,10 +1232,25 @@
                   <tr>
                     <td class="strong">${outcome.champions.map(escapeHtml).join(", ")}</td>
                     <td class="number strong">${formatNumber(outcome.championScore)}</td>
-                    ${outcome.winners.map((winner) => {
+                    ${outcome.winners.map((winner, gameIndex) => {
                       const palette = outcomeTeamPalettes[winner];
-                      const style = palette
-                        ? ` style="--school-primary:${palette.primary};--school-accent:${palette.accent};--school-foreground:${palette.foreground}"`
+                      const game = remainingGames[gameIndex];
+                      const sharesPrimary = palette && game.teams
+                        .slice(0, game.teams.indexOf(winner))
+                        .some((team) => {
+                          const otherPalette = outcomeTeamPalettes[team];
+                          return otherPalette && outcomePrimaryColorsConflict(otherPalette.primary, palette.primary);
+                        });
+                      const displayPalette = sharesPrimary
+                        ? {
+                            ...palette,
+                            primary: palette.accent,
+                            accent: palette.primary,
+                            foreground: outcomeForegroundForColor(palette.accent)
+                          }
+                        : palette;
+                      const style = displayPalette
+                        ? ` style="--school-primary:${displayPalette.primary};--school-accent:${displayPalette.accent};--school-foreground:${displayPalette.foreground}"`
                         : "";
                       return `<td class="outcome-winner"${style}><span class="outcome-winner-split"><span class="outcome-winner-label">${escapeHtml(winner)}</span><span class="outcome-winner-accent" aria-hidden="true"></span></span></td>`;
                     }).join("")}
