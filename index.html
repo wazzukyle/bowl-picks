@@ -249,6 +249,8 @@
         box-shadow: 0 1px 5px rgb(16 26 45 / 9%);
       }
 
+      .tab[hidden] { display: none; }
+
       #view {
         min-height: 360px;
         padding: 24px;
@@ -499,6 +501,21 @@
       .game-list .wager-heading,
       .game-list .wager-cell { text-align: center; }
 
+      .outcome-matrix {
+        max-height: min(720px, 70vh);
+      }
+
+      .outcome-matrix table {
+        width: max-content;
+        min-width: 100%;
+      }
+
+      .outcome-matrix th {
+        position: sticky;
+        top: 0;
+        z-index: 2;
+      }
+
       .game-list .wager-cell.pick-top { vertical-align: top; }
       .game-list .wager-cell.pick-bottom { vertical-align: bottom; }
 
@@ -689,6 +706,7 @@
         <button class="tab" id="tab-standings" type="button" role="tab" aria-selected="true" aria-controls="view" data-tab="standings">Standings</button>
         <button class="tab" id="tab-points" type="button" role="tab" aria-selected="false" aria-controls="view" data-tab="points">Points chart</button>
         <button class="tab" id="tab-rooting" type="button" role="tab" aria-selected="false" aria-controls="view" data-tab="rooting">Rooting guide</button>
+        <button class="tab" id="tab-outcomes" type="button" role="tab" aria-selected="false" aria-controls="view" data-tab="outcomes" hidden>Outcome matrix</button>
         <button class="tab" id="tab-games" type="button" role="tab" aria-selected="false" aria-controls="view" data-tab="games">Games &amp; results</button>
         <button class="tab" id="tab-picks" type="button" role="tab" aria-selected="false" aria-controls="view" data-tab="picks">Pick sheets</button>
       </nav>
@@ -708,8 +726,10 @@
         person: "",
         standingsSort: { column: "rank", direction: "ascending" }
       };
+      const maxOutcomeMatrixGames = 12;
       let seasons;
       let season;
+      let currentSeasonId;
       let winChances;
 
       function escapeHtml(value) {
@@ -1075,6 +1095,96 @@
         `;
       }
 
+      function outcomeMatrixView() {
+        if (!season.hasPickSheets) {
+          return `
+            <div class="section-heading">
+              <div><h2>Outcome matrix</h2><p>Individual picks are not available for this season.</p></div>
+            </div>
+            <div class="empty-state">The outcome matrix is available for the current season only.</div>
+          `;
+        }
+
+        const remainingGames = season.games.filter((game) => !game.teams.includes(game.winner));
+        if (remainingGames.length > maxOutcomeMatrixGames) {
+          return `
+            <div class="section-heading">
+              <div>
+                <h2>Outcome matrix</h2>
+                <p>The matrix shows all remaining-game combinations for the current season.</p>
+              </div>
+            </div>
+            <div class="empty-state">There are ${remainingGames.length} games left. The matrix is shown when 12 or fewer games remain to keep the number of combinations manageable.</div>
+          `;
+        }
+
+        const currentScores = season.participants.map((participant) => {
+          const pointsWon = season.games.reduce((total, game) => {
+            const pick = game.picks?.[participant.name];
+            return game.teams.includes(game.winner) && pick?.team === game.winner && Number.isFinite(pick.points)
+              ? total + pick.points
+              : total;
+          }, 0);
+          return { name: participant.name, pointsWon };
+        });
+        const outcomeCount = 2 ** remainingGames.length;
+        const outcomes = Array.from({ length: outcomeCount }, (_, outcomeIndex) => {
+          const winners = remainingGames.map((game, gameIndex) => {
+            const bitPosition = remainingGames.length - gameIndex - 1;
+            return game.teams[(outcomeIndex >> bitPosition) & 1];
+          });
+          const finalScores = currentScores.map((participant) => participant.pointsWon);
+
+          remainingGames.forEach((game, gameIndex) => {
+            const winner = winners[gameIndex];
+            season.participants.forEach((participant, participantIndex) => {
+              const pick = game.picks?.[participant.name];
+              if (pick?.team === winner && Number.isFinite(pick.points)) {
+                finalScores[participantIndex] += pick.points;
+              }
+            });
+          });
+
+          const highestScore = Math.max(...finalScores);
+          const champions = currentScores
+            .filter((participant, index) => finalScores[index] === highestScore)
+            .map((participant) => participant.name);
+          return { winners, champions };
+        });
+
+        return `
+          <div class="section-heading">
+            <div>
+              <h2>Outcome matrix</h2>
+              <p>Each row is one possible set of winners for the ${remainingGames.length} remaining games. Champion(s) are the entries with the highest final points; a shared top score lists every tied champion.</p>
+            </div>
+          </div>
+          <div class="table-wrap outcome-matrix">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Champion(s)</th>
+                  ${remainingGames.map((game) => `
+                    <th scope="col">
+                      Game ${game.number} · ${escapeHtml(game.bowl)}
+                      <span class="pick-team">${game.teams.map(escapeHtml).join(" vs ")}</span>
+                    </th>
+                  `).join("")}
+                </tr>
+              </thead>
+              <tbody>
+                ${outcomes.map((outcome) => `
+                  <tr>
+                    <td class="strong">${outcome.champions.map(escapeHtml).join(", ")}</td>
+                    ${outcome.winners.map((winner) => `<td>${escapeHtml(winner)}</td>`).join("")}
+                  </tr>
+                `).join("")}
+              </tbody>
+            </table>
+          </div>
+        `;
+      }
+
       function gamesView() {
         return `
           <div class="section-heading">
@@ -1187,6 +1297,9 @@
       }
 
       function render() {
+        const outcomeTab = document.querySelector("#tab-outcomes");
+        outcomeTab.hidden = season.id !== currentSeasonId;
+        if (outcomeTab.hidden && state.tab === "outcomes") state.tab = "standings";
         document.querySelectorAll(".tab").forEach((tab) => {
           const selected = tab.dataset.tab === state.tab;
           tab.setAttribute("aria-selected", String(selected));
@@ -1199,6 +1312,8 @@
           view.innerHTML = pointsChartView();
         } else if (state.tab === "rooting") {
           view.innerHTML = rootingView();
+        } else if (state.tab === "outcomes") {
+          view.innerHTML = outcomeMatrixView();
         } else if (state.tab === "games") {
           view.innerHTML = gamesView();
         } else {
@@ -1278,6 +1393,7 @@
       loadBowlData()
         .then((data) => {
           seasons = data.seasons;
+          currentSeasonId = data.defaultSeason;
           winChances = data.winChances;
           seasonSelect.innerHTML = seasons.map((entry) => `
             <option value="${escapeHtml(entry.id)}">${escapeHtml(entry.label)}</option>

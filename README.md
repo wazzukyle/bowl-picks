@@ -6,6 +6,8 @@ The [win-chances page](./win-chances.html) shows each participant’s chance of 
 
 The dashboard’s **Points chart** tab compares each entry’s points won with its remaining possible points and eliminated points. Bars use the season’s total point pool as their scale (990 points for a 44-game season).
 
+The current season’s **Outcome matrix** tab lists each combination of remaining game winners and the resulting champion(s). It is shown only for the current season and when 12 or fewer games remain.
+
 The [Past champions page](./past-champions.html) lists recorded season champions, most recent season first.
 
 The site is browse-only. It does not edit picks, change results, or sync visitor updates. It has no tracking or external dependencies. Pick collection is handled offline in the season workbook; upload the workbook to Google Sheets to collect picks without an online submission form.
