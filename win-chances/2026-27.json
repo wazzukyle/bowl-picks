@@ -140,136 +140,156 @@
         "Alice": 0.0
       },
       "tieChance": 1.56
+    },
+    {
+      "beforeGame": 40,
+      "entries": {
+        "David": 0.0,
+        "Asher": 0.0,
+        "Ryan": 0.0,
+        "Kyle": 21.88,
+        "Rudy": 0.0,
+        "Caleb": 0.0,
+        "Scot": 3.12,
+        "Ellen": 0.0,
+        "Rod": 65.62,
+        "Shaye": 0.0,
+        "Zale": 12.5,
+        "Preston": 0.0,
+        "Jacqui": 0.0,
+        "Alice": 0.0
+      },
+      "tieChance": 3.12
     }
   ],
   "rootingGuide": {
-    "beforeGame": 39,
+    "beforeGame": 40,
     "entries": {
       "David": {
-        "team": "Georgia Bulldogs",
+        "team": "Oklahoma Sooners",
         "reason": "points",
         "winChances": {
-          "Indiana/Brigham Young": 0.0,
-          "Georgia Bulldogs": 0.0
-        },
-        "pointsIfWin": 38
-      },
-      "Asher": {
-        "team": "Georgia Bulldogs",
-        "reason": "points",
-        "winChances": {
-          "Indiana/Brigham Young": 0.0,
-          "Georgia Bulldogs": 0.0
-        },
-        "pointsIfWin": 38
-      },
-      "Ryan": {
-        "team": "Georgia Bulldogs",
-        "reason": "points",
-        "winChances": {
-          "Indiana/Brigham Young": 0.0,
-          "Georgia Bulldogs": 0.0
-        },
-        "pointsIfWin": 40
-      },
-      "Kyle": {
-        "team": "Georgia Bulldogs",
-        "reason": "win-chance",
-        "winChances": {
-          "Indiana/Brigham Young": 0.0,
-          "Georgia Bulldogs": 21.88
-        },
-        "pointsIfWin": 40
-      },
-      "Rudy": {
-        "team": "Georgia Bulldogs",
-        "reason": "points",
-        "winChances": {
-          "Indiana/Brigham Young": 0.0,
-          "Georgia Bulldogs": 0.0
-        },
-        "pointsIfWin": 37
-      },
-      "Caleb": {
-        "team": "Georgia Bulldogs",
-        "reason": "points",
-        "winChances": {
-          "Indiana/Brigham Young": 0.0,
-          "Georgia Bulldogs": 0.0
+          "Oklahoma Sooners": 0.0,
+          "Wisconsin Badgers": 0.0
         },
         "pointsIfWin": 23
       },
-      "Scot": {
-        "team": "Georgia Bulldogs",
-        "reason": "win-chance",
-        "winChances": {
-          "Indiana/Brigham Young": 0.0,
-          "Georgia Bulldogs": 3.12
-        },
-        "pointsIfWin": 36
-      },
-      "Ellen": {
-        "team": "Georgia Bulldogs",
+      "Asher": {
+        "team": "Oklahoma Sooners",
         "reason": "points",
         "winChances": {
-          "Indiana/Brigham Young": 0.0,
-          "Georgia Bulldogs": 0.0
+          "Oklahoma Sooners": 0.0,
+          "Wisconsin Badgers": 0.0
         },
-        "pointsIfWin": 26
+        "pointsIfWin": 14
       },
-      "Rod": {
-        "team": "Indiana/Brigham Young",
+      "Ryan": {
+        "team": "Wisconsin Badgers",
+        "reason": "points",
+        "winChances": {
+          "Oklahoma Sooners": 0.0,
+          "Wisconsin Badgers": 0.0
+        },
+        "pointsIfWin": 42
+      },
+      "Kyle": {
+        "team": "Oklahoma Sooners",
         "reason": "win-chance",
         "winChances": {
-          "Indiana/Brigham Young": 100.0,
-          "Georgia Bulldogs": 65.62
+          "Oklahoma Sooners": 37.5,
+          "Wisconsin Badgers": 6.25
+        },
+        "pointsIfWin": 25
+      },
+      "Rudy": {
+        "team": "Wisconsin Badgers",
+        "reason": "points",
+        "winChances": {
+          "Oklahoma Sooners": 0.0,
+          "Wisconsin Badgers": 0.0
+        },
+        "pointsIfWin": 21
+      },
+      "Caleb": {
+        "team": "Oklahoma Sooners",
+        "reason": "points",
+        "winChances": {
+          "Oklahoma Sooners": 0.0,
+          "Wisconsin Badgers": 0.0
+        },
+        "pointsIfWin": 21
+      },
+      "Scot": {
+        "team": "Wisconsin Badgers",
+        "reason": "win-chance",
+        "winChances": {
+          "Oklahoma Sooners": 0.0,
+          "Wisconsin Badgers": 6.25
+        },
+        "pointsIfWin": 0
+      },
+      "Ellen": {
+        "team": "Oklahoma Sooners",
+        "reason": "points",
+        "winChances": {
+          "Oklahoma Sooners": 0.0,
+          "Wisconsin Badgers": 0.0
+        },
+        "pointsIfWin": 24
+      },
+      "Rod": {
+        "team": "Wisconsin Badgers",
+        "reason": "win-chance",
+        "winChances": {
+          "Oklahoma Sooners": 43.75,
+          "Wisconsin Badgers": 87.5
         },
         "pointsIfWin": 0
       },
       "Shaye": {
-        "team": "Georgia Bulldogs",
+        "team": "Wisconsin Badgers",
         "reason": "points",
         "winChances": {
-          "Indiana/Brigham Young": 0.0,
-          "Georgia Bulldogs": 0.0
+          "Oklahoma Sooners": 0.0,
+          "Wisconsin Badgers": 0.0
         },
-        "pointsIfWin": 23
+        "pointsIfWin": 32
       },
       "Zale": {
-        "team": "Georgia Bulldogs",
+        "team": "Oklahoma Sooners",
         "reason": "win-chance",
         "winChances": {
-          "Indiana/Brigham Young": 0.0,
-          "Georgia Bulldogs": 12.5
+          "Oklahoma Sooners": 25.0,
+          "Wisconsin Badgers": 0.0
         },
-        "pointsIfWin": 44
+        "pointsIfWin": 26
       },
       "Preston": {
-        "team": "Georgia Bulldogs",
+        "team": "Wisconsin Badgers",
         "reason": "points",
         "winChances": {
-          "Indiana/Brigham Young": 0.0,
-          "Georgia Bulldogs": 0.0
+          "Oklahoma Sooners": 0.0,
+          "Wisconsin Badgers": 0.0
         },
-        "pointsIfWin": 25
+        "pointsIfWin": 38
       },
       "Jacqui": {
-        "team": "Georgia Bulldogs",
+        "team": "Oklahoma Sooners",
         "reason": "points",
         "winChances": {
-          "Indiana/Brigham Young": 0.0,
-          "Georgia Bulldogs": 0.0
+          "Oklahoma Sooners": 0.0,
+          "Wisconsin Badgers": 0.0
         },
-        "pointsIfWin": 43
+        "pointsIfWin": 38
       },
       "Alice": {
-        "team": "Georgia Bulldogs",
+        "team": "Oklahoma Sooners",
         "reason": "points",
         "winChances": {
-          "Indiana/Brigham Young": 0.0,
-          "Georgia Bulldogs": 0.0
+          "Oklahoma Sooners": 0.0,
+          "Wisconsin Badgers": 0.0
         },
-        "pointsIfWin": 33
+        "pointsIfWin": 43
       }
     }
   }
