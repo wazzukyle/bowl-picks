@@ -6,7 +6,7 @@ The [win-chances page](./win-chances.html) shows each participant’s chance of 
 
 The dashboard’s **Points chart** tab compares each entry’s points won with its remaining possible points and eliminated points. Bars use the season’s total point pool as their scale (990 points for a 44-game season).
 
-The current season’s **Outcome matrix** tab lists each combination of remaining game winners and the resulting champion(s). It is shown only for the current season and when 12 or fewer games remain.
+The current season’s **Outcome matrix** tab lists each combination of remaining game winners and the resulting champion(s), with their final score. It is shown only for the current season and when 12 or fewer games remain. Game-outcome cells use each school’s primary color with a secondary-color panel, and vertical dividers separate the columns.
 
 The [Past champions page](./past-champions.html) lists recorded season champions, most recent season first.
 

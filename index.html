@@ -516,6 +516,34 @@
         z-index: 2;
       }
 
+      .outcome-matrix th + th,
+      .outcome-matrix td + td {
+        border-left: 2px solid #7d8795;
+      }
+
+      .outcome-winner {
+        padding: 0;
+        background: var(--school-primary);
+        color: var(--school-foreground);
+        font-weight: 800;
+      }
+
+      .outcome-winner-split {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 80px;
+        min-height: 44px;
+        width: 100%;
+      }
+
+      .outcome-winner-accent { background: var(--school-accent); }
+
+      .outcome-winner-label {
+        display: flex;
+        align-items: center;
+        padding: 8px 10px;
+        white-space: nowrap;
+      }
+
       .game-list .wager-cell.pick-top { vertical-align: top; }
       .game-list .wager-cell.pick-bottom { vertical-align: bottom; }
 
@@ -727,6 +755,18 @@
         standingsSort: { column: "rank", direction: "ascending" }
       };
       const maxOutcomeMatrixGames = 12;
+      const outcomeTeamPalettes = {
+        "Oklahoma Sooners": { primary: "#841617", accent: "#FDF9D8", foreground: "#FFFFFF" },
+        "Wisconsin Badgers": { primary: "#C5050C", accent: "#FFFFFF", foreground: "#FFFFFF" },
+        "Boise State/Texas": { primary: "#BF5700", accent: "#FFFFFF", foreground: "#FFFFFF" },
+        "Wake Forest Demon Deacons": { primary: "#9E7E38", accent: "#000000", foreground: "#000000" },
+        "Louisiana Tech Bulldogs": { primary: "#003087", accent: "#C8102E", foreground: "#FFFFFF" },
+        "Memphis Tigers": { primary: "#003087", accent: "#898D8D", foreground: "#FFFFFF" },
+        "North Dakota State Bison": { primary: "#006A4D", accent: "#FFC72C", foreground: "#FFFFFF" },
+        "Ohio Bobcats": { primary: "#00694E", accent: "#FFFFFF", foreground: "#FFFFFF" },
+        "Louisiana State Tigers": { primary: "#461D7C", accent: "#FDD023", foreground: "#FFFFFF" },
+        "Iowa State Cyclones": { primary: "#C8102E", accent: "#F1BE48", foreground: "#FFFFFF" }
+      };
       let seasons;
       let season;
       let currentSeasonId;
@@ -1149,7 +1189,7 @@
           const champions = currentScores
             .filter((participant, index) => finalScores[index] === highestScore)
             .map((participant) => participant.name);
-          return { winners, champions };
+          return { winners, champions, championScore: highestScore };
         });
 
         return `
@@ -1164,6 +1204,7 @@
               <thead>
                 <tr>
                   <th scope="col">Champion(s)</th>
+                  <th scope="col">Final score</th>
                   ${remainingGames.map((game) => `
                     <th scope="col">
                       Game ${game.number} · ${escapeHtml(game.bowl)}
@@ -1176,7 +1217,14 @@
                 ${outcomes.map((outcome) => `
                   <tr>
                     <td class="strong">${outcome.champions.map(escapeHtml).join(", ")}</td>
-                    ${outcome.winners.map((winner) => `<td>${escapeHtml(winner)}</td>`).join("")}
+                    <td class="number strong">${formatNumber(outcome.championScore)}</td>
+                    ${outcome.winners.map((winner) => {
+                      const palette = outcomeTeamPalettes[winner];
+                      const style = palette
+                        ? ` style="--school-primary:${palette.primary};--school-accent:${palette.accent};--school-foreground:${palette.foreground}"`
+                        : "";
+                      return `<td class="outcome-winner"${style}><span class="outcome-winner-split"><span class="outcome-winner-label">${escapeHtml(winner)}</span><span class="outcome-winner-accent" aria-hidden="true"></span></span></td>`;
+                    }).join("")}
                   </tr>
                 `).join("")}
               </tbody>
