@@ -528,18 +528,12 @@
         font-weight: 800;
       }
 
-      .outcome-winner-split {
-        display: grid;
-        grid-template-columns: minmax(0, 1fr) 80px;
-        min-height: 44px;
-        width: 100%;
-      }
-
-      .outcome-winner-accent { background: var(--school-accent); }
-
       .outcome-winner-label {
         display: flex;
         align-items: center;
+        min-height: 44px;
+        width: 100%;
+        color: var(--school-accent);
         padding: 8px 10px;
         white-space: nowrap;
       }
@@ -1252,7 +1246,7 @@
                       const style = displayPalette
                         ? ` style="--school-primary:${displayPalette.primary};--school-accent:${displayPalette.accent};--school-foreground:${displayPalette.foreground}"`
                         : "";
-                      return `<td class="outcome-winner"${style}><span class="outcome-winner-split"><span class="outcome-winner-label">${escapeHtml(winner)}</span><span class="outcome-winner-accent" aria-hidden="true"></span></span></td>`;
+                      return `<td class="outcome-winner"${style}><span class="outcome-winner-label">${escapeHtml(winner)}</span></td>`;
                     }).join("")}
                   </tr>
                 `).join("")}
